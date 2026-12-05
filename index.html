@@ -71,6 +71,20 @@ GAMAY SALES & SERVICES
 
 <div class='wrap'><header class='top'><div class='brand'><img class='brand-logo' src='./gamay-sales-services-logo.webp' alt='Gamay Sales & Services — Gamay, Northern Samar'><div style='font-size:12px;font-weight:600;margin-top:4px;color:#dce2e8'>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel</div></div><input id='search' class='search' placeholder='Search products, parts, brand or item...' oninput='renderProducts()'></header>
 <main id='store'><section class='hero'><h1>PRODUCTS & SERVICES FOR EVERYDAY NEEDS</h1><p>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel</p><button class='btn' onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button> <button class='btn' style='background:#fff;color:#111;margin-left:6px' onclick="show('sellerListingPage')">SELL WITH US</button></section>
+<section class="section hidden" id="masPromoBanner" aria-label="Featured product advertisement">
+<style>
+#masPromoBanner .promoCard{border:2px solid #e8b44e;border-radius:14px;background:#fff8e8;color:#252014;padding:12px;display:flex;gap:12px;align-items:center}
+#masPromoBanner .promoPhoto{width:112px;height:112px;flex:0 0 112px;object-fit:contain;border-radius:9px;background:white}
+#masPromoBanner .promoInfo{flex:1;min-width:0;overflow-wrap:anywhere}
+#masPromoBanner .promoPrice{font-size:1.4rem;font-weight:800;color:#166534}
+#masPromoBanner .promoTitle{font-size:1.12rem;font-weight:800;margin:4px 0}
+#masPromoBanner .promoLabel{font-weight:800;color:#925007;font-size:.85rem}
+#masPromoBanner .promoButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#masPromoBanner .promoButtons button{min-height:42px;padding:8px 12px}
+@media(max-width:420px){#masPromoBanner .promoPhoto{width:86px;height:86px;flex-basis:86px}}
+</style>
+<div class="promoCard"><img class="promoPhoto hidden" id="masPromoPhoto" alt=""><div class="promoInfo"><div class="promoLabel" id="masPromoLabel">FEATURED PRODUCT</div><div class="promoTitle" id="masPromoName"></div><div class="promoPrice" id="masPromoPrice"></div><div id="masPromoMessage"></div><div class="promoButtons"><button type="button" class="btn" id="masPromoView">VIEW PRODUCT</button><button type="button" class="smallbtn" id="masPromoPause" aria-pressed="false">Pause</button></div></div></div>
+</section>
 <section class='section'><div class='finder'><h2>Find Parts for Your Vehicle</h2><div class='row'><div class='field'><select id='vehicle'><option>Motorcycle</option><option>Car/Truck</option></select></div><div class='field'><input id='make' placeholder='Make e.g. Honda'></div><div class='field'><input id='model' placeholder='Model e.g. TMX 155'></div><div class='field'><input id='year' placeholder='Year'></div></div><button class='btn' onclick='findCompatible()'>Find Compatible Parts</button></div></section>
 <section class='section'><div class='panel'>
 <h2>Sales & Services</h2><p>Shop parts and supplies, inquire about vulcanizing, or request minor motorcycle repair.</p>
@@ -205,6 +219,16 @@ GAMAY SALES & SERVICES
 </div>
 <div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button></div>
 <div id='adminProtected' class='hidden'>
+<div class="panel" style="margin:10px 0" id="masPromoAdmin">
+<h3>📢 Manage Banner Advertisement</h3>
+<p>Choose a priority product, enter the number of days, and save. When it expires, all available products rotate automatically.</p>
+<label>Banner product<select id="masPromoSelect"><option value="">Select product</option></select></label>
+<label>Promotional message (optional)<input id="masPromoText" maxlength="180" placeholder="Order yours today!"></label>
+<div class="row"><label class="field">Duration (days)<input id="masPromoDays" type="number" min="1" step="1" value="1"></label><label class="field">Rotation (seconds)<input id="masPromoSeconds" type="number" min="3" max="30" step="1" value="3"></label></div>
+<div class="row"><button class="btn" type="button" id="masPromoSave">SAVE PRIORITY AD</button><button class="btn secondary" type="button" id="masPromoRotate">START AUTO ROTATION</button><button class="smallbtn danger" type="button" id="masPromoHide">HIDE BANNER</button></div>
+<p id="masPromoStatus" role="status">Loading advertisement settings…</p>
+</div>
+
 <div style='margin:10px 0'><button class='btn' onclick='openProductForm()'>ADD / UPDATE PRODUCT</button></div>
 <div class='panel service-nav'><button class='btn' onclick="show('serviceAdmin')">MANAGE SERVICES & REPAIRS</button><button class='btn' onclick="show('posPage')">COUNTER / POS SALE</button><button class='btn' onclick="show('eloadPage')">📱 MOBILE E-LOADING</button><button class='btn' onclick="show('internetPage')">🌐 INTERNET SERVICES</button><button class='btn' onclick="show('reportsPage')">REPORTS</button><button class='btn' onclick="show('fuelAdminPage')">FUEL OPERATIONS</button><button class='btn danger' onclick="show('inquiryPage')">OPEN INQUIRY CHAT</button><button class='btn danger' onclick="clearTestTransactions()">CLEAR / RESET ONLINE PILOT TRANSACTIONS</button></div><br>
 <div class='panel'><div class='adminbar'><h3>🛍 Partner Seller Submissions</h3><button class='smallbtn' onclick='loadAdminData()'>Refresh</button></div><p class='wishlist-note'>Only listings you approve appear to customers. Approving a listing does not add it to store inventory or checkout.</p><div id='adminPartnerListings'></div></div><br><div class='panel'><h3>Online Orders</h3><div id='adminOrders'></div></div><br>
@@ -260,7 +284,7 @@ function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:
 function mapService(s){return {id:Number(s.id),name:s.name,type:s.service_type,price:Number(s.standard_charge),time:s.estimated_time||'',desc:s.description||'',active:true}}
 function mapAdminService(s){return {id:Number(s.id),name:s.name,type:s.service_type,price:Number(s.standard_charge),time:s.estimated_time||'',desc:s.description||'',active:!!s.active}}
 
-async function loadPublicData(){try{let [pp,ss]=await Promise.all([rpc('mas_list_products'),rpc('mas_list_services')]);products=(pp||[]).map(mapPublicProduct);services=(ss||[]).map(mapService);renderProducts();renderWishlist();renderServices();refreshPOS();refreshServiceSelectors();updateCart();await loadPartnerListings()}catch(e){productGrid.innerHTML='<p>Online store data could not be loaded. Check the internet connection.</p>';console.error(e)}}
+async function loadPublicData(){try{let [pp,ss]=await Promise.all([rpc('mas_list_products'),rpc('mas_list_services')]);products=(pp||[]).map(mapPublicProduct);masPromo.render();void masPromo.read();services=(ss||[]).map(mapService);renderProducts();renderWishlist();renderServices();refreshPOS();refreshServiceSelectors();updateCart();await loadPartnerListings()}catch(e){productGrid.innerHTML='<p>Online store data could not be loaded. Check the internet connection.</p>';console.error(e)}}
 async function loadAdminData(){if(!await ensureAdminSession())return;try{let [pp,ss,oo,rr,tt,so,pl]=await Promise.all([
  tableGet('mas_products?select=*&order=name.asc',true),
  tableGet('mas_services?select=*&order=service_type.asc,name.asc',true),
@@ -269,7 +293,7 @@ async function loadAdminData(){if(!await ensureAdminSession())return;try{let [pp
  tableGet('mas_service_transactions?select=*&order=created_at.desc',true),
  tableGet('mas_special_orders?select=*&order=created_at.desc',true),
  tableGet('mas_partner_listings?select=*&order=created_at.desc',true)
-]);adminProducts=(pp||[]).map(mapAdminProduct);adminServices=(ss||[]).map(mapAdminService);orders=oo||[];serviceReq=rr||[];serviceTx=tt||[];specialOrders=so||[];adminPartnerListings=pl||[];renderPartnerAdmin();renderInventory();renderServiceInventory();renderServiceRequests();renderServiceHistory();renderOrders();renderSpecialOrders();await loadPublicData()}catch(e){alert('Unable to load admin data: '+e.message)}}
+]);adminProducts=(pp||[]).map(mapAdminProduct);adminServices=(ss||[]).map(mapAdminService);orders=oo||[];serviceReq=rr||[];serviceTx=tt||[];specialOrders=so||[];adminPartnerListings=pl||[];renderPartnerAdmin();renderInventory();renderServiceInventory();renderServiceRequests();renderServiceHistory();renderOrders();renderSpecialOrders();await loadPublicData();void masPromo.fill()}catch(e){alert('Unable to load admin data: '+e.message)}}
 
 
 async function loadPartnerListings(){try{partnerListings=await tableGet("mas_partner_listings?select=id,seller_name,seller_phone,item_name,category,brand,price,available_qty,description,compatibility,image_data,created_at&status=eq.approved&order=created_at.desc",false)||[];renderPartnerListings()}catch(e){partnerListings=[];document.getElementById('partnerListings').innerHTML='<p>Partner listings are temporarily unavailable.</p>';console.error(e)}}
@@ -281,7 +305,7 @@ async function submitPartnerListing(){if(sellerWebsite.value.trim())return;let p
 
 function init(){sellerCategory.innerHTML=categories.map(x=>`<option>${escapeText(x)}</option>`).join('');cats.innerHTML=categories.map(x=>`<div class='cat' onclick="filterCat('${x.replaceAll("'","\\'")}')">${x}</div>`).join('');category.innerHTML=categories.map(x=>`<option>${x}</option>`).join('');loadPublicData();updateCart();renderUnifiedHoses();refreshAdminState()}
 function availableStock(id){let p=products.find(x=>x.id==id);return p?Number(p.stock)||0:0}
-function renderProducts(filter=''){let q=(search.value||'').toLowerCase();let arr=products.filter(p=>p.active&&(!filter||p.category==filter)&&[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(q));productGrid.innerHTML=arr.length?arr.map(p=>`<article class='product'>${p.image?`<img class="thumb" src="${p.image}" alt="${escapeText(p.name)}">`:`<div class='photo'>⚙️</div>`}<h3>${escapeText(p.name)}</h3><small>${escapeText(p.brand)} • ${escapeText(p.sku)}</small><p class='price'>${money(p.price)}</p><div class='stock'>${p.stock>0?'Available: '+p.stock:'Out of Stock'}</div><p><small>${escapeText(p.make)} ${escapeText(p.model)} ${escapeText(p.year)}</small></p><button class='product-inquiry-btn' onclick='openProductInquiry(${p.id})'>💬 ASK ABOUT THIS PRODUCT</button>${p.stock>0?`<button class='btn' onclick='addCart(${p.id})'>Add to Cart</button>`:`<button class='wishlist-btn ${wishlistIds.includes(Number(p.id))?'selected':''}' data-wishlist-id='${p.id}' aria-pressed='${wishlistIds.includes(Number(p.id))}' onclick='toggleWishlist(${p.id})'><span class='heart' aria-hidden='true'>${wishlistIds.includes(Number(p.id))?'♥':'♡'}</span><span>${wishlistIds.includes(Number(p.id))?'Wishlisted':'Wishlist'}</span></button><button class='btn' onclick='openSpecialOrder(${p.id})'>SPECIAL ORDER</button>`}</article>`).join(''):'<p>No matching products found.</p>'}
+function renderProducts(filter=''){let q=(search.value||'').toLowerCase();let arr=products.filter(p=>p.active&&(!filter||p.category==filter)&&[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(q));productGrid.innerHTML=arr.length?arr.map(p=>`<article class='product' data-mas-promo-product='${p.id}'>${p.image?`<img class="thumb" src="${p.image}" alt="${escapeText(p.name)}">`:`<div class='photo'>⚙️</div>`}<h3>${escapeText(p.name)}</h3><small>${escapeText(p.brand)} • ${escapeText(p.sku)}</small><p class='price'>${money(p.price)}</p><div class='stock'>${p.stock>0?'Available: '+p.stock:'Out of Stock'}</div><p><small>${escapeText(p.make)} ${escapeText(p.model)} ${escapeText(p.year)}</small></p><button class='product-inquiry-btn' onclick='openProductInquiry(${p.id})'>💬 ASK ABOUT THIS PRODUCT</button>${p.stock>0?`<button class='btn' onclick='addCart(${p.id})'>Add to Cart</button>`:`<button class='wishlist-btn ${wishlistIds.includes(Number(p.id))?'selected':''}' data-wishlist-id='${p.id}' aria-pressed='${wishlistIds.includes(Number(p.id))}' onclick='toggleWishlist(${p.id})'><span class='heart' aria-hidden='true'>${wishlistIds.includes(Number(p.id))?'♥':'♡'}</span><span>${wishlistIds.includes(Number(p.id))?'Wishlisted':'Wishlist'}</span></button><button class='btn' onclick='openSpecialOrder(${p.id})'>SPECIAL ORDER</button>`}</article>`).join(''):'<p>No matching products found.</p>'}
 function filterCat(c){show('store');renderProducts(c);document.getElementById('products').scrollIntoView()}
 function findCompatible(){let q=[make.value,model.value,year.value].filter(Boolean).join(' ').toLowerCase();search.value=q;renderProducts();document.getElementById('products').scrollIntoView()}
 function addCart(id){let av=availableStock(id),x=cart.find(i=>i.id==id),next=x?x.qty+1:1;if(av<1){alert('This product is currently out of stock.');return}if(next>av){alert('Only '+av+' piece(s) are currently available.');return}if(x)x.qty=next;else cart.push({id,qty:1});persistCart();updateCart()}
@@ -506,6 +530,102 @@ try{
   h.innerHTML='';
 }}
 
+
+function setupMasPromo(){
+  const el=id=>document.getElementById(id);
+  let config=null, displayed=null, signature='', paused=false, focusPaused=false, request=0, index=0, lastSwitch=Date.now(), mode='';
+  const eligible=()=>products.filter(p=>p.active&&p.stock>0).slice().sort((a,b)=>a.id-b.id);
+  function priority(list,now){return config?.enabled&&config.product_id&&Date.parse(config.expires_at)>now?list.find(p=>String(p.id)===String(config.product_id)):null}
+  function hide(){el('masPromoBanner').classList.add('hidden');displayed=null;signature='';}
+  function render(){
+    const list=eligible(), now=Date.now();
+    if(!config?.enabled||!list.length){hide();return}
+    const fixed=priority(list,now), nextMode=fixed?'priority':'rotation';
+    if(nextMode!==mode){mode=nextMode;index=0;lastSwitch=now}
+    const delay=Math.max(3,Math.min(30,Number(config.rotation_seconds)||3))*1000;
+    if(!fixed&&!paused&&!focusPaused&&now-lastSwitch>=delay){index=(index+Math.floor((now-lastSwitch)/delay))%list.length;lastSwitch=now}
+    if(index>=list.length)index=0;
+    const p=fixed||list[index], msg=fixed?(config.message||'Order yours today!'):'Shop now — available in store.';
+    displayed=p;
+    const key=JSON.stringify([p.id,p.name,p.price,p.image,msg,nextMode]);
+    if(key!==signature){
+      signature=key;
+      el('masPromoLabel').textContent=fixed?'⭐ PRIORITY PRODUCT ADVERTISEMENT':'⭐ FEATURED PRODUCT';
+      el('masPromoName').textContent=p.name;el('masPromoPrice').textContent=money(p.price);el('masPromoMessage').textContent=msg;
+      const img=el('masPromoPhoto');
+      if(p.image&&/^(https?:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(p.image)){
+        if(img.getAttribute('src')!==p.image)img.src=p.image;
+        img.classList.remove('hidden');
+      }else{img.removeAttribute('src');img.classList.add('hidden')}
+    }
+    el('masPromoPause').classList.toggle('hidden',!!fixed||list.length<2);
+    el('masPromoBanner').classList.remove('hidden');
+  }
+  async function read(){
+    const token=++request;
+    try{const rows=await tableGet('mas_banner_settings?id=eq.1&select=id,enabled,product_id,message,expires_at,rotation_seconds');
+      if(token!==request)return false;
+      if(!Array.isArray(rows)||!rows[0])throw Error('Advertisement settings missing');
+      const next=rows[0];if(JSON.stringify(config)!==JSON.stringify(next)){config=next;index=0;lastSwitch=Date.now();signature=''}
+      render();return true;
+    }catch(e){console.warn('Banner settings unavailable',e);return false}
+  }
+  function status(){
+    if(!config)return 'Advertisement settings unavailable.';
+    if(!config.enabled)return 'Banner hidden.';
+    const p=priority(eligible(),Date.now());
+    if(p)return 'Priority: '+p.name+' • Ends '+new Date(config.expires_at).toLocaleString('en-PH',{timeZone:'Asia/Manila'});
+    return 'Automatic rotation • '+config.rotation_seconds+' seconds per available product.';
+  }
+  async function fill(){
+    const select=el('masPromoSelect');
+    select.replaceChildren(new Option('Select product',''));
+    for(const p of eligible())select.add(new Option(p.name+' — '+money(p.price),String(p.id)));
+    if(!await read()){el('masPromoStatus').textContent=status();return}
+    select.value=priority(eligible(),Date.now())?String(config.product_id):'';
+    el('masPromoText').value=select.value?config.message:'';
+    el('masPromoSeconds').value=config.rotation_seconds;
+    el('masPromoDays').value=select.value?Math.max(1,Math.ceil((Date.parse(config.expires_at)-Date.now())/86400000)):1;
+    el('masPromoStatus').textContent=status();
+  }
+  async function save(action){
+    const buttons=['masPromoSave','masPromoRotate','masPromoHide'].map(el);
+    if(buttons.some(b=>b.disabled))return;
+    buttons.forEach(b=>b.disabled=true);
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      let seconds=Number(el('masPromoSeconds').value);
+      if(!Number.isInteger(seconds)||seconds<3||seconds>30)throw Error('Enter 3 to 30 rotation seconds.');
+      let payload={enabled:action!=='hide',rotation_seconds:seconds,product_id:null,message:'',expires_at:null};
+      if(action==='priority'){
+        const p=eligible().find(x=>String(x.id)===el('masPromoSelect').value),days=Number(el('masPromoDays').value);
+        if(!p)throw Error('Select an available product.');
+        if(!Number.isSafeInteger(days)||days<1||days>3650)throw Error('Enter 1 to 3650 whole days.');
+        payload={...payload,product_id:p.id,message:el('masPromoText').value.trim().slice(0,180),expires_at:new Date(Date.now()+days*86400000).toISOString()};
+      }
+      if(action==='hide')payload={enabled:false};
+      ++request;
+      const rows=await tableWrite('mas_banner_settings?id=eq.1','PATCH',payload,true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check your admin access.');
+      ++request;config=rows[0];paused=false;focusPaused=false;index=0;lastSwitch=Date.now();signature='';el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false');render();
+      el('masPromoStatus').textContent='Saved. '+status();
+    }catch(e){el('masPromoStatus').textContent='Unable to save: '+e.message}
+    finally{buttons.forEach(b=>b.disabled=false)}
+  }
+  el('masPromoView').addEventListener('click',()=>{if(!displayed)return;const id=displayed.id;search.value='';renderProducts();const target=document.querySelector('[data-mas-promo-product="'+id+'"]');(target||el('products')).scrollIntoView({block:'start'});});
+  el('masPromoPhoto').addEventListener('error',()=>el('masPromoPhoto').classList.add('hidden'));
+  el('masPromoPause').addEventListener('click',()=>{paused=!paused;lastSwitch=Date.now();el('masPromoPause').textContent=paused?'Resume':'Pause';el('masPromoPause').setAttribute('aria-pressed',String(paused))});
+  el('masPromoView').addEventListener('focus',()=>{focusPaused=true;lastSwitch=Date.now()});
+  el('masPromoView').addEventListener('blur',()=>{focusPaused=false;lastSwitch=Date.now()});
+  el('masPromoSave').addEventListener('click',()=>save('priority'));
+  el('masPromoRotate').addEventListener('click',()=>save('rotation'));
+  el('masPromoHide').addEventListener('click',()=>save('hide'));
+  setInterval(()=>{if(!document.hidden&&!el('store').classList.contains('hidden'))render()},250);
+  setInterval(()=>{if(!document.hidden)read()},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)read()});
+  return {read,fill,render};
+}
+const masPromo=setupMasPromo();
 init();setTimeout(updateFinanceHint,0);
 </script>
 <script>
