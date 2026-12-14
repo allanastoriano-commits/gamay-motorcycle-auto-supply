@@ -221,7 +221,7 @@ GAMAY SALES & SERVICES
 <div id='adminProtected' class='hidden'>
 <div class="panel" style="margin:10px 0" id="masPromoAdmin">
 <h3>📢 Manage Banner Advertisement</h3>
-<p>Choose a priority product, enter the number of days, and save. When it expires, all available products rotate automatically.</p>
+<p>Choose a priority product, enter the number of days, and save. When it expires, all available products rotate automatically until an admin changes these settings.</p>
 <label>Banner product<select id="masPromoSelect"><option value="">Select product</option></select></label>
 <label>Promotional message (optional)<input id="masPromoText" maxlength="180" placeholder="Order yours today!"></label>
 <div class="row"><label class="field">Duration (days)<input id="masPromoDays" type="number" min="1" step="1" value="1"></label><label class="field">Rotation (seconds)<input id="masPromoSeconds" type="number" min="3" max="30" step="1" value="3"></label></div>
@@ -329,7 +329,7 @@ async function completeSpecialOrder(id){if(!await ensureAdminSession()){alert('A
 
 function toggleProof(){proofWrap.classList.toggle('hidden',paymentMethod.value!=='GCash')}
 
-async function show(id){['store','sellerListingPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage');scrollTo(0,0)}
+async function show(id){if(id!=='store')masPromo.resume();['store','sellerListingPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage');scrollTo(0,0)}
 
 async function saveProduct(){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={name:pname.value.trim(),sku:sku.value.trim(),brand:brand.value.trim(),category:category.value,cost:+cost.value||0,price:+price.value||0,stock:+stock.value||0,reorder_level:+reorder.value||0,make:compatMake.value.trim(),model:compatModel.value.trim(),year:compatYear.value.trim(),description:desc.value.trim(),image_url:pendingProductImage||'',active:active.checked,featured:featured.checked,new_arrival:newarrival.checked};if(!payload.name||!payload.sku||!payload.price){alert('Product Name, SKU and Selling Price are required.');return}try{let id=editId.value;if(id){let current=adminProducts.find(p=>p.id==id);if(!pendingProductImage&&current)payload.image_url=current.image||'';await tableWrite(`mas_products?id=eq.${encodeURIComponent(id)}`,'PATCH',payload,true)}else await tableWrite('mas_products','POST',payload,true);clearForm();await loadAdminData();alert('Product saved online.')}catch(e){alert('Product could not be saved: '+e.message)}}
 function editProduct(id){let p=adminProducts.find(x=>x.id==id);if(!p)return;editId.value=p.id;pname.value=p.name;sku.value=p.sku;brand.value=p.brand;category.value=p.category;cost.value=p.cost;price.value=p.price;stock.value=p.stock;reorder.value=p.reorder;compatMake.value=p.make;compatModel.value=p.model;compatYear.value=p.year;desc.value=p.desc;active.checked=p.active;featured.checked=p.featured;newarrival.checked=p.newarrival;pendingProductImage=p.image||'';if(p.image){photoPreview.src=p.image;photoPreview.classList.remove('hidden')}else photoPreview.classList.add('hidden');document.getElementById('productFormPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pname.focus(),350)}
@@ -533,17 +533,18 @@ try{
 
 function setupMasPromo(){
   const el=id=>document.getElementById(id);
-  let config=null, displayed=null, signature='', paused=false, focusPaused=false, request=0, index=0, lastSwitch=Date.now(), mode='';
+  let config=null, displayed=null, signature='', paused=false, request=0, index=0, lastSwitch=Date.now(), mode='';
   const eligible=()=>products.filter(p=>p.active&&p.stock>0).slice().sort((a,b)=>a.id-b.id);
   function priority(list,now){return config?.enabled&&config.product_id&&Date.parse(config.expires_at)>now?list.find(p=>String(p.id)===String(config.product_id)):null}
   function hide(){el('masPromoBanner').classList.add('hidden');displayed=null;signature='';}
+  function resume(){if(paused){paused=false;lastSwitch=Date.now();el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false')}}
   function render(){
     const list=eligible(), now=Date.now();
     if(!config?.enabled||!list.length){hide();return}
     const fixed=priority(list,now), nextMode=fixed?'priority':'rotation';
     if(nextMode!==mode){mode=nextMode;index=0;lastSwitch=now}
     const delay=Math.max(3,Math.min(30,Number(config.rotation_seconds)||3))*1000;
-    if(!fixed&&!paused&&!focusPaused&&now-lastSwitch>=delay){index=(index+Math.floor((now-lastSwitch)/delay))%list.length;lastSwitch=now}
+    if(!fixed&&!paused&&now-lastSwitch>=delay){index=(index+Math.floor((now-lastSwitch)/delay))%list.length;lastSwitch=now}
     if(index>=list.length)index=0;
     const p=fixed||list[index], msg=fixed?(config.message||'Order yours today!'):'Shop now — available in store.';
     displayed=p;
@@ -566,7 +567,7 @@ function setupMasPromo(){
     try{const rows=await tableGet('mas_banner_settings?id=eq.1&select=id,enabled,product_id,message,expires_at,rotation_seconds');
       if(token!==request)return false;
       if(!Array.isArray(rows)||!rows[0])throw Error('Advertisement settings missing');
-      const next=rows[0];if(JSON.stringify(config)!==JSON.stringify(next)){config=next;index=0;lastSwitch=Date.now();signature=''}
+      const next=rows[0];if(JSON.stringify(config)!==JSON.stringify(next)){config=next;resume();index=0;lastSwitch=Date.now();signature=''}
       render();return true;
     }catch(e){console.warn('Banner settings unavailable',e);return false}
   }
@@ -607,7 +608,7 @@ function setupMasPromo(){
       ++request;
       const rows=await tableWrite('mas_banner_settings?id=eq.1','PATCH',payload,true);
       if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check your admin access.');
-      ++request;config=rows[0];paused=false;focusPaused=false;index=0;lastSwitch=Date.now();signature='';el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false');render();
+      ++request;config=rows[0];resume();index=0;lastSwitch=Date.now();signature='';el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false');render();
       el('masPromoStatus').textContent='Saved. '+status();
     }catch(e){el('masPromoStatus').textContent='Unable to save: '+e.message}
     finally{buttons.forEach(b=>b.disabled=false)}
@@ -615,15 +616,13 @@ function setupMasPromo(){
   el('masPromoView').addEventListener('click',()=>{if(!displayed)return;const id=displayed.id;search.value='';renderProducts();const target=document.querySelector('[data-mas-promo-product="'+id+'"]');(target||el('products')).scrollIntoView({block:'start'});});
   el('masPromoPhoto').addEventListener('error',()=>el('masPromoPhoto').classList.add('hidden'));
   el('masPromoPause').addEventListener('click',()=>{paused=!paused;lastSwitch=Date.now();el('masPromoPause').textContent=paused?'Resume':'Pause';el('masPromoPause').setAttribute('aria-pressed',String(paused))});
-  el('masPromoView').addEventListener('focus',()=>{focusPaused=true;lastSwitch=Date.now()});
-  el('masPromoView').addEventListener('blur',()=>{focusPaused=false;lastSwitch=Date.now()});
   el('masPromoSave').addEventListener('click',()=>save('priority'));
   el('masPromoRotate').addEventListener('click',()=>save('rotation'));
   el('masPromoHide').addEventListener('click',()=>save('hide'));
   setInterval(()=>{if(!document.hidden&&!el('store').classList.contains('hidden'))render()},250);
   setInterval(()=>{if(!document.hidden)read()},30000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)read()});
-  return {read,fill,render};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){resume()}else{render();read()}});
+  return {read,fill,render,resume};
 }
 const masPromo=setupMasPromo();
 init();setTimeout(updateFinanceHint,0);
