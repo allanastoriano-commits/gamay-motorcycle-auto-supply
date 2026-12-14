@@ -1,4 +1,4 @@
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
-self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('Gamay Sales & Services — TEST',{body:'New sample inquiry. Tap to open the test inbox.',icon:new URL('../icon-192.png',self.registration.scope).href,tag:'mas-notification-test',renotify:true,data:{type:'mas-test'}}))});
+self.addEventListener('push',e=>{let live=false;try{live=e.data?.json()?.type==='mas-live'}catch{}e.waitUntil(self.registration.showNotification(live?'Gamay Sales & Services':'Gamay Sales & Services — TEST',{body:live?'New customer inquiry. Tap to open the private inbox.':'New sample inquiry. Tap to open the test inbox.',icon:new URL('../icon-192.png',self.registration.scope).href,tag:live?'mas-notification-live':'mas-notification-test',renotify:true,data:{type:live?'mas-live':'mas-test'}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.openWindow(new URL('./index.html',self.registration.scope).href))});
