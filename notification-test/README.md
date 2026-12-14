@@ -1,0 +1,9 @@
+# Inquiry notification test candidate
+This branch is separate from main. Do not merge until browser and backend tests pass.
+- Existing store auto-replies remain. A separate asynchronous request forwards inquiries, with explicit failure status.
+- Only authorized store admins can read the inbox and enroll devices. Pop-ups contain no customer message text.
+- Android Chrome FCM endpoint only. No customer contact collection or direct reply capability added.
+- The test schema and edge function are NOT deployed. Use a separate HTTPS preview origin and isolated test backend, with test admin data only; do not execute SQL in the shared live project during preview testing.
+- Configure server-only MAS_NOTIFY_TEST_VAPID_PUBLIC, MAS_NOTIFY_TEST_VAPID_PRIVATE, MAS_NOTIFY_TEST_VAPID_SUBJECT (valid mailto: or https: contact), MAS_NOTIFY_TEST_ORIGIN; generate separate VAPID keys securely. Never commit the private key. Edge handler authenticates admin via Supabase Auth and mas_admins; preview public send endpoint must have gateway JWT check disabled because customers do not sign in. Review abuse controls before production, including per-client throttling, CAPTCHA if needed, retention, and retry/outbox. A global test limit is not sufficient for public production.
+- Current candidate inherits the main store's shared backend URL and public key; use a separate test Supabase instance and change only preview configuration before running the preview. Provision matching test products and mas_admins membership. Do not publish the branch as production.
+- Test: sign in as test admin on Android Chrome, tap enable, grant permission, send test inquiry from a second device, confirm lock-screen notification and private inbox, test unauthorized access, disable alerts, then verify all previous store flows. Verify existing worker cache behavior on preview. Test duplicate and failure cases; no real inquiry data.
