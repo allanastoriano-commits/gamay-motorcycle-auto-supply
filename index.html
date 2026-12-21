@@ -75,6 +75,20 @@ GAMAY SALES & SERVICES
 
 <div class='wrap'><header class='top'><div class='brand'><img class='brand-logo' src='./gamay-sales-services-logo.webp' alt='Gamay Sales & Services — Gamay, Northern Samar'><div style='font-size:12px;font-weight:600;margin-top:4px;color:#dce2e8'>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel • Travel & Transport</div></div><input id='search' class='search' placeholder='Search products, parts, brand or item...' oninput='renderProducts()'></header>
 <main id='store'><section class='hero'><h1>PRODUCTS & SERVICES FOR EVERYDAY NEEDS</h1><p>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel • Travel & Transport</p><button class='btn' onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button> <button class='btn' style='background:#fff;color:#111;margin-left:6px' onclick="show('sellerListingPage')">SELL WITH US</button></section>
+<section class="section hidden" id="masAnnouncementBanner" aria-label="Announcements and promotions">
+<style>
+#masAnnouncementBanner .announcementCard{border:2px solid #e8b44e;border-radius:14px;background:linear-gradient(145deg,#fff8e8,#fff);color:#252014;padding:16px;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#masAnnouncementBanner .announcementCopy{flex:1;min-width:0}
+#masAnnouncementBanner .announcementTitle{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;color:#a32618;margin:0 0 8px}
+#masAnnouncementBanner .announcementMessage{font-size:1.05rem;line-height:1.55;font-weight:700;white-space:pre-wrap;color:#155e33}
+#masAnnouncementBanner img{width:min(100%,260px);max-height:230px;object-fit:contain;border-radius:10px;background:white}
+#masAnnouncementAdmin fieldset{border:0;margin:0;padding:0;min-width:0}
+#masAnnouncementAdmin .announcementPreview{display:block;max-width:min(100%,280px);max-height:160px;object-fit:contain;border-radius:9px;margin-bottom:8px}
+#masAnnouncementAdmin .announcementPreview.hidden{display:none}
+@media(max-width:520px){#masAnnouncementBanner .announcementCard{display:block}#masAnnouncementBanner img{display:block;margin:0 auto 12px}#masAnnouncementBanner img.hidden{display:none}}
+</style>
+<div class="announcementCard"><img id="masAnnouncementImage" class="hidden" alt="Promotional poster"><div class="announcementCopy"><h2 id="masAnnouncementTitle" class="announcementTitle"></h2><div id="masAnnouncementMessage" class="announcementMessage"></div></div></div>
+</section>
 <section class="section hidden" id="masPromoBanner" aria-label="Featured product advertisement">
 <style>
 #masPromoBanner .promoCard{border:2px solid #e8b44e;border-radius:14px;background:#fff8e8;color:#252014;padding:12px;display:flex;gap:12px;align-items:center}
@@ -224,6 +238,21 @@ GAMAY SALES & SERVICES
 <div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button></div>
 <div id='adminProtected' class='hidden'>
 <div class='panel'><h3>🔔 Customer Inquiry Notifications</h3><a class='btn' href='./notification-preview/index.html'>OPEN NOTIFICATION INBOX</a></div>
+<div class="panel" style="margin:10px 0" id="masAnnouncementAdmin">
+<h3>📣 Announcements &amp; Promotions</h3>
+<p>Publish an independent dashboard announcement, with an optional poster and an inclusive display date range (Philippine time). This does not change the rotating product banner.</p>
+<button class="smallbtn" type="button" id="masAnnouncementReload">REFRESH SETTINGS</button>
+<fieldset id="masAnnouncementFields" disabled>
+<label>Title<input id="masAnnouncementEditTitle" maxlength="100" placeholder="Gasoline Price Holiday!"></label>
+<label>Announcement / Promotion<textarea id="masAnnouncementEditMessage" maxlength="600" rows="5" placeholder="Enter the offer, dates and terms"></textarea></label>
+<div class="row"><label class="field">Show from<input id="masAnnouncementFrom" type="date"></label><label class="field">Show through (inclusive)<input id="masAnnouncementThrough" type="date"></label></div>
+<label>Optional poster (PNG, JPG, WebP or GIF, up to 300 KB)<input id="masAnnouncementFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<img id="masAnnouncementPreview" class="announcementPreview hidden" alt="Poster preview">
+<button type="button" class="smallbtn" id="masAnnouncementClearPhoto">REMOVE POSTER</button>
+<div class="row" style="margin-top:12px"><button class="btn" type="button" id="masAnnouncementPublish">PUBLISH / UPDATE</button><button class="smallbtn" type="button" id="masAnnouncementDraft">SAVE AS DRAFT</button><button class="smallbtn danger" type="button" id="masAnnouncementHide">HIDE ANNOUNCEMENT</button></div>
+</fieldset>
+<p id="masAnnouncementStatus" role="status">Load announcement settings after admin login.</p>
+</div>
 <div class="panel" style="margin:10px 0" id="masPromoAdmin">
 <h3>📢 Manage Banner Advertisement</h3>
 <p>Choose a priority product, enter the number of days, and save. When it expires, all available products rotate automatically until an admin changes these settings.</p>
@@ -285,7 +314,7 @@ async function refreshAdminSession(){if(!adminSession?.refresh_token)return fals
 async function ensureAdminSession(){if(!adminSession?.access_token)return false;let exp=Number(adminSession.expires_at||0);if(exp&&exp-Math.floor(Date.now()/1000)<60){if(!await refreshAdminSession())return false}try{let rows=await tableGet('mas_admins?select=user_id&limit=1',true);return Array.isArray(rows)&&rows.length>0}catch(e){return false}}
 async function adminLogin(){let email=masAdminEmail.value.trim(),password=masAdminPassword.value;if(!email||!password){alert('Enter the authorized admin email and password.');return}try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));if(!await ensureAdminSession()){adminLogout(false);alert('Login succeeded, but this account is not authorized for Motorcycle & Auto Supply administration.');return}masAdminPassword.value='';await refreshAdminState();alert('Admin login successful.')}catch(e){alert('Admin login failed: '+e.message)}}
 function adminLogout(showMsg=true){adminSession=null;localStorage.removeItem(SESSION_KEY);adminProtected.classList.add('hidden');adminSessionPanel.classList.add('hidden');adminLoginPanel.classList.remove('hidden');if(showMsg)alert('Admin logged out.')}
-async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';await loadAdminData()}
+async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';void masAnnouncement.fill();await loadAdminData()}
 
 function mapPublicProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,price:Number(p.price),stock:Number(p.available_stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:true,featured:!!p.featured,newarrival:!!p.new_arrival}}
 function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,cost:Number(p.cost),price:Number(p.price),stock:Number(p.stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:!!p.active,featured:!!p.featured,newarrival:!!p.new_arrival}}
@@ -737,6 +766,120 @@ function setupMasPromo(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden){resume()}else{render();read()}});
   return {read,fill,render,resume};
 }
+function setupMasAnnouncement(){
+  const el=id=>document.getElementById(id);
+  const endpoint='mas_announcement_settings?id=eq.1';
+  let current=null, editImage='', busy=false, loaded=false, generation=0, imageGeneration=0;
+  const today=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+  const validImage=value=>typeof value==='string'&&value.length<=410000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
+  function active(row){const d=today();return !!(row?.enabled&&row.display_from<=d&&d<=row.display_through)}
+  function picture(img,value){
+    if(validImage(value)){if(img.getAttribute('src')!==value)img.src=value;img.classList.remove('hidden')}
+    else{img.removeAttribute('src');img.classList.add('hidden')}
+  }
+  function render(){
+    const banner=el('masAnnouncementBanner');
+    if(!active(current)){banner.classList.add('hidden');el('masAnnouncementTitle').textContent='';el('masAnnouncementMessage').textContent='';picture(el('masAnnouncementImage'),'');return}
+    el('masAnnouncementTitle').textContent=current.title;
+    el('masAnnouncementMessage').textContent=current.message;
+    picture(el('masAnnouncementImage'),current.image_data);
+    banner.classList.remove('hidden');
+  }
+  async function read(){
+    const token=++generation;
+    try{
+      const rows=await tableGet(endpoint+'&select=enabled,title,message,display_from,display_through,image_data');
+      if(token!==generation)return false;
+      if(!Array.isArray(rows))throw Error('Invalid announcement response');
+      current=rows[0]||null;render();return true;
+    }catch(e){if(token===generation){current=null;render()}return false}
+  }
+  function status(row){
+    if(!row.enabled)return 'Hidden / draft — customers cannot see this announcement.';
+    if(today()<row.display_from)return 'Scheduled to appear from '+row.display_from+' through '+row.display_through+'.';
+    if(today()>row.display_through)return 'Expired — no longer visible.';
+    return 'Published — visible through '+row.display_through+' (Philippine time).';
+  }
+  function controls(){
+    el('masAnnouncementFields').disabled=busy||!loaded;
+    el('masAnnouncementReload').disabled=busy;
+  }
+  function fillFields(row){
+    ++imageGeneration;
+    el('masAnnouncementEditTitle').value=row.title||'';
+    el('masAnnouncementEditMessage').value=row.message||'';
+    el('masAnnouncementFrom').value=row.display_from||today();
+    el('masAnnouncementThrough').value=row.display_through||today();
+    editImage=validImage(row.image_data)?row.image_data:'';
+    el('masAnnouncementFile').value='';
+    picture(el('masAnnouncementPreview'),editImage);
+    el('masAnnouncementStatus').textContent=status(row);
+  }
+  async function fill(){
+    if(busy)return;
+    busy=true;loaded=false;controls();
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      const rows=await tableGet(endpoint+'&select=*',true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Announcement settings are unavailable.');
+      fillFields(rows[0]);loaded=true;
+    }catch(e){el('masAnnouncementStatus').textContent='Unable to load: '+e.message}
+    finally{busy=false;controls()}
+  }
+  async function save(action){
+    if(busy||!loaded)return;
+    busy=true;controls();
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      let payload={enabled:false};
+      if(action!=='hide'){
+        const title=el('masAnnouncementEditTitle').value.trim();
+        const message=el('masAnnouncementEditMessage').value.trim();
+        const display_from=el('masAnnouncementFrom').value,display_through=el('masAnnouncementThrough').value;
+        if(!title||title.length>100||!message||message.length>600)throw Error('Enter a title (max 100) and message (max 600 characters).');
+        if(!display_from||!display_through||display_from>display_through)throw Error('Choose a valid display date range.');
+        if(action==='publish'&&display_through<today())throw Error('The end date has already passed.');
+        payload={enabled:action==='publish',title,message,display_from,display_through,image_data:editImage};
+      }
+      const rows=await tableWrite(endpoint,'PATCH',payload,true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check admin access.');
+      ++generation;current=null;render();fillFields(rows[0]);
+      const refreshed=await read();
+      el('masAnnouncementStatus').textContent='Saved. '+status(rows[0])+(refreshed?'':' Public refresh unavailable; check connection.');
+    }catch(e){el('masAnnouncementStatus').textContent='Unable to save: '+e.message}
+    finally{busy=false;controls()}
+  }
+  el('masAnnouncementReload').addEventListener('click',fill);
+  el('masAnnouncementPublish').addEventListener('click',()=>save('publish'));
+  el('masAnnouncementDraft').addEventListener('click',()=>save('draft'));
+  el('masAnnouncementHide').addEventListener('click',()=>save('hide'));
+  el('masAnnouncementClearPhoto').addEventListener('click',()=>{
+    ++imageGeneration;editImage='';el('masAnnouncementFile').value='';picture(el('masAnnouncementPreview'),'');
+  });
+  el('masAnnouncementFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f||busy)return;
+    if(f.size>300000||!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){
+      e.target.value='';el('masAnnouncementStatus').textContent='Choose a supported poster image under 300 KB.';return;
+    }
+    const token=++imageGeneration;busy=true;controls();
+    try{
+      const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(Error('Image could not be read.'));reader.readAsDataURL(f)});
+      if(token!==imageGeneration)return;
+      if(!validImage(data))throw Error('Invalid image file.');
+      editImage=data;picture(el('masAnnouncementPreview'),editImage);
+      el('masAnnouncementStatus').textContent='Poster selected. Publish or save to apply the change.';
+    }catch(e){el('masAnnouncementStatus').textContent=e.message}
+    finally{busy=false;controls()}
+  });
+  el('masAnnouncementImage').addEventListener('error',()=>el('masAnnouncementImage').classList.add('hidden'));
+  el('masAnnouncementPreview').addEventListener('error',()=>el('masAnnouncementPreview').classList.add('hidden'));
+  controls();
+  setInterval(()=>{if(!document.hidden){render();void read()}},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();void read()}});
+  void read();
+  return {fill,read,render};
+}
+const masAnnouncement=setupMasAnnouncement();
 const masPromo=setupMasPromo();
 init();setTimeout(updateFinanceHint,0);
 </script>
