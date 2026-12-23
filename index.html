@@ -84,6 +84,12 @@ GAMAY SALES & SERVICES
 <style>
 #masAnnouncementBanner .announcementCard{border:2px solid #e8b44e;border-radius:14px;background:linear-gradient(145deg,#fff8e8,#fff);color:#252014;padding:16px;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 #masAnnouncementBanner .announcementCopy{flex:1;min-width:0}
+#masAnnouncementBanner .announcementVideoWrap{max-width:min(100%,300px);width:300px}
+#masAnnouncementBanner video,#masAnnouncementAdmin video{display:block;width:100%;max-height:240px;object-fit:contain;background:#111;border-radius:10px}
+#masAnnouncementBanner .announcementVideoWrap.hidden,#masAnnouncementBanner video.hidden,#masAnnouncementAdmin video.hidden{display:none}
+#masAnnouncementBanner .announcementVideoWrap button{width:100%;min-height:40px;margin-top:5px}
+#masAnnouncementBanner .announcementVideoWrap button.hidden{display:none}
+@media(max-width:520px){#masAnnouncementBanner .announcementVideoWrap{margin:0 auto 12px;width:100%;max-width:100%}}
 #masAnnouncementBanner .announcementTitle{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;color:#a32618;margin:0 0 8px}
 #masAnnouncementBanner .announcementMessage{font-size:1.05rem;line-height:1.55;font-weight:700;white-space:pre-wrap;color:#155e33}
 #masAnnouncementBanner img{width:min(100%,260px);max-height:230px;object-fit:contain;border-radius:10px;background:white}
@@ -92,7 +98,7 @@ GAMAY SALES & SERVICES
 #masAnnouncementAdmin .announcementPreview.hidden{display:none}
 @media(max-width:520px){#masAnnouncementBanner .announcementCard{display:block}#masAnnouncementBanner img{display:block;margin:0 auto 12px}#masAnnouncementBanner img.hidden{display:none}}
 </style>
-<div class="announcementCard"><img id="masAnnouncementImage" class="hidden" alt="Promotional poster"><div class="announcementCopy"><h2 id="masAnnouncementTitle" class="announcementTitle"></h2><div id="masAnnouncementMessage" class="announcementMessage"></div></div></div>
+<div class="announcementCard"><img id="masAnnouncementImage" class="hidden" alt="Promotional poster"><div id="masAnnouncementVideoWrap" class="announcementVideoWrap hidden"><video id="masAnnouncementVideo" class="hidden" muted playsinline controls preload="none" aria-label="Promotional video"></video><button type="button" class="smallbtn" id="masAnnouncementWatch">▶ Watch video</button><p id="masAnnouncementVideoStatus" role="status" class="muted"></p></div><div class="announcementCopy"><h2 id="masAnnouncementTitle" class="announcementTitle"></h2><div id="masAnnouncementMessage" class="announcementMessage"></div></div></div>
 </section>
 <section class="section hidden" id="masPromoBanner" aria-label="Featured product advertisement">
 <style>
@@ -250,7 +256,7 @@ GAMAY SALES & SERVICES
 <div class='panel'><h3>🔔 Customer Inquiry Notifications</h3><a class='btn' href='./notification-preview/index.html'>OPEN NOTIFICATION INBOX</a></div>
 <div class="panel" style="margin:10px 0" id="masAnnouncementAdmin">
 <h3>📣 Announcements &amp; Promotions</h3>
-<p>Publish an independent dashboard announcement, with an optional poster and an inclusive display date range (Philippine time). This does not change the rotating product banner.</p>
+<p>Publish an independent dashboard announcement, with an optional poster or short MP4 video and an inclusive display date range (Philippine time). This does not change the rotating product banner.</p>
 <button class="smallbtn" type="button" id="masAnnouncementReload">REFRESH SETTINGS</button>
 <fieldset id="masAnnouncementFields" disabled>
 <label>Title<input id="masAnnouncementEditTitle" maxlength="100" placeholder="Gasoline Price Holiday!"></label>
@@ -259,6 +265,11 @@ GAMAY SALES & SERVICES
 <label>Optional poster (PNG, JPG, WebP or GIF, up to 300 KB)<input id="masAnnouncementFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
 <img id="masAnnouncementPreview" class="announcementPreview hidden" alt="Poster preview">
 <button type="button" class="smallbtn" id="masAnnouncementClearPhoto">REMOVE POSTER</button>
+<label>Optional video (MP4, 5–15 seconds, up to 5 MB)<input id="masAnnouncementVideoFile" type="file" accept="video/mp4,.mp4"></label>
+<video id="masAnnouncementVideoPreview" class="hidden" controls playsinline preload="metadata" aria-label="Video preview"></video>
+<p id="masAnnouncementVideoEditStatus" role="status"></p>
+<button type="button" class="smallbtn" id="masAnnouncementClearVideo">REMOVE VIDEO</button>
+<p>Keep a poster as a fallback for customers with slow connections.</p>
 <div class="row" style="margin-top:12px"><button class="btn" type="button" id="masAnnouncementPublish">PUBLISH / UPDATE</button><button class="smallbtn" type="button" id="masAnnouncementDraft">SAVE AS DRAFT</button><button class="smallbtn danger" type="button" id="masAnnouncementHide">HIDE ANNOUNCEMENT</button></div>
 </fieldset>
 <p id="masAnnouncementStatus" role="status">Load announcement settings after admin login.</p>
@@ -825,6 +836,103 @@ function setupMasAnnouncement(){
   const el=id=>document.getElementById(id);
   const endpoint='mas_announcement_settings?id=eq.1';
   let current=null, editImage='', busy=false, loaded=false, generation=0, imageGeneration=0;
+  const bucket='mas-announcement-videos', limit=5000000;
+  const validPath=p=>typeof p==='string'&&/^clips\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.mp4$/.test(p);
+  const storagePath=p=>bucket+'/'+p.split('/').map(encodeURIComponent).join('/');
+  let savedPath='',editPath='',pendingVideo=null,previewObject='',previewGeneration=0;
+  let mediaPath='',mediaGeneration=0,mediaPending=false,visible=false,autoAttempted=false,autoPaused=false,mediaSignedAt=0;
+  const autoAllowed=()=>('IntersectionObserver' in window)&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  async function signVideo(path,admin=false){
+    if(!validPath(path))throw Error('Invalid video reference.');
+    const r=await fetch(SB_URL+'/storage/v1/object/sign/'+storagePath(path),{method:'POST',headers:authHeaders(admin,{'Content-Type':'application/json'}),body:JSON.stringify({expiresIn:600}),cache:'no-store'});
+    const data=await parseResponse(r);
+    const url=new URL(data.signedURL||data.signedUrl||'',SB_URL+'/storage/v1/');
+    // Supabase returns /object/sign/... or /storage/v1/object/sign/...
+    const normalized=url.pathname.startsWith('/object/sign/')?new URL('/storage/v1'+url.pathname+url.search,SB_URL):url;
+    if(normalized.origin!==new URL(SB_URL).origin||normalized.pathname!=='/storage/v1/object/sign/'+storagePath(path)||!normalized.searchParams.has('token'))throw Error('Invalid video access URL.');
+    return normalized.href;
+  }
+  async function uploadVideo(file){
+    const path='clips/'+crypto.randomUUID()+'.mp4';
+    const response=await fetch(SB_URL+'/storage/v1/object/'+storagePath(path),{method:'POST',headers:authHeaders(true,{'Content-Type':'video/mp4','x-upsert':'false','Cache-Control':'max-age=0'}),body:file});
+    await parseResponse(response);return path;
+  }
+  async function removeUnusedVideo(path){
+    if(!validPath(path))return true;
+    try{
+      const r=await fetch(SB_URL+'/storage/v1/object/'+bucket,{method:'DELETE',headers:authHeaders(true,{'Content-Type':'application/json'}),body:JSON.stringify({prefixes:[path]})});
+      const data=await parseResponse(r);return Array.isArray(data)&&data.length===1;
+    }catch(e){return false}
+  }
+  async function verifyVideo(file){
+    if(file.type!=='video/mp4'||file.size===0||file.size>limit)throw Error('Choose an MP4 video up to 5 MB.');
+    // Require an MP4 container signature in addition to the reported MIME type.
+    const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+    if(bytes.length<12||String.fromCharCode(...bytes.slice(4,8))!=='ftyp')throw Error('Invalid MP4 container.');
+    const url=URL.createObjectURL(file),probe=document.createElement('video');
+    try{
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('Could not read video. Try a standard MP4.')),10000);
+        probe.onloadedmetadata=()=>{clearTimeout(timer);resolve()};
+        probe.onerror=()=>{clearTimeout(timer);reject(Error('Video cannot be played. Try MP4 H.264/AAC.'))};
+        probe.preload='metadata';probe.src=url;
+      });
+      if(!Number.isFinite(probe.duration)||probe.duration<5||probe.duration>15.05||!probe.videoWidth||!probe.videoHeight)throw Error('Video must be 5–15 seconds long.');
+    }finally{probe.removeAttribute('src');probe.load();URL.revokeObjectURL(url)}
+  }
+  function resetPreview(){
+    ++previewGeneration;const v=el('masAnnouncementVideoPreview');v.pause();v.removeAttribute('src');v.load();v.classList.add('hidden');
+    if(previewObject){URL.revokeObjectURL(previewObject);previewObject=''}
+  }
+  async function previewSaved(path){
+    resetPreview();const token=previewGeneration;
+    if(!validPath(path)){el('masAnnouncementVideoEditStatus').textContent='No video selected.';return}
+    el('masAnnouncementVideoEditStatus').textContent='Saved video selected.';
+    try{const url=await signVideo(path,true);if(token!==previewGeneration)return;const v=el('masAnnouncementVideoPreview');v.src=url;v.classList.remove('hidden')}
+    catch(e){if(token===previewGeneration)el('masAnnouncementVideoEditStatus').textContent='Saved video selected; preview unavailable.'}
+  }
+  function resetPublicMedia(){
+    ++mediaGeneration;mediaPending=false;autoAttempted=false;autoPaused=false;mediaSignedAt=0;
+    const v=el('masAnnouncementVideo');v.pause();v.removeAttribute('src');v.load();v.classList.add('hidden');v.muted=true;
+    el('masAnnouncementWatch').classList.remove('hidden');el('masAnnouncementVideoStatus').textContent='';
+  }
+  async function startPublicVideo(automatic=false){
+    if(!mediaPath||mediaPending||!visible||document.hidden)return;
+    const v=el('masAnnouncementVideo'),watch=el('masAnnouncementWatch'),status=el('masAnnouncementVideoStatus');
+    if(automatic&&(!autoAllowed()||autoAttempted))return;
+    if(automatic)autoAttempted=true;
+    if(v.getAttribute('src')&&Date.now()-mediaSignedAt<540000){try{await v.play();watch.classList.add('hidden')}catch(e){watch.classList.remove('hidden')}return}
+    const token=mediaGeneration;mediaPending=true;status.textContent='Loading video…';
+    try{
+      const url=await signVideo(mediaPath);
+      if(token!==mediaGeneration)return;
+      if(!visible||document.hidden){if(automatic)autoAttempted=false;status.textContent='';return}
+      v.src=url;mediaSignedAt=Date.now();v.muted=true;v.classList.remove('hidden');
+      try{await v.play();if(token===mediaGeneration)watch.classList.add('hidden')}catch(e){if(token===mediaGeneration)watch.classList.remove('hidden')}
+      if(token===mediaGeneration)status.textContent='';
+    }catch(e){if(token===mediaGeneration){status.textContent='Video unavailable. Try again.';watch.classList.remove('hidden')}}
+    finally{if(token===mediaGeneration)mediaPending=false}
+  }
+  function publicMedia(path){
+    const next=validPath(path)?path:'',wrap=el('masAnnouncementVideoWrap');
+    if(next!==mediaPath){resetPublicMedia();mediaPath=next}
+    wrap.classList.toggle('hidden',!next);
+    // Only fetch media when the visible banner enters the viewport.
+    if(next&&visible&&!document.hidden)void startPublicVideo(true);
+  }
+  const publicVideo=el('masAnnouncementVideo'),publicWrap=el('masAnnouncementVideoWrap');
+  function updateVisibility(next){
+    visible=next;
+    if(!next||document.hidden){if(!publicVideo.paused&&!publicVideo.ended){autoPaused=true;publicVideo.pause()}return}
+    if(autoPaused){autoPaused=false;if(autoAllowed())void startPublicVideo(false)}
+    else void startPublicVideo(true);
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(entries=>updateVisibility(entries[0].isIntersecting),{threshold:0.15}).observe(publicWrap)}
+  else {visible=true;} // No automatic network request on old browsers until manually opened.
+  document.addEventListener('visibilitychange',()=>updateVisibility(visible));
+  el('masAnnouncementWatch').addEventListener('click',()=>void startPublicVideo(false));
+  publicVideo.addEventListener('playing',()=>el('masAnnouncementImage').classList.add('hidden'));
+  publicVideo.addEventListener('error',()=>{picture(el('masAnnouncementImage'),current?.image_data);if(mediaPath&&publicVideo.getAttribute('src')){publicVideo.removeAttribute('src');publicVideo.classList.add('hidden');el('masAnnouncementWatch').classList.remove('hidden');el('masAnnouncementVideoStatus').textContent='Video could not play. Tap to retry.'}});
   const today=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
   const validImage=value=>typeof value==='string'&&value.length<=410000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
   function active(row){const d=today();return !!(row?.enabled&&row.display_from<=d&&d<=row.display_through)}
@@ -834,16 +942,19 @@ function setupMasAnnouncement(){
   }
   function render(){
     const banner=el('masAnnouncementBanner');
-    if(!active(current)){banner.classList.add('hidden');el('masAnnouncementTitle').textContent='';el('masAnnouncementMessage').textContent='';picture(el('masAnnouncementImage'),'');return}
+    if(!active(current)){banner.classList.add('hidden');el('masAnnouncementTitle').textContent='';el('masAnnouncementMessage').textContent='';picture(el('masAnnouncementImage'),'');publicMedia('');return}
     el('masAnnouncementTitle').textContent=current.title;
     el('masAnnouncementMessage').textContent=current.message;
-    picture(el('masAnnouncementImage'),current.image_data);
+    picture(el('masAnnouncementImage'),current.image_data);publicMedia(current.video_path);
+    if(mediaPath&&publicVideo.getAttribute('src')&&!publicVideo.classList.contains('hidden')&&publicVideo.readyState>=2)el('masAnnouncementImage').classList.add('hidden');
     banner.classList.remove('hidden');
   }
   async function read(){
     const token=++generation;
     try{
-      const rows=await tableGet(endpoint+'&select=enabled,title,message,display_from,display_through,image_data');
+      let rows;
+      try{rows=await tableGet(endpoint+'&select=enabled,title,message,display_from,display_through,image_data,video_path')}
+      catch(e){rows=await tableGet(endpoint+'&select=enabled,title,message,display_from,display_through,image_data')}
       if(token!==generation)return false;
       if(!Array.isArray(rows))throw Error('Invalid announcement response');
       current=rows[0]||null;render();return true;
@@ -868,6 +979,12 @@ function setupMasAnnouncement(){
     editImage=validImage(row.image_data)?row.image_data:'';
     el('masAnnouncementFile').value='';
     picture(el('masAnnouncementPreview'),editImage);
+    savedPath=editPath=validPath(row.video_path)?row.video_path:'';pendingVideo=null;
+    el('masAnnouncementVideoFile').value='';
+    const supported=Object.hasOwn(row,'video_path');
+    el('masAnnouncementVideoFile').disabled=!supported;
+    el('masAnnouncementClearVideo').disabled=!supported;
+    if(supported)void previewSaved(editPath);else{resetPreview();el('masAnnouncementVideoEditStatus').textContent='Video support is not activated on the server.'}
     el('masAnnouncementStatus').textContent=status(row);
   }
   async function fill(){
@@ -884,6 +1001,7 @@ function setupMasAnnouncement(){
   async function save(action){
     if(busy||!loaded)return;
     busy=true;controls();
+    let uploaded='',prior=savedPath,committed=false;
     try{
       if(!await ensureAdminSession())throw Error('Authorized admin login required.');
       let payload={enabled:false};
@@ -895,15 +1013,37 @@ function setupMasAnnouncement(){
         if(!display_from||!display_through||display_from>display_through)throw Error('Choose a valid display date range.');
         if(action==='publish'&&display_through<today())throw Error('The end date has already passed.');
         payload={enabled:action==='publish',title,message,display_from,display_through,image_data:editImage};
+        if(!el('masAnnouncementVideoFile').disabled){
+          if(pendingVideo){el('masAnnouncementVideoEditStatus').textContent='Uploading video…';uploaded=await uploadVideo(pendingVideo)}
+          payload.video_path=uploaded||editPath;
+        }
       }
       const rows=await tableWrite(endpoint,'PATCH',payload,true);
       if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check admin access.');
+      committed=true;
       ++generation;current=null;render();fillFields(rows[0]);
       const refreshed=await read();
-      el('masAnnouncementStatus').textContent='Saved. '+status(rows[0])+(refreshed?'':' Public refresh unavailable; check connection.');
-    }catch(e){el('masAnnouncementStatus').textContent='Unable to save: '+e.message}
+      const cleanup=prior&&prior!==savedPath?await removeUnusedVideo(prior):true;
+      el('masAnnouncementStatus').textContent='Saved. '+status(rows[0])+(refreshed?'':' Public refresh unavailable; check connection.')+(cleanup?'':' Previous unused clip could not be cleaned up automatically.');
+    }catch(e){
+      // Never delete a referenced clip: the storage DELETE policy rejects it.
+      if(uploaded&&!committed)await removeUnusedVideo(uploaded);
+      el('masAnnouncementStatus').textContent='Unable to save: '+e.message;
+    }
     finally{busy=false;controls()}
   }
+  el('masAnnouncementClearVideo').addEventListener('click',()=>{resetPreview();editPath='';pendingVideo=null;el('masAnnouncementVideoFile').value='';el('masAnnouncementVideoEditStatus').textContent='Video removed from edit. Publish or save to apply.'});
+  el('masAnnouncementVideoFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f||busy)return;
+    busy=true;controls();
+    try{
+      await verifyVideo(f);resetPreview();pendingVideo=f;editPath='';
+      previewObject=URL.createObjectURL(f);
+      const v=el('masAnnouncementVideoPreview');v.src=previewObject;v.classList.remove('hidden');
+      el('masAnnouncementVideoEditStatus').textContent='Video ready. Publish or save as draft to upload.';
+    }catch(err){el('masAnnouncementVideoEditStatus').textContent=err.message;el('masAnnouncementVideoFile').value=''}
+    finally{busy=false;controls()}
+  });
   el('masAnnouncementReload').addEventListener('click',fill);
   el('masAnnouncementPublish').addEventListener('click',()=>save('publish'));
   el('masAnnouncementDraft').addEventListener('click',()=>save('draft'));
