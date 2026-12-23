@@ -1,0 +1,904 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Gamay Sales & Services</title><style>
+:root{--red:#ef2026;--dark:#101923;--bg:#f4f6f8;--card:#fff;--muted:#66717c}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#111}.top{background:var(--dark);color:#fff;padding:16px;position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:22px}.brand b{color:var(--red)}.brand-logo{display:block;width:min(100%,520px);height:auto;max-height:180px;object-fit:contain;object-position:left center;margin-bottom:8px}.search{margin-top:12px;width:100%;padding:14px;border-radius:12px;border:0;font-size:16px}.wrap{max-width:1050px;margin:auto}.hero{margin:14px;background:linear-gradient(120deg,#111,#2b2f35);color:white;border-radius:18px;padding:26px}.hero h1{margin:0 0 8px;font-size:30px;text-align:center}.btn{border:0;background:var(--red);color:#fff;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer}.section{padding:10px 14px}.section h2{margin:8px 0 12px}.finder,.panel{background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 12px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.cat{background:#fff;border-radius:14px;padding:18px 8px;text-align:center;font-weight:800;box-shadow:0 2px 10px #0001}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.product{background:white;border-radius:14px;padding:13px;box-shadow:0 2px 10px #0001}.photo{height:120px;border-radius:10px;background:#edf0f2;display:grid;place-items:center;font-size:45px}.price{font-size:20px;font-weight:900}.stock{color:#07963c;font-size:13px}.wishlist-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:8px 0 0;padding:10px 12px;border:1px solid #efb8c4;border-radius:10px;background:#fff7f8;color:#a32645;font-weight:800;cursor:pointer}.wishlist-btn:hover,.wishlist-btn.selected{background:#ffecef;border-color:#de8fa1}.wishlist-btn .heart{font-size:19px;line-height:1}.wishlist-note{color:#66717c;font-size:13px;margin:0 0 14px}.wishlist-grid{margin-top:12px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{flex:1;min-width:150px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd3d9;border-radius:9px;margin:5px 0 10px;font-size:15px}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px}.nav button{border:0;background:none;font-weight:700}.hidden{display:none}.adminbar{display:flex;justify-content:space-between;align-items:center}.badge{background:#e9eef2;padding:5px 8px;border-radius:8px;font-size:12px}.danger{background:#555}.cartline{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:9px 0}@media(min-width:700px){.hero{padding:38px}.hero h1{font-size:40px}}
+
+.service-card{background:#fff;border-radius:14px;padding:15px;box-shadow:0 2px 10px #0001;border-top:4px solid var(--red)}
+.service-card h3{margin:6px 0}.service-icon{font-size:34px}.service-price{font-weight:900;font-size:18px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{border:1px solid #d7dde2;background:#fff;padding:9px;border-radius:9px}.inquiry-float{position:fixed!important;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#dcecff,#fff)!important;border:1px solid #c9dff6!important;border-radius:32px!important;box-shadow:0 4px 12px #143b652b;color:#155da5!important;padding:13px 17px!important;font-size:15px!important;font-weight:800!important;white-space:nowrap;cursor:pointer}.nav button.inquiry-float.hidden{display:none!important}@media(min-width:700px){.inquiry-float{right:24px;bottom:24px}}.product-inquiry-btn{width:100%;margin:8px 0;border:1px solid #d9b930;background:#fff6c9;color:#473b0c;padding:10px;border-radius:9px;font-weight:800;cursor:pointer}
+.partner-card{background:#fff;border:1px solid #d8e2ea;border-radius:14px;padding:14px;box-shadow:0 2px 10px #0001}.partner-card h3{margin:8px 0}.partner-tag{display:inline-block;background:#eaf4ff;color:#155da5;padding:5px 9px;border-radius:20px;font-size:13px;font-weight:700}.seller-form{max-width:760px;margin:auto}.seller-photo-preview{max-width:220px;max-height:180px;object-fit:contain;border-radius:10px}.seller-consent{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.seller-consent input{width:auto;margin-top:4px}
+.chatbox{height:260px;overflow:auto;background:#f6f8fa;border:1px solid #dde3e8;border-radius:12px;padding:10px;margin-bottom:10px}
+.msg{max-width:85%;padding:9px 11px;border-radius:12px;margin:7px 0}.bot{background:#fff;border:1px solid #e0e5e9}.user{background:#ffe7e8;margin-left:auto}
+.stat{background:#fff;padding:12px;border-radius:12px;box-shadow:0 2px 8px #0001}.stat b{font-size:20px}
+.smallbtn{padding:7px 9px;border:0;border-radius:8px;cursor:pointer}.service-nav{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.brand{font-size:19px}.hero h1{font-size:26px}.nav button{font-size:12px}}
+
+.thumb{width:100%;height:140px;object-fit:cover;border-radius:10px;background:#edf0f2}
+.product-form-panel{scroll-margin-top:130px}
+#products.category-active{min-height:var(--category-results-height,220px)}
+#categoryBack{margin:0 0 12px}
+.category-empty{grid-column:1/-1;background:#fff;border-radius:12px;padding:14px;line-height:1.5;margin:0}
+.transport-toolbar{margin:0 0 12px}.transport-help{font-size:14px;line-height:1.45;margin:0 0 10px}.transport-card{overflow-wrap:anywhere}.transport-card h3{font-size:21px;line-height:1.3;margin:10px 0}.transport-card p{margin:7px 0}.transport-card .btn{display:inline-block;text-decoration:none;text-align:center;margin-top:6px}.transport-status{font-weight:800;color:#155da5}#transportFormMessage,#transportAdminMessage{line-height:1.4}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tablewrap{overflow:auto}.reporttable{width:100%;border-collapse:collapse}.reporttable th,.reporttable td{padding:9px;border-bottom:1px solid #e5e8eb;text-align:left;white-space:nowrap}
+.notice{padding:10px;border-radius:10px;background:#fff4d8;margin:8px 0}.ok{background:#e6f7ec}.filelabel{display:block;border:1px dashed #aeb8c0;padding:10px;border-radius:9px;margin:5px 0 10px}
+
+.fuelhero{background:linear-gradient(135deg,#075d31,#0f8a4c);color:#fff;border-radius:16px;padding:18px}
+.fuelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fuelprice{background:#eff8f2;border:1px solid #d9eadf;border-radius:12px;padding:12px;text-align:center}.fuelprice b{display:block;color:#0b6b3a}
+.fuelbox{border:1px solid #dce6df;background:#fafcfb;padding:12px;border-radius:12px;margin-top:10px}
+@media(max-width:600px){.fuelgrid{grid-template-columns:1fr}}
+
+/* v1.3 Finance mobile improvements */
+.finance-cards{display:grid;gap:10px}
+.finance-card{border:1px solid #e5e8eb;border-radius:14px;padding:12px;background:#fff}
+.finance-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.finance-card-amount{font-size:1.18rem;font-weight:800;white-space:nowrap}
+.finance-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:.92rem}
+.finance-card-grid b{display:block;font-size:.76rem;color:#68707a;margin-bottom:2px}
+.finance-delete{margin-top:10px;width:100%;background:#b42318;color:#fff;border:0;border-radius:9px;padding:9px;font-weight:700}
+@media(max-width:700px){
+  #financePanel .kpis{grid-template-columns:1fr 1fr}
+  #financePanel .stat{min-width:0;padding:11px;font-size:.88rem}
+  #financePanel .stat b{font-size:1.08rem}
+  .finance-card-grid{grid-template-columns:1fr}
+}
+
+</style>
+<!-- Finance clean/stability build v1.5.3: 2026-10-04 -->
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#b20d13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gamay Auto Supply">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gamay Sales & Services">
+<meta property="og:description" content="Parts, lubricants, accessories, services and fuel — Gamay, Northern Samar">
+<meta property="og:url" content="https://allanastoriano-commits.github.io/gamay-motorcycle-auto-supply/">
+<meta property="og:image" content="https://allanastoriano-commits.github.io/gamay-motorcycle-auto-supply/social-preview-20261202.jpg">
+<meta property="og:image:secure_url" content="https://allanastoriano-commits.github.io/gamay-motorcycle-auto-supply/social-preview-20261202.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gamay Sales & Services — Gamay, Northern Samar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gamay Sales & Services">
+<meta name="twitter:description" content="Parts, lubricants, accessories, services and fuel — Gamay, Northern Samar">
+<meta name="twitter:image" content="https://allanastoriano-commits.github.io/gamay-motorcycle-auto-supply/social-preview-20261202.jpg">
+<style>
+.mas-private-card{margin:14px 0;border:1px solid #d8e2ee;border-radius:12px;padding:12px;background:#fff;color:#25364b}
+.mas-private-card h3{margin:0 0 12px;font-size:17px}.mas-private-card input{width:100%;box-sizing:border-box;margin:5px 0 8px;padding:11px;border:1px solid #ccd7e3;border-radius:8px;font:inherit}.mas-private-help{font-size:12px;line-height:1.45;color:#45576a;margin:8px 0;overflow-wrap:anywhere}
+.mas-private-history{max-height:340px;overflow-y:auto;padding:6px 0;min-height:45px}.mas-private-message{border:1px solid #d6e0ea;border-radius:10px;padding:9px 12px;margin:8px 14px 8px 0;background:#eef3f9}.mas-private-message.mas-customer-message{margin:8px 0 8px 14px;background:#eaf8ed;border-color:#c5e6cb}.mas-private-message p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.mas-private-message small,.mas-private-empty{font-size:12px;color:#45576a}.mas-private-card [hidden]{display:none!important}
+</style></head><body>
+
+<div id="singleVersionNotice" style="max-width:1100px;margin:8px auto;padding:10px 12px;border:2px solid #198754;border-radius:10px;background:#fff;text-align:center;font-weight:700;">
+GAMAY SALES & SERVICES
+</div>
+
+
+<div class='wrap'><header class='top'><div class='brand'><img class='brand-logo' src='./gamay-sales-services-logo.webp' alt='Gamay Sales & Services — Gamay, Northern Samar'><div style='font-size:12px;font-weight:600;margin-top:4px;color:#dce2e8'>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel • Travel & Transport</div></div><input id='search' class='search' placeholder='Search products, parts, brand or item...' oninput='renderProducts()'></header>
+<main id='store'><section class='hero'><h1>PRODUCTS & SERVICES FOR EVERYDAY NEEDS</h1><p>Motorcycle & Car Parts • School & Office Supplies • Computers & Printers • Printing • E-Loading • Internet • Foods & Beverages • Groceries • Fuel • Travel & Transport</p><button class='btn' onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button> <button class='btn' style='background:#fff;color:#111;margin-left:6px' onclick="show('sellerListingPage')">SELL WITH US</button></section>
+<section class="section hidden" id="masAnnouncementBanner" aria-label="Announcements and promotions">
+<style>
+#masAnnouncementBanner .announcementCard{border:2px solid #e8b44e;border-radius:14px;background:linear-gradient(145deg,#fff8e8,#fff);color:#252014;padding:16px;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#masAnnouncementBanner .announcementCopy{flex:1;min-width:0}
+#masAnnouncementBanner .announcementTitle{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;color:#a32618;margin:0 0 8px}
+#masAnnouncementBanner .announcementMessage{font-size:1.05rem;line-height:1.55;font-weight:700;white-space:pre-wrap;color:#155e33}
+#masAnnouncementBanner img{width:min(100%,260px);max-height:230px;object-fit:contain;border-radius:10px;background:white}
+#masAnnouncementAdmin fieldset{border:0;margin:0;padding:0;min-width:0}
+#masAnnouncementAdmin .announcementPreview{display:block;max-width:min(100%,280px);max-height:160px;object-fit:contain;border-radius:9px;margin-bottom:8px}
+#masAnnouncementAdmin .announcementPreview.hidden{display:none}
+@media(max-width:520px){#masAnnouncementBanner .announcementCard{display:block}#masAnnouncementBanner img{display:block;margin:0 auto 12px}#masAnnouncementBanner img.hidden{display:none}}
+</style>
+<div class="announcementCard"><img id="masAnnouncementImage" class="hidden" alt="Promotional poster"><div class="announcementCopy"><h2 id="masAnnouncementTitle" class="announcementTitle"></h2><div id="masAnnouncementMessage" class="announcementMessage"></div></div></div>
+</section>
+<section class="section hidden" id="masPromoBanner" aria-label="Featured product advertisement">
+<style>
+#masPromoBanner .promoCard{border:2px solid #e8b44e;border-radius:14px;background:#fff8e8;color:#252014;padding:12px;display:flex;gap:12px;align-items:center}
+#masPromoBanner .promoPhoto{width:112px;height:112px;flex:0 0 112px;object-fit:contain;border-radius:9px;background:white}
+#masPromoBanner .promoInfo{flex:1;min-width:0;overflow-wrap:anywhere}
+#masPromoBanner .promoPrice{font-size:1.4rem;font-weight:800;color:#166534}
+#masPromoBanner .promoTitle{font-size:1.12rem;font-weight:800;margin:4px 0}
+#masPromoBanner .promoLabel{font-weight:800;color:#925007;font-size:.85rem}
+#masPromoBanner .promoButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#masPromoBanner .promoButtons button{min-height:42px;padding:8px 12px}
+@media(max-width:420px){#masPromoBanner .promoPhoto{width:86px;height:86px;flex-basis:86px}}
+</style>
+<div class="promoCard"><img class="promoPhoto hidden" id="masPromoPhoto" alt=""><div class="promoInfo"><div class="promoLabel" id="masPromoLabel">FEATURED PRODUCT</div><div class="promoTitle" id="masPromoName"></div><div class="promoPrice" id="masPromoPrice"></div><div id="masPromoMessage"></div><div class="promoButtons"><button type="button" class="btn" id="masPromoView">VIEW PRODUCT</button><button type="button" class="smallbtn" id="masPromoPause" aria-pressed="false">Pause</button></div></div></div>
+</section>
+<section class='section'><div class='finder'><h2>Find Parts for Your Vehicle</h2><div class='row'><div class='field'><select id='vehicle'><option>Motorcycle</option><option>Car/Truck</option></select></div><div class='field'><input id='make' placeholder='Make e.g. Honda'></div><div class='field'><input id='model' placeholder='Model e.g. TMX 155'></div><div class='field'><input id='year' placeholder='Year'></div></div><button class='btn' onclick='findCompatible()'>Find Compatible Parts</button></div></section>
+<section class='section'><div class='panel'>
+<h2>Sales & Services</h2><p>Shop parts and supplies, inquire about vulcanizing, or request minor motorcycle repair.</p>
+<div class='grid'>
+<div class='cat' onclick="show('store');document.getElementById('products').scrollIntoView()">🛒<br>Parts & Supplies</div>
+<div class='cat' onclick="document.getElementById('services').scrollIntoView()">🛞<br>Vulcanizing</div>
+<div class='cat' onclick="document.getElementById('services').scrollIntoView()">🔧<br>Minor Repairs</div>
+<div class='cat' onclick="show('fuelPage')">⛽<br>Fuel Supply</div>
+<div class='cat' onclick="show('fuelPage');setTimeout(()=>{fuelOrderType.value='dispenser';switchUnifiedFuelType()},20)">⛽<br>Dispenser Supply</div>
+<div class='cat' onclick="show('inquiryPage')">💬<br>Ask / Inquire</div>
+<a class='cat' href='https://allanastoriano-commits.github.io/padara-ket/' target='_blank' rel='noopener noreferrer' aria-label='Open PADARA KET delivery app in a new tab' style='display:block;color:#111;text-decoration:none'><img src='https://allanastoriano-commits.github.io/padara-ket/icon-192.png' alt='PADARA KET logo' style='width:56px;height:56px;object-fit:contain;display:block;margin:0 auto 6px;border-radius:12px'><br>PADARA KET Delivery</a>
+</div></div></section>
+<section class='section' id='services'><h2>Available Services</h2><div class='products' id='serviceGrid'></div></section>
+<section class='section' id='categorySection'><h2>Shop by Category</h2><div class='grid' id='cats'></div></section><section class='section' id='products'><h2 id='productSectionTitle'>Featured Products</h2><button type='button' class='btn hidden' id='categoryBack' onclick='backToCategories()'>← All Categories</button><div class='products' id='productGrid'></div><div id='transportListingsPanel' class='hidden'><div class='panel transport-toolbar'><p class='transport-help'>Find cargo transport and special trips. Confirm availability, schedule and total rate directly with the operator.</p><div class='row'><label class='field'>Service type<select id='transportTypeFilter' onchange='renderTransportPublic()'><option value=''>All transport services</option><option>Cargo</option><option>Special Trip</option></select></label><label class='field'>Find origin or destination<input id='transportRouteFilter' placeholder='e.g. Gamay, Catarman' maxlength='120' oninput='renderTransportPublic()'></label></div><button type='button' class='btn' onclick="openTransportForm('partner')">+ LIST A TRANSPORT SERVICE</button></div><div id='transportPublicGrid' class='products' style='margin-top:12px' aria-live='polite'><p>Loading transport listings…</p></div></div></section><section class='section' id='partnerSellerListings'><div class='panel'><div class='adminbar'><div><h2>Partner Seller Items</h2><p>Browse items offered by approved local sellers. Confirm current availability, payment, and delivery directly with the seller.</p></div><button class='btn' onclick="show('sellerListingPage')">LIST AN ITEM</button></div><div id='partnerListings' class='products' style='margin-top:12px'><p>Loading partner listings…</p></div><div class='notice' style='margin-top:14px'><small>Partner listings are separate from Gamay Sales & Services inventory and checkout. Seller is responsible for item accuracy, availability, payment, and fulfillment.</small></div></div></section></main>
+
+<main id='sellerListingPage' class='section hidden'><div class='panel seller-form'><h2>List an Item for Sale</h2><button type='button' class='btn' onclick="openTransportForm('partner')">🚐 LIST A TRAVEL & TRANSPORT SERVICE</button><p>Submit your item to Gamay Sales & Services for review. It will stay private until approved.</p><div class='notice'>For this pilot, customers contact the seller directly. Listings do not enter Gamay Sales & Services inventory, cart, or checkout.</div><form id='sellerSubmitForm' onsubmit='return false'><div class='row'><div class='field'><label>Seller / Shop Name<input id='sellerName' maxlength='80' required placeholder='Name customers will see'></label></div><div class='field'><label>Seller Contact Number<input id='sellerPhone' type='tel' maxlength='24' required placeholder='09XX XXX XXXX'></label></div></div><div class='row'><div class='field'><label>Item Name<input id='sellerItemName' maxlength='120' required></label></div><div class='field'><label>Category<select id='sellerCategory'></select></label></div></div><div class='row'><div class='field'><label>Brand (optional)<input id='sellerBrand' maxlength='80'></label></div><div class='field'><label>Price (₱)<input id='sellerPrice' type='number' min='0.01' step='0.01' required></label></div><div class='field'><label>Available Quantity<input id='sellerQty' type='number' min='0' step='1' value='1' required></label></div></div><label>Vehicle / Model Compatibility (if applicable)<input id='sellerCompatibility' maxlength='240' placeholder='Example: Honda TMX 155'></label><label>Item Description<textarea id='sellerDescription' maxlength='1000' rows='4' placeholder='Condition, size, specifications, or other details'></textarea></label><label class='filelabel'>Item Photo (optional; image under 300 KB)<input id='sellerPhoto' type='file' accept='image/*' onchange='previewSellerPhoto(event)'></label><img id='sellerPhotoPreview' class='seller-photo-preview hidden' alt='Selected item photo'><input id='sellerWebsite' type='text' tabindex='-1' autocomplete='off' aria-hidden='true' style='position:absolute;left:-10000px;width:1px;height:1px'><label class='seller-consent'><input id='sellerConsent' type='checkbox' required><span>I confirm I may offer this item for sale. If approved, the seller/shop name, item details, photo, and contact number I entered may be shown publicly so customers can contact me. I will handle the sale, payment, and delivery directly with the customer.</span></label><button id='sellerSubmitButton' class='btn' onclick='submitPartnerListing()'>SUBMIT FOR REVIEW</button> <button class='btn danger' onclick="show('store')">CANCEL</button><div id='sellerSubmitMessage' role='status' aria-live='polite'></div></form></div></main>
+<main id='cartPage' class='section hidden'>
+<div class='panel'><h2>Your Cart</h2><div id='cartLines'></div><h3 id='total'></h3><button class='btn' onclick="show('checkoutPage')">PROCEED TO CHECKOUT</button></div></main>
+
+<main id='wishlistPage' class='section hidden'><div class='panel'><h2>♡ My Wishlist</h2><p class='wishlist-note'>Out-of-stock products you save are kept in this browser.</p><div id='wishlistGrid' class='products wishlist-grid'></div></div></main>
+
+<main id='checkoutPage' class='section hidden'><div class='panel'><h2>Checkout</h2>
+<div class='row'><div class='field'><label>Customer Name<input id='orderName'></label></div><div class='field'><label>Contact Number<input id='orderContact'></label></div></div>
+<label>Address / Delivery Details<textarea id='orderAddress'></textarea></label>
+<div class='row'><div class='field'><label>Fulfillment<select id='fulfillment'><option>Store Pickup</option><option>Local Delivery</option></select></label></div>
+<div class='field'><label>Payment Method<select id='paymentMethod' onchange='toggleProof()'><option>Cash on Pickup</option><option>Cash on Delivery</option><option>GCash</option></select></label></div></div>
+<div id='proofWrap' class='hidden'><label>GCash Proof of Payment<input id='gcashProof' type='file' accept='image/*'></label><div class='notice'>Uploading a screenshot does not automatically verify payment. Admin must confirm it.</div></div>
+<label>Order Notes<textarea id='orderNotes' placeholder='Optional instructions'></textarea></label>
+<h3 id='checkoutTotal'></h3><button class='btn' onclick='placeOrder()'>PLACE ORDER</button>
+</div></main>
+
+<main id='specialOrderPage' class='section hidden'><div class='panel'><h2>📦 Special Order / Back-Order Request</h2>
+<div class='notice'><b>Item not in stock?</b><br><small>Send a request first. Gamay Sales & Services will check available suppliers and contact you before any supplier purchase is made.</small></div>
+<input type='hidden' id='soProductId'><div class='row'><div class='field'><label>Product / Part<input id='soProductName' placeholder='Example: Honda TMX 155 clutch cable'></label></div><div class='field'><label>SKU / Part No. (optional)<input id='soSku' placeholder='Enter if known'></label></div><div class='field'><label>Quantity<input id='soQty' type='number' min='1' value='1'></label></div></div>
+<div class='row'><div class='field'><label>Customer Name<input id='soCustomer'></label></div><div class='field'><label>Contact Number<input id='soContact'></label></div></div>
+<label>Motorcycle / Vehicle Details<input id='soVehicle' placeholder='Example: Honda TMX 155, 2024'></label>
+<label>Notes / Exact Part Needed<textarea id='soNotes' placeholder='Optional specifications, size, color, brand preference, etc.'></textarea></label>
+<button class='btn' onclick='submitSpecialOrder()'>SUBMIT SPECIAL ORDER REQUEST</button>
+<hr style='margin:22px 0;border:0;border-top:1px solid #e5e8eb'><h3>Track Special Order</h3>
+<div class='row'><div class='field'><input id='soTrackNo' placeholder='Special order number'></div><div class='field'><input id='soTrackContact' placeholder='Contact number used'></div><button class='btn' onclick='trackSpecialOrder()'>TRACK</button></div><div id='soTrackResult'></div>
+</div></main>
+
+<main id='trackPage' class='section hidden'><div class='panel'><h2>Track Order</h2>
+<div class='row'><div class='field'><input id='trackNo' placeholder='Enter order number'></div><div class='field'><input id='trackContact' placeholder='Contact number used in the order'></div><button class='btn' onclick='lookupOrder()'>TRACK</button></div><div id='trackResult'></div></div></main>
+
+<main id='posPage' class='section hidden'><div class='panel'><h2>Counter / POS Sale</h2>
+<div class='row'><div class='field'><label>Customer (optional)<input id='posCustomer'></label></div><div class='field'><label>Product<select id='posProduct'></select></label></div><div class='field'><label>Quantity<input id='posQty' type='number' min='1' value='1'></label></div></div>
+<div class='row'><div class='field'><label>Payment<select id='posPayment'><option>Cash</option><option>GCash</option><option>Other</option></select></label></div></div>
+<button class='btn' onclick='recordPOSSale()'>RECORD COUNTER SALE</button></div></main>
+
+<main id='eloadPage' class='section hidden'><div class='panel'><h2>📱 Mobile E-Loading</h2>
+<div class='notice ok'><small>Record a completed load transaction only after the load has been successfully sent. Customer payment and actual loading cost are kept separately so profit is accurate.</small></div>
+<div class='row'><div class='field'><label>Network<select id='eloadNetwork'><option>Smart</option><option>TNT</option><option>Globe</option><option>TM</option><option>DITO</option><option>Other</option></select></label></div><div class='field'><label>Mobile Number<input id='eloadMobile' inputmode='tel' placeholder='09XXXXXXXXX'></label></div></div>
+<div class='row'><div class='field'><label>Load / Promo / Denomination<input id='eloadProduct' placeholder='e.g. Regular Load 100, All Data 99'></label></div><div class='field'><label>Customer Payment<input id='eloadPayment' type='number' min='.01' step='.01' oninput='calcEloadProfit()'></label></div><div class='field'><label>Actual Loading Cost<input id='eloadCost' type='number' min='0' step='.01' oninput='calcEloadProfit()'></label></div></div>
+<div class='row'><div class='field'><label>Payment Method<select id='eloadPayMethod'><option>Cash</option><option>GCash</option><option>Bank Transfer</option><option>Other</option></select></label></div></div>
+<label>Notes (optional)<textarea id='eloadNotes'></textarea></label>
+<div id='eloadProfit' class='notice'>Estimated profit: ₱0</div><button class='btn' onclick='recordEloadSale()'>RECORD COMPLETED E-LOAD</button></div>
+<div class='panel' style='margin-top:14px'><h3>Recent E-Loading Transactions</h3><div id='eloadHistory'></div></div></main>
+
+<main id='internetPage' class='section hidden'><div class='panel'><h2>🌐 Internet Services</h2><div class='notice ok'><small>Record only completed internet-related services. Customer payment and direct service cost are recorded separately for accurate profit.</small></div><div class='row'><div class='field'><label>Service Type<select id='netType'><option>Internet Access / Usage</option><option>Wi-Fi Access</option><option>Online Application / Registration Assistance</option><option>Email / File Transfer Assistance</option><option>Online Research / Download Assistance</option><option>Other Internet Service</option></select></label></div><div class='field'><label>Customer (optional)<input id='netCustomer'></label></div></div><label>Service Details<input id='netDetails' placeholder='e.g. 1 hour internet use, online form assistance'></label><div class='row'><div class='field'><label>Customer Payment<input id='netPayment' type='number' min='.01' step='.01' oninput='calcNetProfit()'></label></div><div class='field'><label>Direct Service Cost<input id='netCost' type='number' min='0' step='.01' value='0' oninput='calcNetProfit()'></label></div><div class='field'><label>Payment Method<select id='netPayMethod'><option>Cash</option><option>GCash</option><option>Bank Transfer</option><option>Other</option></select></label></div></div><label>Notes (optional)<textarea id='netNotes'></textarea></label><div id='netProfit' class='notice'>Estimated profit: ₱0</div><button class='btn' onclick='recordInternetSale()'>RECORD COMPLETED INTERNET SERVICE</button></div><div class='panel' style='margin-top:14px'><h3>Recent Internet Service Transactions</h3><div id='netHistory'></div></div></main>
+
+<main id='reportsPage' class='section hidden'><div class='panel'><h2>Sales & Service Reports</h2>
+<div class='notice ok'><b>Live reporting</b><br><small>Reports use Gamay Sales & Services transactions plus completed fuel sales from Oct. 4, 2026, 4:26 PM onward. Earlier fuel records remain safely stored but are excluded from this pilot report.</small></div>
+<div class='kpis' id='reportKpis'></div></div><br>
+<div class='panel'><h3>Recent Product Sales</h3><div id='salesReport' class='tablewrap'></div></div><br>
+<div class='panel'><h3>Recent Service Transactions</h3><div id='serviceReport' class='tablewrap'></div></div><br><div class='panel'><h3>Recent Completed Fuel Sales</h3><div id='fuelSalesReport' class='tablewrap'></div></div></main>
+
+<main id='fuelPage' class='section hidden'>
+<div class='fuelhero'><h2 style='margin:0;color:white'>⛽ Fuel & Dispenser Supply</h2><p>Regular • Premium • Diesel • Fuel Dispensers</p></div>
+<div class='panel' style='margin-top:14px'><h3>Customer Information</h3>
+<div class='row'><div class='field'><label>Full Name<input id='fuelCustName'></label></div><div class='field'><label>Mobile Number<input id='fuelMobile'></label></div></div>
+<label>Address / Delivery Location<textarea id='fuelAddress'></textarea></label>
+<label>What would you like to order?<select id='fuelOrderType' onchange='switchUnifiedFuelType()'><option value='fuel'>Fuel</option><option value='dispenser'>Fuel Dispenser</option></select></label>
+</div>
+<div id='unifiedFuelSection' class='panel' style='margin-top:14px'><h3>Fuel Order</h3>
+<div class='fuelgrid'><div class='fuelprice'><b>Regular</b>₱<span id='uReg'>Loading...</span>/L</div><div class='fuelprice'><b>Premium</b>₱<span id='uPrem'>Loading...</span>/L</div><div class='fuelprice'><b>Diesel</b>₱<span id='uDiesel'>Loading...</span>/L</div></div>
+<div class='row' style='margin-top:12px'><div class='field'><label>Fuel Type<select id='uFuelType' onchange='calcUnifiedFuel()'><option>Regular</option><option>Premium</option><option>Diesel</option></select></label></div><div class='field'><label>Order By<select id='uFuelMode' onchange='toggleUnifiedFuelMode()'><option value='liters'>Liters</option><option value='amount'>Peso Amount</option></select></label></div></div>
+<div id='uLitersBox'><label>Number of Liters<input id='uLiters' type='number' min='0' step='.01' oninput='calcUnifiedFuel()'></label></div>
+<div id='uAmountBox' class='hidden'><label>Amount in Pesos<input id='uAmount' type='number' min='0' step='.01' oninput='calcUnifiedFuel()'></label></div>
+<div class='notice ok' id='uFuelTotal'>Total: ₱0.00</div><div id='uFuelInfo'></div></div>
+<div id='unifiedDispSection' class='panel hidden' style='margin-top:14px'><h3>Fuel Dispenser Order</h3>
+<label>Dispenser Model<select id='uDispModel' onchange='renderUnifiedHoses()'><option value='single-no-tank'>Single Hose – No Built-in Tank</option><option value='single-tank'>Single Hose – With Built-in Tank</option><option value='two-hose'>2 Hoses – Built-in Tank for Each Hose</option><option value='three-hose'>3 Hoses – Built-in Tank for Each Hose</option></select></label>
+<div id='uHoses'></div><label>Quantity<input id='uDispQty' type='number' min='1' value='1'></label><label>Special Instructions / Specifications<textarea id='uDispNotes'></textarea></label></div>
+<div class='panel' style='margin-top:14px'><h3>Fulfillment & Payment</h3><div class='row'><div class='field'><select id='uFuelFulfillment'><option>Pickup</option><option>Delivery</option></select></div><div class='field'><select id='uFuelPayment'><option>Cash</option><option>GCash</option><option>Bank Transfer</option><option>To Be Arranged</option></select></div></div>
+<button id='uFuelSubmit' class='btn' onclick='placeUnifiedFuelOrder(event)' disabled>LOADING LIVE PRICES...</button></div>
+</main>
+
+<main id='fuelAdminPage' class='section hidden'>
+<div class='adminbar'><h2>Admin • Fuel & Dispenser Operations</h2><span class='badge'>Integrated online management</span></div>
+<div class='panel'><h3>Fuel Price Management</h3><div class='fuelgrid'><label>Regular ₱/L<input id='aReg' type='number' step='.01'></label><label>Premium ₱/L<input id='aPrem' type='number' step='.01'></label><label>Diesel ₱/L<input id='aDiesel' type='number' step='.01'></label></div>
+<div class='notice ok'>This page now uses the same authorized Admin session. Fuel prices and order status can be managed here without opening the old Fuel Admin file.</div>
+<div class='row'><button class='btn' onclick='saveIntegratedFuelPrices()'>SAVE LIVE PRICES</button><button class='btn secondary' onclick='loadIntegratedFuelAdmin()'>REFRESH ORDERS</button></div></div>
+<div class='panel' style='margin-top:14px'><h3>Fuel & Dispenser Orders</h3><input id='fuelAdminSearch' placeholder='Search order number or customer' oninput='renderIntegratedFuelOrders()'><div id='integratedFuelOrders' style='margin-top:12px'></div></div>
+</main>
+<main id='servicePage' class='section hidden'>
+<div class='panel'><h2>Service Request</h2><p id='selectedServiceText'></p>
+<input type='hidden' id='selectedServiceId'>
+<div class='row'><div class='field'><label>Customer Name<input id='custName'></label></div><div class='field'><label>Contact Number<input id='custContact'></label></div></div>
+<div class='row'><div class='field'><label>Motorcycle Make<input id='bikeMake' placeholder='e.g. Honda'></label></div><div class='field'><label>Model<input id='bikeModel' placeholder='e.g. TMX 155'></label></div><div class='field'><label>Plate No. (optional)<input id='plate'></label></div></div>
+<label>Problem / Customer Concern<textarea id='concern' placeholder='Describe the problem or service needed'></textarea></label>
+<button class='btn' onclick='saveServiceRequest()'>SUBMIT SERVICE REQUEST</button>
+</div></main>
+
+<main id='transportAdminPage' class='section hidden'><div class='panel'><h2>Manage Travel & Transport</h2><p>Publish your own routes and review outside operators' submissions. No listing enters inventory, cart or checkout.</p><div class='row'><button type='button' class='btn' onclick="openTransportForm('admin')">+ ADD / PUBLISH TRIP</button><button type='button' class='smallbtn' onclick='loadTransportAdmin()'>Refresh</button><button type='button' class='smallbtn' onclick="show('admin')">Back to Admin</button></div><p id='transportAdminMessage' aria-live='polite' role='status'></p><div id='transportAdminList'></div></div></main><main id='transportSubmitPage' class='section hidden'><div class='panel seller-form'><h2 id='transportFormTitle'>List a Transport Service</h2><p id='transportFormIntro'>Your listing stays private until an admin approves it.</p><form id='transportForm' onsubmit='event.preventDefault();submitTransportListing()'><label>Service type<select id='transportServiceType' required><option>Cargo</option><option>Special Trip</option></select></label><div class='row'><div class='field'><label>Origin / pickup<select id='transportOrigin' required onchange='transportLocationChanged("transportOrigin")'><option value=''>Choose location</option><option>Gamay, Northern Samar</option><option>Catarman, Northern Samar</option><option>Lapinig, Northern Samar</option><option>Mapanas, Northern Samar</option><option>Palapag, Northern Samar</option><option>Laoang, Northern Samar</option><option>Allen, Northern Samar</option><option>Calbayog City</option><option>Catbalogan City</option><option>Tacloban City</option><option value='__other__'>Other location (type manually)</option></select></label><input class='hidden' id='transportOriginCustom' maxlength='120' placeholder='Enter origin / pickup' aria-label='Other origin / pickup'></div><div class='field'><label>Destination / drop-off<select id='transportDestination' required onchange='transportLocationChanged("transportDestination")'><option value=''>Choose location</option><option>Gamay, Northern Samar</option><option>Catarman, Northern Samar</option><option>Lapinig, Northern Samar</option><option>Mapanas, Northern Samar</option><option>Palapag, Northern Samar</option><option>Laoang, Northern Samar</option><option>Allen, Northern Samar</option><option>Calbayog City</option><option>Catbalogan City</option><option>Tacloban City</option><option value='__other__'>Other location (type manually)</option></select></label><input class='hidden' id='transportDestinationCustom' maxlength='120' placeholder='Enter destination / drop-off' aria-label='Other destination / drop-off'></div></div><div class='row'><label class='field'>Scheduled date (optional)<input type='date' id='transportDate'></label><label class='field'>Time (optional)<input type='time' id='transportTime'></label></div><div class='row'><label class='field'>Rate (₱, optional)<input id='transportRate' type='number' min='0.01' max='9999999999.99' step='0.01' placeholder='Leave blank if negotiable'></label><label class='field'>Vehicle type<input id='transportVehicle' maxlength='100' required placeholder='e.g. Van, multicab, truck'></label></div><div class='row'><label class='field'>Operator / business name<input id='transportOperator' maxlength='100' required></label><label class='field'>Contact phone<input id='transportPhone' type='tel' maxlength='24' required placeholder='09XX XXX XXXX'></label></div><label>Notes (optional)<textarea id='transportNotes' rows='3' maxlength='1000' placeholder='Pickup details, cargo capacity, or trip conditions'></textarea></label><input id='transportWebsite' type='text' tabindex='-1' autocomplete='off' aria-hidden='true' style='position:absolute;left:-10000px;width:1px;height:1px'><label class='seller-consent'><input type='checkbox' id='transportConsent' required><span>I confirm I am authorized to offer this service and agree that the trip details, operator name and contact number may be published. Customers will confirm and arrange the trip directly with the operator.</span></label><div class='row'><button type='submit' class='btn' id='transportSubmitBtn'>SUBMIT FOR REVIEW</button><button type='button' class='btn danger' onclick='cancelTransportForm()'>BACK</button></div><p id='transportFormMessage' role='status' aria-live='polite'></p></form></div></main><main id='inquiryPage' class='section hidden'><div class='panel'>
+<h2>💬 Parts & Service Inquiry</h2>
+<p>Ask about the price or stock of any product in the store, or inquire about any service.</p>
+<div class='quick'><button onclick="quickAsk('What products are currently in stock?')">Check Product Stocks</button><button onclick="quickAsk('What vulcanizing services are available?')">Vulcanizing</button><button onclick="quickAsk('What minor motorcycle repairs are available?')">Minor Repairs</button><button onclick="quickAsk('How can I find a motorcycle part?')">Find a Part</button></div>
+<div id='chatBox' class='chatbox'><div class='msg bot'>Hello! I can answer from this store's current products and service list. For uncertain mechanical problems, I will recommend store inspection instead of guessing.</div></div>
+<div class="mas-private-card">
+<h3>Private conversation with the store</h3>
+<label for="masPrivateName"><b>Your name</b></label><input id="masPrivateName" maxlength="80" autocomplete="name" placeholder="Enter your name">
+<p class="mas-private-help">Your name is remembered on this browser. Only you on this browser and authorized store admins can access this conversation. Do not include passwords or sensitive information.</p>
+<div class="row"><button type="button" class="smallbtn" id="masPrivateRefresh">Refresh messages</button><button type="button" class="smallbtn" id="masPrivateReset">Forget saved identity</button></div>
+<div id="masPrivateHistory" aria-live="polite" class="mas-private-history"></div><button type="button" class="smallbtn" id="masPrivateOlder" hidden>Load older messages</button>
+<p id="masPrivateStatus" role="status" aria-live="polite" class="mas-private-help"></p>
+<div class='row'><div class='field'><input id='chatInput' maxlength="1000" placeholder='Type your inquiry...' onkeydown="if(event.key==='Enter')sendChat()"></div><button type="button" id="masPrivateSend" class='btn' onclick='sendChat()'>SEND</button></div>
+<p class="mas-private-help">Personal replies appear here when you reopen this screen. Automatic product answers are shown above.</p>
+</div>
+</div></main>
+
+<main id='serviceAdmin' class='section hidden'><div class='adminbar'><h2>Admin • Services</h2><span class='badge'>Sales & Service</span></div>
+<div class='panel'><h3>Add / Update Service</h3><input type='hidden' id='serviceEditId'>
+<div class='row'><div class='field'><label>Service Name<input id='sname'></label></div><div class='field'><label>Type<select id='stype'><option>Vulcanizing</option><option>Minor Motorcycle Repair</option><option>Printing & Document Service</option><option>Computer Repair</option><option>Printer Repair</option><option>Computer & Printer Maintenance</option><option>Other Service</option></select></label></div><div class='field'><label>Starting/Standard Charge<input id='sprice' type='number'></label></div></div>
+<div class='row'><div class='field'><label>Estimated Time / Unit<input id='stime' placeholder='e.g. 20-30 minutes or per page'></label></div><div class='field'><label><input id='sactive' type='checkbox' checked style='width:auto'> Available / Active</label></div></div>
+<label>Description<textarea id='sdesc'></textarea></label><button class='btn' onclick='saveService()'>SAVE SERVICE</button> <button class='btn danger' onclick='clearServiceForm()'>CLEAR</button></div>
+<br><div class='panel'><h3>Service List</h3><div id='serviceInventory'></div></div>
+<br><div class='panel'><h3>Customer Service / Repair Requests</h3><div id='serviceRequests'></div></div>
+<br><div class='panel'><h3>Record Completed Service / Repair</h3><div class='notice ok'><small>For computer/printer work, use Vehicle for the device/brand/model, Plate for serial number or asset tag, Findings / Work Performed for diagnosis and repair details, and Part Used for any inventory item consumed. Parts recorded here are deducted through the existing service transaction process.</small></div>
+<div class='row'><div class='field'><label>Customer<input id='txCustomer'></label></div><div class='field'><label>Vehicle / Device<input id='txVehicle' placeholder='e.g. Honda TMX 155, Epson L3210, Acer laptop'></label></div><div class='field'><label>Plate / Serial No. (optional)<input id='txPlate'></label></div></div>
+<div class='row'><div class='field'><label>Service<select id='txService'></select></label></div><div class='field'><label>Mechanic / Technician<input id='txTech' placeholder='Person who performed the work'></label></div><div class='field'><label>Labor / Service Charge<input id='txLabor' type='number'></label></div></div>
+<div class='row'><div class='field'><label>Part Used<select id='txPart'><option value=''>None</option></select></label></div><div class='field'><label>Qty Used<input id='txQty' type='number' value='0'></label></div><div class='field'><label>Payment<select id='txPayment'><option>Cash</option><option>GCash</option><option>Other</option></select></label></div></div>
+<label>Findings / Work Performed<textarea id='txNotes'></textarea></label><button class='btn' onclick='recordServiceTransaction()'>RECORD COMPLETED SERVICE</button></div>
+<br><div class='panel'><h3>Service Transaction History</h3><div id='serviceHistory'></div></div>
+</main>
+<main id='admin' class='section hidden'><div class='adminbar'><h2>Admin • Products & Inventory</h2><span class='badge'>Online Administration</span></div>
+<div id='adminLoginPanel' class='panel'>
+<h3>Admin Login</h3><p>Use your authorized Supabase admin email and password.</p>
+<label>Email<input id='masAdminEmail' type='email' autocomplete='username'></label>
+<label>Password<input id='masAdminPassword' type='password' autocomplete='current-password'></label>
+<button class='btn' onclick='adminLogin()'>LOGIN</button>
+</div>
+<div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button></div>
+<div id='adminProtected' class='hidden'>
+<div class='panel'><h3>🔔 Customer Inquiry Notifications</h3><a class='btn' href='./notification-preview/private-messaging-pilot.html'>OPEN NOTIFICATION INBOX</a></div>
+<div class="panel" style="margin:10px 0" id="masAnnouncementAdmin">
+<h3>📣 Announcements &amp; Promotions</h3>
+<p>Publish an independent dashboard announcement, with an optional poster and an inclusive display date range (Philippine time). This does not change the rotating product banner.</p>
+<button class="smallbtn" type="button" id="masAnnouncementReload">REFRESH SETTINGS</button>
+<fieldset id="masAnnouncementFields" disabled>
+<label>Title<input id="masAnnouncementEditTitle" maxlength="100" placeholder="Gasoline Price Holiday!"></label>
+<label>Announcement / Promotion<textarea id="masAnnouncementEditMessage" maxlength="600" rows="5" placeholder="Enter the offer, dates and terms"></textarea></label>
+<div class="row"><label class="field">Show from<input id="masAnnouncementFrom" type="date"></label><label class="field">Show through (inclusive)<input id="masAnnouncementThrough" type="date"></label></div>
+<label>Optional poster (PNG, JPG, WebP or GIF, up to 300 KB)<input id="masAnnouncementFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<img id="masAnnouncementPreview" class="announcementPreview hidden" alt="Poster preview">
+<button type="button" class="smallbtn" id="masAnnouncementClearPhoto">REMOVE POSTER</button>
+<div class="row" style="margin-top:12px"><button class="btn" type="button" id="masAnnouncementPublish">PUBLISH / UPDATE</button><button class="smallbtn" type="button" id="masAnnouncementDraft">SAVE AS DRAFT</button><button class="smallbtn danger" type="button" id="masAnnouncementHide">HIDE ANNOUNCEMENT</button></div>
+</fieldset>
+<p id="masAnnouncementStatus" role="status">Load announcement settings after admin login.</p>
+</div>
+<div class="panel" style="margin:10px 0" id="masPromoAdmin">
+<h3>📢 Manage Banner Advertisement</h3>
+<p>Choose a priority product, enter the number of days, and save. When it expires, all available products rotate automatically until an admin changes these settings.</p>
+<label>Banner product<select id="masPromoSelect"><option value="">Select product</option></select></label>
+<label>Promotional message (optional)<input id="masPromoText" maxlength="180" placeholder="Order yours today!"></label>
+<div class="row"><label class="field">Duration (days)<input id="masPromoDays" type="number" min="1" step="1" value="1"></label><label class="field">Rotation (seconds)<input id="masPromoSeconds" type="number" min="3" max="30" step="1" value="3"></label></div>
+<div class="row"><button class="btn" type="button" id="masPromoSave">SAVE PRIORITY AD</button><button class="btn secondary" type="button" id="masPromoRotate">START AUTO ROTATION</button><button class="smallbtn danger" type="button" id="masPromoHide">HIDE BANNER</button></div>
+<p id="masPromoStatus" role="status">Loading advertisement settings…</p>
+</div>
+
+<div style='margin:10px 0'><button class='btn' onclick='openProductForm()'>ADD / UPDATE PRODUCT</button> <button class='btn' onclick='openTransportAdmin()'>🚐 MANAGE TRAVEL & TRANSPORT</button></div>
+<div class='panel service-nav'><button class='btn' onclick="show('serviceAdmin')">MANAGE SERVICES & REPAIRS</button><button class='btn' onclick="show('posPage')">COUNTER / POS SALE</button><button class='btn' onclick="show('eloadPage')">📱 MOBILE E-LOADING</button><button class='btn' onclick="show('internetPage')">🌐 INTERNET SERVICES</button><button class='btn' onclick="show('reportsPage')">REPORTS</button><button class='btn' onclick="show('fuelAdminPage')">FUEL OPERATIONS</button><button class='btn danger' onclick="show('inquiryPage')">OPEN INQUIRY CHAT</button><button class='btn danger' onclick="clearTestTransactions()">CLEAR / RESET ONLINE PILOT TRANSACTIONS</button></div><br>
+<div class='panel'><div class='adminbar'><h3>🛍 Partner Seller Submissions</h3><button class='smallbtn' onclick='loadAdminData()'>Refresh</button></div><p class='wishlist-note'>Only listings you approve appear to customers. Approving a listing does not add it to store inventory or checkout.</p><div id='adminPartnerListings'></div></div><br><div class='panel'><h3>Online Orders</h3><div id='adminOrders'></div></div><br>
+<div class='panel'><h3>📦 Special Orders / Back-Orders</h3><div class='notice ok'><small>Review customer requests, source from Shopee/Lazada/TikTok Shop/local suppliers, record your costs and selling price, then update the order status. A request does not automatically purchase anything from a supplier.</small></div><div id='adminSpecialOrders'></div></div><br><div class='panel product-form-panel' id='productFormPanel'><h3>Add / Update Product</h3><input type='hidden' id='editId'><div class='row'><div class='field'><label>Product Name<input id='pname'></label></div><div class='field'><label>SKU / Part No.<input id='sku'></label></div><div class='field'><label>Brand<input id='brand'></label></div></div><div class='row'><div class='field'><label>Category<select id='category'></select></label></div><div class='field'><label>Cost Price<input id='cost' type='number'></label></div><div class='field'><label>Selling Price<input id='price' type='number'></label></div><div class='field'><label>Stock<input id='stock' type='number'></label></div><div class='field'><label>Reorder Level<input id='reorder' type='number' value='3'></label></div></div><h4>Vehicle Compatibility</h4><div class='row'><div class='field'><input id='compatMake' placeholder='Make'></div><div class='field'><input id='compatModel' placeholder='Model'></div><div class='field'><input id='compatYear' placeholder='Year/range'></div></div><label>Product Photo <span class='badge'>stored on this device</span><input id='pphoto' type='file' accept='image/*' onchange='previewProductPhoto(event)'></label>
+<img id='photoPreview' class='thumb hidden' alt='Product preview'>
+<label>Description<textarea id='desc'></textarea></label><div class='row'><label><input id='active' type='checkbox' checked style='width:auto'> Active</label><label><input id='featured' type='checkbox' checked style='width:auto'> Featured</label><label><input id='newarrival' type='checkbox' style='width:auto'> New Arrival</label></div><br><button class='btn' onclick='saveProduct()'>SAVE PRODUCT</button> <button class='btn danger' onclick='clearForm()'>CLEAR</button></div><br><div class='panel'><h3>Inventory</h3><div id='inventory'></div></div><br>
+<div class='panel' id='financePanel'><h3>Finance / Cash Flow</h3>
+<div class='notice ok'><b>Live cash position</b><br><small>Completed product, POS, service, pilot fuel, Mobile E-Loading and Internet Service sales are included automatically. Online Cash on Pickup orders remain Pending Collection until payment is confirmed. Manual cash movements below are stored online for authorized admins.</small></div>
+<div class='kpis' id='financeKpis'></div>
+<h4>Record Cash Movement / Credit</h4>
+<div class='row'><div class='field'><label>Transaction Type<select id='finType' onchange='updateFinanceHint()'><option value='EXPENSE'>Expense / Cash Out</option><option value='WITHDRAWAL'>Owner Withdrawal</option><option value='CASH_IN'>Other Cash In</option><option value='BORROWED_CASH'>Borrowed Cash / Payable</option><option value='PAYABLE_PAYMENT'>Payable Payment</option><option value='RECEIVABLE'>Customer Receivable / Credit</option><option value='RECEIVABLE_PAYMENT'>Receivable Payment</option></select></label></div><div class='field'><label>Customer / Payee / Source<input id='finParty' placeholder='Name (when applicable)'></label></div></div>
+<div class='row'><div class='field'><label>Amount<input id='finAmount' type='number' min='0.01' step='0.01' placeholder='0.00'></label></div><div class='field'><label>Payment Method<select id='finPayment'><option>Cash</option><option>GCash</option><option>Bank Transfer</option><option>Other</option></select></label></div><div class='field'><label>Reference No. (optional)<input id='finReference'></label></div></div>
+<label>Purpose / Notes<textarea id='finNotes' placeholder='Example: electricity, supplies, owner withdrawal, borrowed cash, customer credit'></textarea></label>
+<div id='financeHint' class='notice'></div><div id='financeTypeConfirm' class='notice ok'></div><button class='btn' id='finSaveBtn' onclick='saveFinanceTransaction()'>SAVE FINANCE TRANSACTION</button> <button class='btn danger' onclick='clearFinanceForm()'>CLEAR</button>
+<h4 style='margin-top:24px'>Recent Finance Transactions</h4><div id='financeHistory' class='tablewrap'></div>
+</div></div></main>
+<nav class='nav'><button onclick="show('store')">🏠 Home</button><button onclick="show('store');setTimeout(()=>document.getElementById('services').scrollIntoView(),30)">🔧 Services</button><button onclick="show('fuelPage')">⛽ Fuel</button><button onclick="show('cartPage')">🛒 Cart <span id='cartCount'>0</span></button><button onclick="show('wishlistPage')">♡ Wishlist <span id='wishlistCount'>0</span></button><button onclick="show('trackPage')">📦 Track</button><button onclick="show('specialOrderPage')">📦 Special</button><button class='inquiry-float' aria-label='Chat with us: ask about any product or service' onclick="show('inquiryPage')">💬 Chat with us</button><button onclick="show('admin')">⚙ Admin</button></nav></div>
+<script>
+const categories=['Motorcycle Parts','Auto Parts','Oils & Lubricants','Tires & Tubes','Batteries','Engine Parts','Brake Parts','Electrical Parts','Suspension','Lights & Bulbs','Accessories','Tools & Supplies','Foods & Beverages','Groceries','School & Office Supplies','Paper & Notebooks','Pens, Pencils & Markers','Folders, Envelopes & Filing','Art & Classroom Materials','Adhesives & Fasteners','School Bags & Other Supplies','Computers & Laptops','Printers & Scanners','Ink, Toner & Cartridges','Computer Parts & Components','Printer Parts & Components','Computer & Printer Accessories','Storage, Cables & Peripherals','Travel & Transport'];
+const SB_URL='https://jzujywhmvwknzzjpcofo.supabase.co';
+const SB_KEY='sb_publishable_SjKg7SU-ih9PU8hEIjwKoA_co4Dvw2p';
+const CART_KEY='mas_online_cart_v1';
+const WISHLIST_KEY='mas_online_wishlist_v1';
+const SESSION_KEY='mas_online_admin_session_v1';
+let products=[],adminProducts=[],services=[],adminServices=[],orders=[],sales=[],serviceReq=[],serviceTx=[],specialOrders=[];
+let partnerListings=[],adminPartnerListings=[],pendingSellerImage='';
+let activeStoreCategory='';
+const TRANSPORT_CATEGORY='Travel & Transport';
+let transportPublicRecords=[],transportAdminRecords=[],transportLoadState='idle',transportLoadVersion=0,transportMode='partner',transportEditing=null,transportBusy=false,transportAdminBusy=false;
+let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+let wishlistIds=JSON.parse(localStorage.getItem(WISHLIST_KEY)||'[]').map(Number);
+let adminSession=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+let pendingProductImage='';
+let unifiedFuelPrices={Regular:null,Premium:null,Diesel:null};
+
+function money(n){return '₱'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2})}
+function escapeText(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persistCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart))}
+function persistWishlist(){localStorage.setItem(WISHLIST_KEY,JSON.stringify(wishlistIds));let count=document.getElementById('wishlistCount');if(count)count.textContent=wishlistIds.length}
+function toggleWishlist(id){id=Number(id);wishlistIds=wishlistIds.includes(id)?wishlistIds.filter(x=>x!==id):[...wishlistIds,id];persistWishlist();let button=document.querySelector(`[data-wishlist-id="${id}"]`);if(button){let selected=wishlistIds.includes(id);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));button.innerHTML=`<span class="heart" aria-hidden="true">${selected?'♥':'♡'}</span><span>${selected?'Wishlisted':'Wishlist'}</span>`}renderWishlist()}
+function renderWishlist(){let count=document.getElementById('wishlistCount');if(count)count.textContent=wishlistIds.length;let grid=document.getElementById('wishlistGrid');if(!grid)return;let items=products.filter(p=>wishlistIds.includes(Number(p.id)));grid.innerHTML=items.length?items.map(p=>`<article class='product'>${p.image?`<img class="thumb" src="${p.image}" alt="${escapeText(p.name)}">`:`<div class="photo">⚙️</div>`}<h3>${escapeText(p.name)}</h3><small>${escapeText(p.brand)} • ${escapeText(p.sku)}</small><p class='price'>${money(p.price)}</p><div class='stock'>${p.stock>0?'Available: '+p.stock:'Out of Stock'}</div><button class='wishlist-btn selected' onclick='toggleWishlist(${p.id})' aria-pressed='true'><span class='heart' aria-hidden='true'>♥</span><span>Remove from Wishlist</span></button>${p.stock>0?`<button class='btn' onclick='addCart(${p.id})'>Add to Cart</button>`:''}</article>`).join(''):'<p>No products saved yet. Browse the store and tap ♡ Wishlist on an out-of-stock product.</p>'}
+function authHeaders(useAdmin=false, extra={}){let h={apikey:SB_KEY,...extra};if(useAdmin&&adminSession?.access_token)h.Authorization='Bearer '+adminSession.access_token;return h}
+async function parseResponse(r){let txt=await r.text();let data=txt?(()=>{try{return JSON.parse(txt)}catch{return txt}})():null;if(!r.ok){let msg=(data&&typeof data==='object'&&(data.message||data.error_description||data.hint))||String(data||r.statusText);throw new Error(msg)}return data}
+async function rpc(name,body={},useAdmin=false){let r=await fetch(`${SB_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:authHeaders(useAdmin,{'Content-Type':'application/json'}),body:JSON.stringify(body),cache:'no-store'});return parseResponse(r)}
+async function tableGet(path,useAdmin=false){let r=await fetch(`${SB_URL}/rest/v1/${path}`,{headers:authHeaders(useAdmin),cache:'no-store'});return parseResponse(r)}
+async function tableWrite(path,method,body,useAdmin=true,prefer='return=representation'){let r=await fetch(`${SB_URL}/rest/v1/${path}`,{method,headers:authHeaders(useAdmin,{'Content-Type':'application/json',Prefer:prefer}),body:JSON.stringify(body)});return parseResponse(r)}
+
+async function refreshAdminSession(){if(!adminSession?.refresh_token)return false;try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:adminSession.refresh_token})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));return true}catch(e){adminSession=null;localStorage.removeItem(SESSION_KEY);return false}}
+async function ensureAdminSession(){if(!adminSession?.access_token)return false;let exp=Number(adminSession.expires_at||0);if(exp&&exp-Math.floor(Date.now()/1000)<60){if(!await refreshAdminSession())return false}try{let rows=await tableGet('mas_admins?select=user_id&limit=1',true);return Array.isArray(rows)&&rows.length>0}catch(e){return false}}
+async function adminLogin(){let email=masAdminEmail.value.trim(),password=masAdminPassword.value;if(!email||!password){alert('Enter the authorized admin email and password.');return}try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));if(!await ensureAdminSession()){adminLogout(false);alert('Login succeeded, but this account is not authorized for Motorcycle & Auto Supply administration.');return}masAdminPassword.value='';await refreshAdminState();alert('Admin login successful.')}catch(e){alert('Admin login failed: '+e.message)}}
+function adminLogout(showMsg=true){adminSession=null;localStorage.removeItem(SESSION_KEY);adminProtected.classList.add('hidden');adminSessionPanel.classList.add('hidden');adminLoginPanel.classList.remove('hidden');if(showMsg)alert('Admin logged out.')}
+async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';void masAnnouncement.fill();await loadAdminData()}
+
+function mapPublicProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,price:Number(p.price),stock:Number(p.available_stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:true,featured:!!p.featured,newarrival:!!p.new_arrival}}
+function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,cost:Number(p.cost),price:Number(p.price),stock:Number(p.stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:!!p.active,featured:!!p.featured,newarrival:!!p.new_arrival}}
+function mapService(s){return {id:Number(s.id),name:s.name,type:s.service_type,price:Number(s.standard_charge),time:s.estimated_time||'',desc:s.description||'',active:true}}
+function mapAdminService(s){return {id:Number(s.id),name:s.name,type:s.service_type,price:Number(s.standard_charge),time:s.estimated_time||'',desc:s.description||'',active:!!s.active}}
+
+async function loadPublicData(){try{let [pp,ss]=await Promise.all([rpc('mas_list_products'),rpc('mas_list_services')]);products=(pp||[]).map(mapPublicProduct);masPromo.render();void masPromo.read();services=(ss||[]).map(mapService);renderProducts(activeStoreCategory);renderWishlist();renderServices();refreshPOS();refreshServiceSelectors();updateCart();await loadPartnerListings()}catch(e){productGrid.innerHTML='<p>Online store data could not be loaded. Check the internet connection.</p>';console.error(e)}}
+async function loadAdminData(){if(!await ensureAdminSession())return;try{let [pp,ss,oo,rr,tt,so,pl]=await Promise.all([
+ tableGet('mas_products?select=*&order=name.asc',true),
+ tableGet('mas_services?select=*&order=service_type.asc,name.asc',true),
+ tableGet('mas_orders?select=*,mas_order_items(*)&order=created_at.desc',true),
+ tableGet('mas_service_requests?select=*&order=created_at.desc',true),
+ tableGet('mas_service_transactions?select=*&order=created_at.desc',true),
+ tableGet('mas_special_orders?select=*&order=created_at.desc',true),
+ tableGet('mas_partner_listings?select=*&order=created_at.desc',true)
+]);adminProducts=(pp||[]).map(mapAdminProduct);adminServices=(ss||[]).map(mapAdminService);orders=oo||[];serviceReq=rr||[];serviceTx=tt||[];specialOrders=so||[];adminPartnerListings=pl||[];renderPartnerAdmin();renderInventory();renderServiceInventory();renderServiceRequests();renderServiceHistory();renderOrders();renderSpecialOrders();await loadPublicData();void masPromo.fill()}catch(e){alert('Unable to load admin data: '+e.message)}}
+
+
+async function loadPartnerListings(){try{partnerListings=await tableGet("mas_partner_listings?select=id,seller_name,seller_phone,item_name,category,brand,price,available_qty,description,compatibility,image_data,created_at&status=eq.approved&order=created_at.desc",false)||[];renderPartnerListings()}catch(e){partnerListings=[];document.getElementById('partnerListings').innerHTML='<p>Partner listings are temporarily unavailable.</p>';console.error(e)}}
+function renderPartnerListings(){let el=document.getElementById('partnerListings');if(!el)return;if(!partnerListings.length){el.innerHTML='<p>No approved partner items yet. Local sellers can submit an item for review.</p>';return}el.innerHTML=partnerListings.map(p=>{let phone=String(p.seller_phone||'').replace(/\\D/g,'');if(phone.startsWith('0'))phone='63'+phone.slice(1);else if(phone.startsWith('9'))phone='63'+phone;let message=encodeURIComponent('Hello '+p.seller_name+', I saw your '+p.item_name+' listing on Gamay Sales & Services. Is it still available?');let contact=phone?'<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#168349" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+message+'">CONTACT SELLER</a>':'<p>Contact the seller through Gamay Sales & Services.</p>';return '<article class="partner-card">'+(p.image_data?'<img class="thumb" src="'+p.image_data+'" alt="'+escapeText(p.item_name)+'">':'')+'<span class="partner-tag">Approved partner listing</span><h3>'+escapeText(p.item_name)+'</h3><p><b>'+escapeText(p.seller_name)+'</b></p><p>'+escapeText(p.category)+(p.brand?' • '+escapeText(p.brand):'')+'</p><p class="price">₱'+Number(p.price||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2})+'</p><p>'+(Number(p.available_qty)>0?'Available: '+Number(p.available_qty):'Ask seller for current availability')+'</p>'+(p.compatibility?'<p><b>Fits:</b> '+escapeText(p.compatibility)+'</p>':'')+(p.description?'<p>'+escapeText(p.description)+'</p>':'')+contact+'</article>'}).join('')}
+function renderPartnerAdmin(){let el=document.getElementById('adminPartnerListings');if(!el)return;if(!adminPartnerListings.length){el.innerHTML='<p>No seller submissions yet.</p>';return}el.innerHTML=adminPartnerListings.map(p=>'<article class="partner-card" style="margin:10px 0">'+(p.image_data?'<img class="thumb" style="max-width:220px" src="'+p.image_data+'" alt="Seller item photo">':'')+'<span class="badge">'+escapeText(p.status)+'</span><h3>'+escapeText(p.item_name)+' — ₱'+Number(p.price||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2})+'</h3><p><b>Seller:</b> '+escapeText(p.seller_name)+' · <b>Contact:</b> '+escapeText(p.seller_phone)+'</p><p>'+escapeText(p.category)+(p.brand?' · '+escapeText(p.brand):'')+' · Quantity: '+Number(p.available_qty||0)+'</p>'+(p.compatibility?'<p>Compatibility: '+escapeText(p.compatibility)+'</p>':'')+(p.description?'<p>'+escapeText(p.description)+'</p>':'')+'<div class="row">'+(p.status!=='approved'?'<button class="btn" onclick="setPartnerListingStatus('+Number(p.id)+',\'approved\')">APPROVE & PUBLISH</button>':'<button class="btn" onclick="setPartnerListingStatus('+Number(p.id)+',\'archived\')">UNPUBLISH</button>')+(p.status!=='rejected'?'<button class="btn danger" onclick="setPartnerListingStatus('+Number(p.id)+',\'rejected\')">REJECT</button>':'')+'</div></article>').join('')}
+async function setPartnerListingStatus(id,status){if(!['approved','rejected','archived'].includes(status)||!await ensureAdminSession()){alert('Admin login required.');return}try{await tableWrite('mas_partner_listings?id=eq.'+encodeURIComponent(id),'PATCH',{status},true);await loadAdminData()}catch(e){alert('Unable to update seller listing: '+e.message)}}
+function previewSellerPhoto(e){let f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>300000){alert('Please choose an image under 300 KB.');e.target.value='';return}if(!f.type.startsWith('image/')){alert('Please choose an image file.');e.target.value='';return}let r=new FileReader();r.onload=()=>{pendingSellerImage=String(r.result||'');sellerPhotoPreview.src=pendingSellerImage;sellerPhotoPreview.classList.remove('hidden')};r.readAsDataURL(f)}
+async function submitPartnerListing(){if(sellerWebsite.value.trim())return;let payload={seller_name:sellerName.value.trim(),seller_phone:sellerPhone.value.trim(),item_name:sellerItemName.value.trim(),category:sellerCategory.value,brand:sellerBrand.value.trim(),price:Number(sellerPrice.value),available_qty:Number(sellerQty.value),description:sellerDescription.value.trim(),compatibility:sellerCompatibility.value.trim(),image_data:pendingSellerImage};if(payload.seller_name.length<2||payload.seller_phone.replace(/\\D/g,'').length<7||payload.item_name.length<2||!payload.category||!Number.isFinite(payload.price)||payload.price<=0||!Number.isInteger(payload.available_qty)||payload.available_qty<0||!sellerConsent.checked){alert('Please complete the required fields and confirm the seller listing consent.');return}if(payload.image_data.length>420000){alert('The photo is too large. Please select an image under 300 KB.');return}let b=document.getElementById('sellerSubmitButton');b.disabled=true;b.textContent='SENDING…';sellerSubmitMessage.textContent='';try{await tableWrite('mas_partner_listings','POST',payload,false,'return=minimal');document.getElementById('sellerSubmitForm')?.reset();pendingSellerImage='';sellerPhotoPreview.src='';sellerPhotoPreview.classList.add('hidden');sellerSubmitMessage.textContent='Your listing was sent for review. It will appear in Partner Seller Items only after approval.';b.textContent='SUBMITTED';alert('Thank you. Your item was submitted for review and will not appear until approved.');show('store')}catch(e){alert('Your listing could not be sent. Please check your internet connection and try again.');b.disabled=false;b.textContent='SUBMIT FOR REVIEW';console.error(e)}}
+
+function init(){sellerCategory.innerHTML=categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${escapeText(x)}</option>`).join('');cats.innerHTML=categories.map(x=>`<div class='cat' onclick="filterCat('${x.replaceAll("'","\\'")}')">${x}</div>`).join('');category.innerHTML=categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${x}</option>`).join('');loadPublicData();updateCart();renderUnifiedHoses();refreshAdminState()}
+function availableStock(id){let p=products.find(x=>x.id==id);return p?Number(p.stock)||0:0}
+function renderProducts(filter=''){activeStoreCategory=filter;const section=document.getElementById('products');document.getElementById('productSectionTitle').textContent=filter||'Featured Products';document.getElementById('categoryBack').classList.toggle('hidden',!filter);section.classList.toggle('category-active',!!filter);if(filter){const headerHeight=document.querySelector('.top').offsetHeight,navHeight=document.querySelector('.nav').offsetHeight;section.style.setProperty('--category-results-height',Math.max(180,window.innerHeight-headerHeight-navHeight-16)+'px')}const isTransport=filter===TRANSPORT_CATEGORY;productGrid.classList.toggle('hidden',isTransport);document.getElementById('transportListingsPanel').classList.toggle('hidden',!isTransport);if(isTransport){renderTransportPublic();return}let q=(search.value||'').toLowerCase();let arr=products.filter(p=>p.active&&(!filter||p.category==filter)&&[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(q));productGrid.innerHTML=arr.length?arr.map(p=>`<article class='product' data-mas-promo-product='${p.id}'>${p.image?`<img class="thumb" src="${p.image}" alt="${escapeText(p.name)}">`:`<div class='photo'>⚙️</div>`}<h3>${escapeText(p.name)}</h3><small>${escapeText(p.brand)} • ${escapeText(p.sku)}</small><p class='price'>${money(p.price)}</p><div class='stock'>${p.stock>0?'Available: '+p.stock:'Out of Stock'}</div><p><small>${escapeText(p.make)} ${escapeText(p.model)} ${escapeText(p.year)}</small></p><button class='product-inquiry-btn' onclick='openProductInquiry(${p.id})'>💬 ASK ABOUT THIS PRODUCT</button>${p.stock>0?`<button class='btn' onclick='addCart(${p.id})'>Add to Cart</button>`:`<button class='wishlist-btn ${wishlistIds.includes(Number(p.id))?'selected':''}' data-wishlist-id='${p.id}' aria-pressed='${wishlistIds.includes(Number(p.id))}' onclick='toggleWishlist(${p.id})'><span class='heart' aria-hidden='true'>${wishlistIds.includes(Number(p.id))?'♥':'♡'}</span><span>${wishlistIds.includes(Number(p.id))?'Wishlisted':'Wishlist'}</span></button><button class='btn' onclick='openSpecialOrder(${p.id})'>SPECIAL ORDER</button>`}</article>`).join(''):(filter?`<p class='category-empty'>${q?'No matching listings found in':'No listings available yet in'} <strong>${escapeText(filter)}</strong>.</p>`:'<p>No matching products found.</p>')}
+function scrollToStoreSection(id){const target=document.getElementById(id),header=document.querySelector('.top');target.style.scrollMarginTop=(Math.ceil(header.getBoundingClientRect().height)+8)+'px';target.scrollIntoView({block:'start',behavior:'instant'})}
+function te(id){return document.getElementById(id)}
+function formatTransportSchedule(p){
+  if(!p.trip_date)return 'By arrangement';
+  const d=new Date(p.trip_date+'T00:00:00');
+  const date=Number.isNaN(d.getTime())?String(p.trip_date):d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
+  if(!p.trip_time)return date;
+  const t=new Date('2000-01-01T'+String(p.trip_time).slice(0,5)+':00');
+  return date+' · '+(Number.isNaN(t.getTime())?String(p.trip_time):t.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}));
+}
+function transportCard(p,admin=false){
+  const route=escapeText(p.origin)+' → '+escapeText(p.destination);
+  const contact=String(p.contact_phone||'').replace(/[^\d+]/g,'');
+  const id=escapeText(p.id);
+  const rate=p.rate==null?'Upon inquiry / negotiable':money(p.rate);
+  const line='<p><b>Vehicle:</b> '+escapeText(p.vehicle)+'</p><p><b>Schedule:</b> '+escapeText(formatTransportSchedule(p))+'</p><p><b>Rate:</b> '+escapeText(rate)+'</p><p><b>Operator:</b> '+escapeText(p.operator_name)+'</p>';
+  let controls=admin?'<p class="transport-status">'+escapeText(p.status)+' · '+(p.source==='admin'?'Store listing':'Partner submission')+'</p><p><b>Contact:</b> '+escapeText(p.contact_phone)+'</p><div class="row"><button type="button" class="btn" data-id="'+id+'" onclick="editTransportListing(this.dataset.id)">EDIT</button>'+ (p.status==='approved'?'<button type="button" class="btn danger" data-id="'+id+'" onclick="setTransportStatus(this.dataset.id,\'archived\')">UNPUBLISH</button>':'<button type="button" class="btn" data-id="'+id+'" onclick="setTransportStatus(this.dataset.id,\'approved\')">APPROVE & PUBLISH</button>')+(p.status==='pending'?'<button type="button" class="btn danger" data-id="'+id+'" onclick="setTransportStatus(this.dataset.id,\'rejected\')">REJECT</button>':'')+'</div>':'<p><b>Contact:</b> '+escapeText(p.contact_phone)+'</p>'+(/^\+?\d{7,15}$/.test(contact)?'<a class="btn" href="tel:'+escapeText(contact)+'">INQUIRE / CALL OPERATOR</a>':'');
+  return '<article class="partner-card transport-card"><span class="partner-tag">'+(p.service_type==='Cargo'?'📦 Cargo':'🚐 Special Trip')+'</span><h3>'+route+'</h3>'+line+(p.notes?'<p>'+escapeText(p.notes)+'</p>':'')+controls+'</article>';
+}
+function renderTransportPublic(){
+  const grid=te('transportPublicGrid');if(!grid)return;
+  if(transportLoadState==='loading'||transportLoadState==='idle'){grid.innerHTML='<p class="category-empty">Loading transport listings…</p>';return}
+  if(transportLoadState==='error'){grid.innerHTML='<p class="category-empty">Transport listings could not be loaded. <button type="button" class="smallbtn" onclick="loadTransportPublic()">Retry</button></p>';return}
+  const type=te('transportTypeFilter').value,q=te('transportRouteFilter').value.trim().toLowerCase();
+  const rows=transportPublicRecords.filter(p=>(!type||p.service_type===type)&&(!q||[p.origin,p.destination,p.operator_name].join(' ').toLowerCase().includes(q)));
+  grid.innerHTML=rows.length?rows.map(p=>transportCard(p)).join(''):'<p class="category-empty">'+(type||q?'No matching transport services found.':'No Travel & Transport listings yet. Check back soon.')+'</p>';
+}
+async function loadTransportPublic(){
+  const version=++transportLoadVersion;transportLoadState='loading';renderTransportPublic();
+  try{const rows=await tableGet('mas_transport_listings?select=id,service_type,origin,destination,trip_date,trip_time,rate,vehicle,operator_name,contact_phone,notes,source,status,created_at&status=eq.approved&order=created_at.desc',false);if(version!==transportLoadVersion)return;transportPublicRecords=Array.isArray(rows)?rows:[];transportLoadState='ready'}
+  catch(e){if(version!==transportLoadVersion)return;transportPublicRecords=[];transportLoadState='error';console.warn('Transport listings unavailable',e.message)}
+  renderTransportPublic();
+}
+async function openTransportAdmin(){if(!await ensureAdminSession()){alert('Admin login required.');return}await show('transportAdminPage');await loadTransportAdmin()}
+async function loadTransportAdmin(){
+  const el=te('transportAdminList');el.innerHTML='<p>Loading transport listings…</p>';
+  if(!await ensureAdminSession()){transportAdminRecords=[];el.textContent='Admin login required.';return}
+  try{const rows=await tableGet('mas_transport_listings?select=*&order=created_at.desc',true);transportAdminRecords=Array.isArray(rows)?rows:[];el.innerHTML=transportAdminRecords.length?transportAdminRecords.map(p=>transportCard(p,true)).join(''):'<p>No transport listings yet.</p>'}
+  catch(e){transportAdminRecords=[];el.textContent='Could not load transport records. Please refresh.';console.warn('Transport admin read failed',e.message)}
+}
+function transportLocationChanged(id){const select=te(id),custom=te(id+'Custom'),other=select.value==='__other__';custom.classList.toggle('hidden',!other);custom.required=other;if(!other)custom.value=''}
+function setTransportLocation(id,value){const select=te(id),custom=te(id+'Custom');select.value=[...select.options].some(x=>x.value===value)?value:'__other__';transportLocationChanged(id);if(select.value==='__other__')custom.value=value||''}
+function getTransportLocation(id){return (te(id).value==='__other__'?te(id+'Custom').value:te(id).value).trim()}
+async function openTransportForm(mode,item=null){
+  if(transportBusy)return;
+  if(mode==='admin'&&!await ensureAdminSession()){alert('Admin login required.');return}
+  transportMode=mode==='admin'?'admin':'partner';transportEditing=item;
+  te('transportForm').reset();transportLocationChanged('transportOrigin');transportLocationChanged('transportDestination');te('transportFormMessage').textContent='';
+  te('transportFormTitle').textContent=item?'Edit Transport Listing':transportMode==='admin'?'Add Travel & Transport Listing':'List a Transport Service';
+  te('transportFormIntro').textContent=transportMode==='admin'?'Choose or enter the origin and destination, then enter the trip details.':'Your listing stays private until an admin approves it.';
+  te('transportSubmitBtn').textContent=item?'SAVE CHANGES':transportMode==='admin'?'PUBLISH LISTING':'SUBMIT FOR REVIEW';
+  te('transportSubmitBtn').disabled=false;
+  if(item){te('transportServiceType').value=item.service_type;setTransportLocation('transportOrigin',item.origin);setTransportLocation('transportDestination',item.destination);te('transportDate').value=item.trip_date||'';te('transportTime').value=String(item.trip_time||'').slice(0,5);te('transportRate').value=item.rate??'';te('transportVehicle').value=item.vehicle;te('transportOperator').value=item.operator_name;te('transportPhone').value=item.contact_phone;te('transportNotes').value=item.notes||'';te('transportConsent').checked=!!item.public_contact_consent}
+  await show('transportSubmitPage');
+}
+function editTransportListing(id){const item=transportAdminRecords.find(x=>x.id===id);if(item)void openTransportForm('admin',item)}
+function cancelTransportForm(){if(transportBusy)return;if(transportMode==='admin')void openTransportAdmin();else filterCat(TRANSPORT_CATEGORY)}
+function transportPayload(){
+  const rate=te('transportRate').value.trim();
+  return {service_type:te('transportServiceType').value,origin:getTransportLocation('transportOrigin'),destination:getTransportLocation('transportDestination'),trip_date:te('transportDate').value||null,trip_time:te('transportTime').value||null,rate:rate?Number(rate):null,vehicle:te('transportVehicle').value.trim(),operator_name:te('transportOperator').value.trim(),contact_phone:te('transportPhone').value.trim(),notes:te('transportNotes').value.trim(),public_contact_consent:te('transportConsent').checked};
+}
+function validateTransportPayload(p){
+  if(!['Cargo','Special Trip'].includes(p.service_type))return 'Choose a service type.';
+  if(p.origin.length<2||p.destination.length<2||p.origin.length>120||p.destination.length>120)return 'Enter a valid origin and destination.';
+  if(p.origin.toLowerCase()===p.destination.toLowerCase())return 'Origin and destination must be different.';
+  if(p.trip_time&&!p.trip_date)return 'Choose a date if a time is entered.';
+  if(p.rate!==null&&(!Number.isFinite(p.rate)||p.rate<=0||p.rate>9999999999.99))return 'Enter a valid rate, or leave blank if negotiable.';
+  if(p.vehicle.length<2||p.operator_name.length<2||p.vehicle.length>100||p.operator_name.length>100)return 'Enter the vehicle and operator name.';
+  const phoneDigits=p.contact_phone.replace(/\D/g,'');if(!/^[+0-9 ()-]{7,24}$/.test(p.contact_phone)||phoneDigits.length<7||phoneDigits.length>15)return 'Enter a valid contact number.';
+  if(p.notes.length>1000||!p.public_contact_consent)return 'Confirm that you are authorized to offer and publish this service.';
+  return '';
+}
+async function submitTransportListing(){
+  if(transportBusy||te('transportWebsite').value.trim())return;
+  if(!te('transportForm').reportValidity())return;
+  const payload=transportPayload(),message=te('transportFormMessage'),error=validateTransportPayload(payload);
+  if(error){message.textContent=error;return}
+  const isAdmin=transportMode==='admin',editing=transportEditing;
+  transportBusy=true;te('transportSubmitBtn').disabled=true;message.textContent='Saving…';
+  try{
+    if(isAdmin){if(!await ensureAdminSession())throw new Error('Admin login required.');
+      let saved;
+      if(editing)saved=await tableWrite('mas_transport_listings?id=eq.'+encodeURIComponent(editing.id),'PATCH',payload,true);
+      else saved=await tableWrite('mas_transport_listings','POST',{...payload,source:'admin',status:'approved'},true);
+      if(!Array.isArray(saved)||saved.length!==1)throw new Error('No listing was saved.');
+      te('transportAdminMessage').textContent=editing?'Listing updated.':'Transport listing published.';
+      transportBusy=false;await openTransportAdmin();void loadTransportPublic();
+    }else{
+      await tableWrite('mas_transport_listings','POST',payload,false,'return=minimal');
+      te('transportForm').reset();transportLocationChanged('transportOrigin');transportLocationChanged('transportDestination');
+      message.textContent='Submitted successfully. Your listing will appear after admin approval.';
+    }
+  }catch(e){message.textContent='Could not save the listing. '+(e.message||'Please try again.')}
+  finally{transportBusy=false;te('transportSubmitBtn').disabled=false}
+}
+async function setTransportStatus(id,status){
+  if(transportAdminBusy||!['approved','archived','rejected'].includes(status))return;
+  if(!transportAdminRecords.some(x=>x.id===id)||!await ensureAdminSession()){alert('Admin login required.');return}
+  transportAdminBusy=true;const msg=te('transportAdminMessage');msg.textContent='Updating…';
+  try{const saved=await tableWrite('mas_transport_listings?id=eq.'+encodeURIComponent(id),'PATCH',{status},true);if(!Array.isArray(saved)||saved.length!==1)throw new Error('No listing was updated.');msg.textContent=status==='approved'?'Listing approved and published.':status==='archived'?'Listing unpublished.':'Submission rejected.';await loadTransportAdmin();void loadTransportPublic()}
+  catch(e){msg.textContent='Could not update listing. '+e.message}
+  finally{transportAdminBusy=false}
+}
+function filterCat(c){show('store');search.value='';renderProducts(c);scrollToStoreSection('products');if(c===TRANSPORT_CATEGORY)void loadTransportPublic()}
+function backToCategories(){search.value='';renderProducts();scrollToStoreSection('categorySection')}
+function findCompatible(){let q=[make.value,model.value,year.value].filter(Boolean).join(' ').toLowerCase();search.value=q;renderProducts();document.getElementById('products').scrollIntoView()}
+function addCart(id){let av=availableStock(id),x=cart.find(i=>i.id==id),next=x?x.qty+1:1;if(av<1){alert('This product is currently out of stock.');return}if(next>av){alert('Only '+av+' piece(s) are currently available.');return}if(x)x.qty=next;else cart.push({id,qty:1});persistCart();updateCart()}
+function updateCart(){cart=cart.filter(i=>products.some(p=>p.id==i.id));cartCount.textContent=cart.reduce((a,b)=>a+b.qty,0);let total=0;cartLines.innerHTML=cart.map(i=>{let p=products.find(x=>x.id==i.id);if(!p)return'';total+=p.price*i.qty;return `<div class='cartline'><span>${escapeText(p.name)}<br><small>${money(p.price)} each</small></span><span><button onclick='changeQty(${p.id},-1)'>−</button> <b>${i.qty}</b> <button onclick='changeQty(${p.id},1)'>+</button> <button onclick='removeCart(${p.id})'>Remove</button><br><b>${money(p.price*i.qty)}</b></span></div>`}).join('')||'<p>Your cart is empty.</p>';total && persistCart();document.getElementById('total').textContent='Total: '+money(total);if(document.getElementById('checkoutTotal'))checkoutTotal.textContent='Order Total: '+money(total)}
+function changeQty(id,d){let i=cart.find(x=>x.id==id),p=products.find(x=>x.id==id);if(!i||!p)return;if(d>0&&i.qty>=p.stock){alert('Only '+p.stock+' piece(s) are currently available.');return}i.qty=Math.max(1,Math.min(p.stock,i.qty+d));persistCart();updateCart()}
+function removeCart(id){cart=cart.filter(x=>x.id!=id);persistCart();updateCart()}
+function cartTotal(){return cart.reduce((a,i)=>{let p=products.find(x=>x.id==i.id);return a+(p?p.price*i.qty:0)},0)}
+async function placeOrder(){if(!cart.length){alert('Your cart is empty.');return}if(!orderName.value.trim()||!orderContact.value.trim()){alert('Customer name and contact number are required.');return}try{let no=await rpc('mas_place_order',{p_customer_name:orderName.value.trim(),p_contact_number:orderContact.value.trim(),p_address:orderAddress.value.trim(),p_fulfillment:fulfillment.value,p_payment_method:paymentMethod.value,p_proof_name:paymentMethod.value==='GCash'&&gcashProof.files[0]?gcashProof.files[0].name:'',p_notes:orderNotes.value.trim(),p_items:cart.map(i=>({product_id:i.id,qty:i.qty}))});cart=[];persistCart();updateCart();await loadPublicData();alert('Order placed successfully. Your order number is '+no+'. Please save this number for tracking.');trackNo.value=no;trackContact.value=orderContact.value.trim();show('trackPage');lookupOrder()}catch(e){alert('Order could not be placed: '+e.message);await loadPublicData()}}
+async function lookupOrder(){let n=trackNo.value.trim(),c=trackContact.value.trim();if(!n||!c){trackResult.innerHTML='<div class="notice">Enter the order number and the contact number used when ordering.</div>';return}try{let rows=await rpc('mas_track_order',{p_order_no:n,p_contact_number:c});let o=rows&&rows[0];trackResult.innerHTML=o?`<div class='notice ok'><h3>${escapeText(o.order_no)}</h3><b>Status: ${escapeText(o.status)}</b><br>Payment: ${escapeText(o.payment_method)} • ${escapeText(o.payment_status)}<br>Customer: ${escapeText(o.customer_name)}<br>Total: ${money(o.total)}<br><small>${new Date(o.created_at).toLocaleString()}</small></div>`:`<div class='notice'>No matching order was found. Check the order number and contact number.</div>`}catch(e){trackResult.innerHTML='<div class="notice">Unable to track the order right now.</div>'}}
+
+function openSpecialOrder(id){let p=products.find(x=>x.id==id);if(!p)return;soProductId.value=p.id;soProductName.value=p.name;soSku.value=p.sku||'';soQty.value=1;show('specialOrderPage')}
+async function submitSpecialOrder(){let qty=Number(soQty.value||0);if(!soProductName.value.trim()||!soCustomer.value.trim()||!soContact.value.trim()||qty<1){alert('Product, customer name, contact number and quantity are required.');return}try{let no=await rpc('mas_submit_special_order',{p_product_id:Number(soProductId.value)||null,p_product_name:soProductName.value.trim(),p_sku:soSku.value.trim(),p_customer_name:soCustomer.value.trim(),p_contact_number:soContact.value.trim(),p_quantity:qty,p_vehicle_details:soVehicle.value.trim(),p_customer_notes:soNotes.value.trim()});alert('Special order request submitted. Your request number is '+no+'. No supplier purchase will be made until the request is reviewed.');soTrackNo.value=no;soTrackContact.value=soContact.value.trim();trackSpecialOrder()}catch(e){alert('Special order request could not be submitted: '+e.message)}}
+async function trackSpecialOrder(){let n=soTrackNo.value.trim(),ct=soTrackContact.value.trim();if(!n||!ct){soTrackResult.innerHTML='<div class="notice">Enter the special order number and contact number.</div>';return}try{let rows=await rpc('mas_track_special_order',{p_request_no:n,p_contact_number:ct});let o=rows&&rows[0];soTrackResult.innerHTML=o?`<div class='notice ok'><h3>${escapeText(o.request_no)}</h3><b>${escapeText(o.product_name)}</b> × ${o.quantity}<br>Status: <b>${escapeText(o.status)}</b>${o.expected_arrival?'<br>Expected arrival: '+escapeText(o.expected_arrival):''}<br><small>Requested: ${new Date(o.created_at).toLocaleString()}</small></div>`:'<div class="notice">No matching special order was found.</div>'}catch(e){soTrackResult.innerHTML='<div class="notice">Unable to track the special order right now.</div>'}}
+function renderSpecialOrders(){if(!document.getElementById('adminSpecialOrders'))return;adminSpecialOrders.innerHTML=specialOrders.length?specialOrders.map(o=>{let cost=Number(o.supplier_price||0)*Number(o.quantity||0)+Number(o.shipping_cost||0)+Number(o.other_cost||0),revenue=Number(o.selling_price||0)*Number(o.quantity||0),profit=revenue-cost;return `<div class='finance-card'><div class='finance-card-head'><div><b>${escapeText(o.request_no)}</b><br><small>${escapeText(o.customer_name)} • ${escapeText(o.contact_number)}</small></div><span class='badge'>${escapeText(o.status)}</span></div><b>${escapeText(o.product_name)}</b> × ${o.quantity}<br><small>${escapeText(o.sku||'')} ${o.vehicle_details?'• '+escapeText(o.vehicle_details):''}</small>
+<div class='quick' style='margin-top:10px'><button onclick='searchSupplier("shopee",${JSON.stringify(o.product_name)})'>🔎 Search Shopee</button><button onclick='searchSupplier("lazada",${JSON.stringify(o.product_name)})'>🔎 Search Lazada</button><button onclick='searchSupplier("tiktok",${JSON.stringify(o.product_name)})'>🔎 Search TikTok Shop</button></div>
+<div class='row' style='margin-top:10px'><div class='field'><label>Supplier / Source<input id='sosrc_${o.id}' value="${escapeText(o.supplier_source||'')}" placeholder='Shopee, Lazada, TikTok Shop, Local supplier'></label></div><div class='field'><label>Supplier Link<input id='sourl_${o.id}' value="${escapeText(o.supplier_url||'')}" placeholder='Paste product link'></label></div></div><div class='row'><div class='field'><label>Supplier Price / Item<input id='soprice_${o.id}' type='number' step='.01' value='${Number(o.supplier_price||0)}'></label></div><div class='field'><label>Shipping<input id='soship_${o.id}' type='number' step='.01' value='${Number(o.shipping_cost||0)}'></label></div><div class='field'><label>Other Cost<input id='soother_${o.id}' type='number' step='.01' value='${Number(o.other_cost||0)}'></label></div><div class='field'><label>Selling Price / Item<input id='sosell_${o.id}' type='number' step='.01' value='${Number(o.selling_price||0)}'></label></div></div><div class='row'><div class='field'><label>Deposit<input id='sodep_${o.id}' type='number' step='.01' value='${Number(o.deposit_amount||0)}'></label></div><div class='field'><label>Expected Arrival<input id='soeta_${o.id}' type='date' value='${o.expected_arrival||''}'></label></div><div class='field'><label>Status<select id='sostatus_${o.id}'>${['Requested','Sourcing','Awaiting Customer Confirmation','Ordered','In Transit','Received','Ready for Pickup','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}${o.status==='Completed'?'<option selected>Completed</option>':''}</select></label></div><div class='field'><label>Final Payment<select id='sopay_${o.id}'><option ${o.payment_method==='Cash'?'selected':''}>Cash</option><option ${o.payment_method==='GCash'?'selected':''}>GCash</option><option ${o.payment_method==='Bank Transfer'?'selected':''}>Bank Transfer</option></select></label></div></div><label>Admin Notes<textarea id='sonotes_${o.id}'>${escapeText(o.admin_notes||'')}</textarea></label><div class='notice'><small>Acquisition cost: <b>${money(cost)}</b> • Selling total: <b>${money(revenue)}</b> • Deposit: <b>${money(o.deposit_amount||0)}</b> • Balance due: <b>${money(Math.max(0,revenue-Number(o.deposit_amount||0)))}</b> • Estimated profit: <b>${money(profit)}</b></small></div><button class='btn' onclick='saveSpecialOrder(${o.id})'>SAVE / UPDATE</button> ${o.status==='Ready for Pickup'&&!o.sale_recorded?`<button class='btn' onclick='completeSpecialOrder(${o.id})'>COMPLETE & RECORD SALE</button>`:''}${o.sale_recorded?'<span class="badge">✓ Sale recorded</span>':''}</div><br>`}).join(''):'<p>No special-order requests yet.</p>'}
+function searchSupplier(site,product){let q=encodeURIComponent(product||'motorcycle auto part');let url=site==='shopee'?'https://shopee.ph/search?keyword='+q:site==='lazada'?'https://www.lazada.com.ph/catalog/?q='+q:'https://www.tiktok.com/search?q='+q;window.open(url,'_blank','noopener,noreferrer')}
+async function saveSpecialOrder(id){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={supplier_source:document.getElementById('sosrc_'+id).value.trim(),supplier_url:document.getElementById('sourl_'+id).value.trim(),supplier_price:+document.getElementById('soprice_'+id).value||0,shipping_cost:+document.getElementById('soship_'+id).value||0,other_cost:+document.getElementById('soother_'+id).value||0,selling_price:+document.getElementById('sosell_'+id).value||0,deposit_amount:+document.getElementById('sodep_'+id).value||0,expected_arrival:document.getElementById('soeta_'+id).value||null,status:document.getElementById('sostatus_'+id).value,payment_method:document.getElementById('sopay_'+id).value,admin_notes:document.getElementById('sonotes_'+id).value.trim(),updated_at:new Date().toISOString()};try{await tableWrite('mas_special_orders?id=eq.'+id,'PATCH',payload,true,'return=minimal');await loadAdminData();alert('Special order updated.')}catch(e){alert('Unable to update special order: '+e.message)}}
+
+async function completeSpecialOrder(id){if(!await ensureAdminSession()){alert('Admin login required.');return}let o=specialOrders.find(x=>x.id==id);if(!o)return;if(o.status!=='Ready for Pickup'){alert('Mark the item Ready for Pickup first.');return}let pay=document.getElementById('sopay_'+id).value;if(!confirm('Complete '+o.request_no+' and record the final sale in Sales/Finance? This should be done only when the item is released/paid.'))return;try{let ref=await rpc('mas_complete_special_order',{p_id:id,p_payment_method:pay},true);await loadAdminData();await loadFinance();alert('Special order completed and sale recorded. Reference: '+ref)}catch(e){alert('Could not complete special order: '+e.message)}}
+
+function toggleProof(){proofWrap.classList.toggle('hidden',paymentMethod.value!=='GCash')}
+
+async function show(id){if(id!=='store')masPromo.resume();['store','sellerListingPage','transportSubmitPage','transportAdminPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage'||id==='transportSubmitPage');scrollTo(0,0)}
+
+async function saveProduct(){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={name:pname.value.trim(),sku:sku.value.trim(),brand:brand.value.trim(),category:category.value,cost:+cost.value||0,price:+price.value||0,stock:+stock.value||0,reorder_level:+reorder.value||0,make:compatMake.value.trim(),model:compatModel.value.trim(),year:compatYear.value.trim(),description:desc.value.trim(),image_url:pendingProductImage||'',active:active.checked,featured:featured.checked,new_arrival:newarrival.checked};if(!payload.name||!payload.sku||!payload.price){alert('Product Name, SKU and Selling Price are required.');return}try{let id=editId.value;if(id){let current=adminProducts.find(p=>p.id==id);if(!pendingProductImage&&current)payload.image_url=current.image||'';await tableWrite(`mas_products?id=eq.${encodeURIComponent(id)}`,'PATCH',payload,true)}else await tableWrite('mas_products','POST',payload,true);clearForm();await loadAdminData();alert('Product saved online.')}catch(e){alert('Product could not be saved: '+e.message)}}
+function editProduct(id){let p=adminProducts.find(x=>x.id==id);if(!p)return;editId.value=p.id;pname.value=p.name;sku.value=p.sku;brand.value=p.brand;category.value=p.category;cost.value=p.cost;price.value=p.price;stock.value=p.stock;reorder.value=p.reorder;compatMake.value=p.make;compatModel.value=p.model;compatYear.value=p.year;desc.value=p.desc;active.checked=p.active;featured.checked=p.featured;newarrival.checked=p.newarrival;pendingProductImage=p.image||'';if(p.image){photoPreview.src=p.image;photoPreview.classList.remove('hidden')}else photoPreview.classList.add('hidden');document.getElementById('productFormPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pname.focus(),350)}
+async function archiveProduct(id){if(!confirm('Archive/hide this product?'))return;try{await tableWrite(`mas_products?id=eq.${id}`,'PATCH',{active:false},true);await loadAdminData()}catch(e){alert(e.message)}}
+async function restock(id){let p=adminProducts.find(x=>x.id==id),n=Number(prompt('Quantity to add:','1'));if(!p||!(n>0))return;try{await tableWrite(`mas_products?id=eq.${id}`,'PATCH',{stock:p.stock+n},true);await loadAdminData()}catch(e){alert(e.message)}}
+function renderInventory(){inventory.innerHTML=adminProducts.length?adminProducts.map(p=>`<div class='cartline'><span><b>${escapeText(p.name)}</b><br><small>${escapeText(p.sku)} • ${escapeText(p.category)} • Stock ${p.stock}${p.stock<=p.reorder?' ⚠ LOW':''} • ${p.active?'Active':'Archived'}</small></span><span><button onclick='editProduct(${p.id})'>Edit</button> <button onclick='restock(${p.id})'>Restock</button> <button onclick='archiveProduct(${p.id})'>Archive</button></span></div>`).join(''):'<p>No products yet.</p>'}
+function clearForm(){editId.value='';['pname','sku','brand','cost','price','stock','compatMake','compatModel','compatYear','desc'].forEach(x=>document.getElementById(x).value='');reorder.value=3;active.checked=true;featured.checked=true;newarrival.checked=false;pendingProductImage='';photoPreview.src='';photoPreview.classList.add('hidden')}
+function openProductForm(){clearForm();let panel=document.getElementById('productFormPanel');panel.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.getElementById('pname').focus(),350)}
+function previewProductPhoto(e){let f=e.target.files[0];if(!f)return;if(f.size>300000){alert('For the online pilot, please use a small product image under 300 KB.');e.target.value='';return}let r=new FileReader();r.onload=()=>{pendingProductImage=r.result;photoPreview.src=r.result;photoPreview.classList.remove('hidden')};r.readAsDataURL(f)}
+
+function renderOrders(){adminOrders.innerHTML=orders.length?orders.map(o=>{let cashPickup=String(o.payment_method||'').toLowerCase()==='cash on pickup',paid=['paid','verified','payment verified','paid / verified','paid/verified'].includes(String(o.payment_status||'').toLowerCase()),cancelled=String(o.status||'').toLowerCase()==='cancelled';return `<div class='cartline'><span><b>${escapeText(o.order_no)} • ${escapeText(o.customer_name)}</b><br><small>${new Date(o.created_at).toLocaleString()} • ${escapeText(o.fulfillment)} • ${escapeText(o.payment_method)} • ${escapeText(o.payment_status)}</small><br>${(o.mas_order_items||[]).map(i=>escapeText(i.product_name)+' × '+i.qty).join(', ')}<br><b>${money(o.total)}</b></span><span><select onchange="updateOrderStatus('${o.id}',this.value)">${['Pending','Confirmed','Preparing','Ready for Pickup','Out for Delivery','Completed','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select>${o.payment_method==='GCash'&&!paid&&!cancelled?`<button onclick="verifyPayment('${o.id}')">VERIFY GCASH</button>`:''}${cashPickup&&!paid&&!cancelled?`<button onclick="confirmCashPickupPayment('${o.id}')">MARK PAYMENT RECEIVED</button>`:''}${paid?`<span class='badge'>PAYMENT RECEIVED</span>`:''}</span></div>`}).join(''):'<p>No online orders yet.</p>'}
+async function updateOrderStatus(id,status){try{if(status==='Completed')await rpc('mas_complete_order',{p_order_id:id},true);else await rpc('mas_set_order_status',{p_order_id:id,p_status:status},true);await loadAdminData();await loadFinance()}catch(e){alert('Status could not be changed: '+e.message);await loadAdminData()}}
+async function verifyPayment(id){if(!confirm('Confirm that you personally verified this GCash payment?'))return;try{await tableWrite(`mas_orders?id=eq.${id}`,'PATCH',{payment_status:'Verified'},true);await loadAdminData();await loadFinance();alert('GCash payment verified. Finance has been updated.')}catch(e){alert(e.message)}}
+async function confirmCashPickupPayment(id){if(!await ensureAdminSession()){alert('Admin login required.');return}let o=orders.find(x=>String(x.id)===String(id));if(!o)return;if(String(o.status||'').toLowerCase()==='cancelled'){alert('Cancelled orders cannot be marked as paid.');return}if(String(o.payment_method||'').toLowerCase()!=='cash on pickup'){alert('This control is only for Cash on Pickup orders.');return}if(!confirm(`Confirm that ${escapeText(o.customer_name)} paid ${money(o.total)} in cash? This will move the amount from Pending Collection to Cash on Hand.`))return;try{await rpc('mas_confirm_order_payment',{p_order_id:id,p_payment_status:'Paid'},true);await loadAdminData();await loadFinance();alert('Payment received. Finance updated: this order is now included in Cash on Hand.')}catch(e){alert('Payment could not be confirmed: '+e.message)}}
+
+function refreshPOS(){posProduct.innerHTML=products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${escapeText(p.name)} • ${money(p.price)} • Available ${p.stock}</option>`).join('')}
+async function recordPOSSale(){if(!await ensureAdminSession()){alert('Admin login required.');return}let id=Number(posProduct.value),q=Math.max(1,+posQty.value||1),p=products.find(x=>x.id==id);try{let no=await rpc('mas_record_pos_sale',{p_product_id:id,p_qty:q,p_customer:posCustomer.value.trim(),p_payment:posPayment.value},true);alert('Counter sale recorded online: '+(p?money(p.price*q):'')+'\nReference: '+no);posQty.value=1;posCustomer.value='';await loadAdminData()}catch(e){alert('Counter sale failed: '+e.message)}}
+
+function calcEloadProfit(){let p=+eloadPayment.value||0,c=+eloadCost.value||0;eloadProfit.innerHTML='Estimated profit: <b>'+money(p-c)+'</b>'}
+async function recordEloadSale(){if(!await ensureAdminSession()){alert('Admin login required.');return}let mobile=eloadMobile.value.trim(),pay=+eloadPayment.value||0,cost=+eloadCost.value||0;if(!mobile||pay<=0){alert('Mobile number and customer payment are required.');return}if(cost>pay&&!confirm('The loading cost is higher than the customer payment. Record this transaction at a loss?'))return;try{let no=await rpc('mas_record_eload_sale',{p_network:eloadNetwork.value,p_mobile_number:mobile,p_load_product:eloadProduct.value.trim(),p_customer_payment:pay,p_load_cost:cost,p_payment_method:eloadPayMethod.value,p_notes:eloadNotes.value.trim()},true);alert('Completed e-load recorded. Reference: '+no);eloadMobile.value='';eloadProduct.value='';eloadPayment.value='';eloadCost.value='';eloadNotes.value='';calcEloadProfit();await loadEloadSales();await loadFinance()}catch(e){alert('E-load transaction could not be recorded: '+e.message)}}
+async function loadEloadSales(){try{let rows=await tableGet('mas_eload_sales?select=*&order=created_at.desc&limit=100',true);eloadHistory.innerHTML=rows.length?rows.map(x=>`<div class='cartline'><span><b>${escapeText(x.tx_no)} • ${escapeText(x.network)}</b><br><small>${new Date(x.created_at).toLocaleString()} • ${escapeText(x.mobile_number)} • ${escapeText(x.load_product||'Load')}</small><br><small>Paid ${money(x.customer_payment)} • Cost ${money(x.load_cost)} • ${escapeText(x.payment_method)}</small></span><b>Profit ${money(Number(x.customer_payment)-Number(x.load_cost))}</b></div>`).join(''):'<p>No e-loading transactions yet.</p>'}catch(e){eloadHistory.innerHTML='<p>Unable to load e-loading transactions.</p>'}}
+
+function calcNetProfit(){let p=+netPayment.value||0,c=+netCost.value||0;netProfit.innerHTML='Estimated profit: <b>'+money(p-c)+'</b>'}
+async function recordInternetSale(){if(!await ensureAdminSession()){alert('Admin login required.');return}let pay=+netPayment.value||0,cost=+netCost.value||0;if(pay<=0){alert('Customer payment is required.');return}if(cost>pay&&!confirm('The direct service cost is higher than the customer payment. Record this transaction at a loss?'))return;try{let no=await rpc('mas_record_internet_service_sale',{p_service_type:netType.value,p_customer_name:netCustomer.value.trim(),p_details:netDetails.value.trim(),p_customer_payment:pay,p_service_cost:cost,p_payment_method:netPayMethod.value,p_notes:netNotes.value.trim()},true);alert('Internet service recorded. Reference: '+no);netCustomer.value='';netDetails.value='';netPayment.value='';netCost.value='0';netNotes.value='';calcNetProfit();await loadInternetSales()}catch(e){alert('Internet service could not be recorded: '+e.message)}}
+async function loadInternetSales(){try{let rows=await tableGet('mas_internet_service_sales?select=*&order=created_at.desc&limit=100',true);netHistory.innerHTML=rows.length?rows.map(x=>`<div class='cartline'><span><b>${escapeText(x.tx_no)} • ${escapeText(x.service_type)}</b><br><small>${new Date(x.created_at).toLocaleString()} • ${escapeText(x.customer_name||'Walk-in customer')}</small><br><small>${escapeText(x.details||'')} • Paid ${money(x.customer_payment)} • Cost ${money(x.service_cost)} • ${escapeText(x.payment_method)}</small></span><b>Profit ${money(Number(x.customer_payment)-Number(x.service_cost))}</b></div>`).join(''):'<p>No internet service transactions yet.</p>'}catch(e){netHistory.innerHTML='<p>Unable to load internet service transactions.</p>'}}
+function renderServices(){serviceGrid.innerHTML=services.length?services.map(x=>`<article class='service-card'><div class='service-icon'>${x.type==='Vulcanizing'?'🛞':x.type==='Printing & Document Service'?'🖨️':(x.type==='Computer Repair'?'💻':(x.type==='Printer Repair'?'🖨️':(x.type==='Computer & Printer Maintenance'?'🧰':'🔧')))}</div><small>${escapeText(x.type)}</small><h3>${escapeText(x.name)}</h3><p>${escapeText(x.desc)}</p><div class='service-price'>${x.price>0?money(x.price):'Ask for quotation'}</div><small>${escapeText(x.time)}</small><br><br><button class='btn' onclick='requestService(${x.id})'>INQUIRE / REQUEST</button></article>`).join(''):'<p>No services are currently marked available.</p>'}
+function requestService(id){let x=services.find(s=>s.id==id);if(!x)return;selectedServiceId.value=x.id;selectedServiceText.innerHTML='<b>'+escapeText(x.name)+'</b> • '+escapeText(x.type)+'<br>'+(x.price>0?money(x.price):'Price/charge subject to store quotation or inspection.');show('servicePage')}
+async function saveServiceRequest(){let x=services.find(s=>s.id==selectedServiceId.value);if(!x||!custName.value.trim()||!custContact.value.trim()){alert('Customer name and contact number are required.');return}try{let no=await rpc('mas_submit_service_request',{p_service_id:x.id,p_customer_name:custName.value.trim(),p_contact_number:custContact.value.trim(),p_vehicle:[bikeMake.value,bikeModel.value].filter(Boolean).join(' '),p_plate:plate.value.trim(),p_concern:concern.value.trim()});alert('Service request submitted online. Reference: '+no);['custName','custContact','bikeMake','bikeModel','plate','concern'].forEach(i=>document.getElementById(i).value='');show('store')}catch(e){alert('Service request failed: '+e.message)}}
+async function saveService(){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={name:sname.value.trim(),service_type:stype.value,standard_charge:+sprice.value||0,estimated_time:stime.value.trim(),description:sdesc.value.trim(),active:sactive.checked};if(!payload.name){alert('Service name is required.');return}try{let id=serviceEditId.value;if(id)await tableWrite(`mas_services?id=eq.${id}`,'PATCH',payload,true);else await tableWrite('mas_services','POST',payload,true);clearServiceForm();await loadAdminData();alert('Service saved online.')}catch(e){alert(e.message)}}
+function editService(id){let x=adminServices.find(s=>s.id==id);if(!x)return;serviceEditId.value=x.id;sname.value=x.name;stype.value=x.type;sprice.value=x.price;stime.value=x.time;sdesc.value=x.desc;sactive.checked=x.active;scrollTo(0,0)}
+async function toggleService(id){let x=adminServices.find(s=>s.id==id);if(!x)return;try{await tableWrite(`mas_services?id=eq.${id}`,'PATCH',{active:!x.active},true);await loadAdminData()}catch(e){alert(e.message)}}
+function clearServiceForm(){serviceEditId.value='';sname.value='';sprice.value='';stime.value='';sdesc.value='';sactive.checked=true}
+function renderServiceInventory(){serviceInventory.innerHTML=adminServices.length?adminServices.map(x=>`<div class='cartline'><span><b>${escapeText(x.name)}</b><br><small>${escapeText(x.type)} • ${x.price?money(x.price):'Quote/inspect'} • ${x.active?'Available':'Hidden'}</small></span><span><button onclick='editService(${x.id})'>Edit</button> <button onclick='toggleService(${x.id})'>${x.active?'Hide':'Activate'}</button></span></div>`).join(''):'<p>No services.</p>'}
+function renderServiceRequests(){serviceRequests.innerHTML=serviceReq.length?serviceReq.map(r=>`<div class='cartline'><span><b>${escapeText(r.request_no)} • ${escapeText(r.customer_name)}</b><br><small>${new Date(r.created_at).toLocaleString()} • ${escapeText(r.service_name)} • ${escapeText(r.vehicle||'Vehicle not entered')} • ${escapeText(r.status)}</small><br>${escapeText(r.concern||'')}</span><span><button onclick="setReqStatus('${r.id}','Confirmed')">Confirm</button> <button onclick="setReqStatus('${r.id}','Completed')">Complete</button></span></div>`).join(''):'<p>No service requests yet.</p>'}
+async function setReqStatus(id,status){try{await tableWrite(`mas_service_requests?id=eq.${id}`,'PATCH',{status},true);await loadAdminData()}catch(e){alert(e.message)}}
+function refreshServiceSelectors(){txService.innerHTML=services.map(x=>`<option value="${x.id}">${escapeText(x.name)}</option>`).join('');txPart.innerHTML='<option value="">None</option>'+products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${escapeText(p.name)} (Available ${p.stock})</option>`).join('')}
+async function recordServiceTransaction(){if(!await ensureAdminSession()){alert('Admin login required.');return}let sid=Number(txService.value),pid=txPart.value?Number(txPart.value):null,qty=Math.max(0,+txQty.value||0);if(!txCustomer.value.trim()){alert('Customer is required.');return}try{let no=await rpc('mas_record_service_transaction',{p_service_id:sid,p_customer:txCustomer.value.trim(),p_vehicle:txVehicle.value.trim(),p_plate:txPlate.value.trim(),p_technician:txTech.value.trim(),p_labor:+txLabor.value||0,p_part_id:pid,p_qty:qty,p_payment:txPayment.value,p_notes:txNotes.value.trim()},true);alert('Completed service recorded online. Reference: '+no);['txCustomer','txVehicle','txPlate','txTech','txLabor','txNotes'].forEach(i=>document.getElementById(i).value='');txQty.value=0;await loadAdminData()}catch(e){alert('Service transaction failed: '+e.message)}}
+function renderServiceHistory(){serviceHistory.innerHTML=serviceTx.length?serviceTx.map(t=>`<div class='cartline'><span><b>${escapeText(t.tx_no)} • ${escapeText(t.customer_name)}</b><br><small>${new Date(t.created_at).toLocaleString()} • ${escapeText(t.service_name)} • ${escapeText(t.vehicle||'')} • ${escapeText(t.technician||'Technician not entered')}</small><br><small>${t.part_name?('Part: '+escapeText(t.part_name)+' × '+t.qty+' • '):''}Labor ${money(t.labor)} • ${escapeText(t.payment)}</small></span><b>${money(t.total)}</b></div>`).join(''):'<p>No completed service transactions yet.</p>'}
+
+async function renderReports(){if(!await ensureAdminSession())return;try{let rows=await rpc('mas_report_summary',{},true),r=rows&&rows[0];if(!r)throw new Error('No report data');let fuelRows=await tableGet('fuel_orders?select=*&order=created_at.desc&limit=200',true);const FUEL_REPORT_START=new Date('2026-10-04T16:26:00+08:00').getTime();fuelRows=(fuelRows||[]).filter(x=>String(x.status).toUpperCase()==='COMPLETED'&&String(x.order_type).toLowerCase()==='fuel'&&new Date(x.created_at).getTime()>=FUEL_REPORT_START);let fuelSales=fuelRows.reduce((a,x)=>a+(Number(x.total_amount)||0),0);let eloadRows=await tableGet('mas_eload_sales?select=*&order=created_at.desc&limit=200',true);let eloadSales=(eloadRows||[]).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);let eloadCost=(eloadRows||[]).reduce((a,x)=>a+(Number(x.load_cost)||0),0);let eloadProfit=eloadSales-eloadCost;let internetRows=await tableGet('mas_internet_service_sales?select=*&order=created_at.desc&limit=200',true);let internetSales=(internetRows||[]).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);let internetCost=(internetRows||[]).reduce((a,x)=>a+(Number(x.service_cost)||0),0);let internetProfit=internetSales-internetCost;let gross=(Number(r.total_gross_revenue)||0)+fuelSales+eloadSales+internetSales;reportKpis.innerHTML=`<div class='stat'>Online Product Sales<br><b>${money(r.online_product_sales)}</b></div><div class='stat'>Counter / POS Sales<br><b>${money(r.counter_pos_sales)}</b></div><div class='stat'>Service Parts<br><b>${money(r.service_parts)}</b></div><div class='stat'>Service Labor<br><b>${money(r.service_labor)}</b></div><div class='stat'>Completed Fuel Sales<br><b>${money(fuelSales)}</b></div><div class='stat'>Mobile E-Loading<br><b>${money(eloadSales)}</b><br><small>Cost ${money(eloadCost)} • Profit ${money(eloadProfit)}</small></div><div class='stat'>Internet Services<br><b>${money(internetSales)}</b><br><small>Cost ${money(internetCost)} • Profit ${money(internetProfit)}</small></div><div class='stat'>Total Product Sales<br><b>${money(r.total_product_sales)}</b></div><div class='stat'>Total Service Revenue<br><b>${money(r.total_service_revenue)}</b></div><div class='stat'>Total Gross Revenue<br><b>${money(gross)}</b></div><div class='stat'>Gross Profit Before Expenses*<br><b>${money((Number(r.gross_profit_before_expenses)||0)+eloadProfit+internetProfit)}</b><br><small>*fuel profit is not included until fuel acquisition cost is recorded</small></div>`;let [ss,tt]=await Promise.all([tableGet('mas_sales?select=*&order=created_at.desc&limit=100',true),tableGet('mas_service_transactions?select=*&order=created_at.desc&limit=100',true)]);sales=ss||[];serviceTx=tt||[];salesReport.innerHTML=sales.length?`<table class='reporttable'><tr><th>Date</th><th>Source</th><th>Reference</th><th>Item</th><th>Qty</th><th>Total</th></tr>${sales.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${escapeText(x.source)}</td><td>${escapeText(x.sale_no)}</td><td>${escapeText(x.item_name)}</td><td>${x.qty}</td><td>${money(x.total)}</td></tr>`).join('')}</table>`:'<p>No completed online or counter/POS product sales recorded yet.</p>';serviceReport.innerHTML=serviceTx.length?`<table class='reporttable'><tr><th>Date</th><th>Reference</th><th>Customer</th><th>Service</th><th>Parts</th><th>Labor</th><th>Total</th></tr>${serviceTx.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${escapeText(x.tx_no)}</td><td>${escapeText(x.customer_name)}</td><td>${escapeText(x.service_name)}</td><td>${money(x.parts_charge)}</td><td>${money(x.labor)}</td><td>${money(x.total)}</td></tr>`).join('')}</table>`:'<p>No service transactions recorded yet.</p>';fuelSalesReport.innerHTML=fuelRows.length?`<table class='reporttable'><tr><th>Date</th><th>Order</th><th>Customer</th><th>Fuel</th><th>Liters</th><th>Total</th></tr>${fuelRows.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${escapeText(x.order_no)}</td><td>${escapeText(x.customer_name)}</td><td>${escapeText(x.fuel_type)}</td><td>${Number(x.liters||0).toFixed(2)}</td><td>${money(x.total_amount)}</td></tr>`).join('')}</table>`:'<p>No completed fuel sales recorded yet.</p>'}catch(e){alert('Report could not be loaded: '+e.message)}}
+async function clearTestTransactions(){if(!await ensureAdminSession()){alert('Admin login required.');return}let msg='CLEAR / RESET ONLINE PILOT TRANSACTIONS?\n\nThis restores inventory deducted by online/POS sales and service parts, then deletes Gamay Sales & Services orders, sales, service requests, and service transactions.\n\nProducts, services, and Fuel/SATCO records are NOT deleted.';if(!confirm(msg)||!confirm('FINAL CONFIRMATION: Reset Gamay Sales & Services transactions now?'))return;try{await rpc('mas_reset_pilot_transactions',{},true);cart=[];persistCart();await loadAdminData();await renderReports();alert('Online pilot transactions cleared and deducted pilot stock restored.')}catch(e){alert('Reset failed: '+e.message)}}
+
+function quickAsk(q){chatInput.value=q;sendChat()}
+async function openProductInquiry(id){let p=products.find(x=>Number(x.id)===Number(id));if(!p)return;await show('inquiryPage');chatInput.value='Do you have '+p.name+' in stock?';sendChat()}
+function sendChat(){let q=chatInput.value.trim();if(!q)return;chatBox.innerHTML+=`<div class='msg user'>${escapeText(q)}</div>`;chatInput.value='';let a=answerInquiry(q);chatBox.innerHTML+=`<div class='msg bot'>${a}</div>`;chatBox.scrollTop=chatBox.scrollHeight;void masForwardInquiry(q)}
+async function masForwardInquiry(q){const status=document.getElementById('masLiveInquiryStatus');const notice=document.createElement('div');notice.className='msg bot';const details=document.createElement('span');notice.append(details);chatBox.append(notice);const say=t=>{details.textContent=t;status.textContent=t;chatBox.scrollTop=chatBox.scrollHeight};if(q.length>1000){say('Inquiry not sent to the store: use 1000 characters or fewer.');return}let device,requestId;try{device=localStorage.getItem('mas_notify_device_v1');if(!device){device=crypto.randomUUID();localStorage.setItem('mas_notify_device_v1',device)}requestId=crypto.randomUUID()}catch(e){say('Unable to forward from this browser. Please contact the store directly.');return}const retry=document.createElement('button');retry.type='button';retry.className='smallbtn';retry.textContent='Retry sending';retry.hidden=true;notice.append(document.createTextNode(' '),retry);let busy=false,done=false;async function attempt(){if(busy||done)return;busy=true;retry.hidden=true;retry.disabled=true;say('Forwarding inquiry to store…');try{const r=await fetch(SB_URL+'/functions/v1/mas-inquiry-notify-live',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'send',message:q,device,requestId}),signal:AbortSignal.timeout(20000)});const data=await r.json();if(!r.ok||!data.stored)throw Error('Not confirmed');done=true;say('Inquiry saved in the store’s customer inbox.')}catch(e){say('Your automatic reply is shown above, but the store has not confirmed receipt. Retry when connected.');retry.hidden=false}finally{busy=false;retry.disabled=false}}retry.onclick=()=>void attempt();await attempt()}
+function answerInquiry(q){let z=q.toLowerCase();if(z.includes('what products are currently in stock')||z.includes('show me all stocks')||z.includes('all products and stock')){let live=products.filter(p=>p.active);let inStock=live.filter(p=>Number(p.stock)>0).length;let outStock=live.length-inStock;return 'There are '+inStock+' product(s) currently in stock and '+outStock+' out of stock. Tap “ASK ABOUT THIS PRODUCT” on any product card for its current price and availability, or type the exact product name here.'}if(z.includes('fuel')||z.includes('regular')||z.includes('premium')||z.includes('diesel')||z.includes('dispenser')){let ps=unifiedFuelPrices;if(z.includes('dispenser'))return 'Fuel dispenser supply is available in the Fuel & Dispenser Supply section. Models include single-hose, single-hose with tank, two-hose, and three-hose configurations.';if(ps.Regular&&ps.Premium&&ps.Diesel)return 'Current online fuel prices: Regular '+money(ps.Regular)+'/L, Premium '+money(ps.Premium)+'/L, Diesel '+money(ps.Diesel)+'/L.';return 'Fuel supply is available. Open Fuel to refresh the live prices.'}if(z.includes('vulcan')){let a=services.filter(x=>x.type==='Vulcanizing');return a.length?'Available vulcanizing services: '+a.map(x=>x.name).join(', ')+'. Final charge may depend on inspection.':'No vulcanizing service is currently marked available.'}if(z.includes('repair')||z.includes('mechanic')){let a=services.filter(x=>x.type==='Minor Motorcycle Repair');return a.length?'Current minor repair services include: '+a.map(x=>x.name).join(', ')+'.':'No minor repair service is currently marked available.'}let words=z.split(/\s+/).filter(w=>w.length>2);let a=products.filter(p=>words.some(w=>[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(w))).slice(0,5);if(a.length)return 'Possible matching store items: '+a.map(p=>p.name+' — '+money(p.price)+' — '+(p.stock>0?'Available '+p.stock:'Out of stock')).join('; ')+'.';return 'I could not confirm that from the current online store records. Please send the exact part name/number or vehicle make/model/year.'}
+
+const FUEL_SUPABASE_URL=SB_URL;
+const FUEL_SUPABASE_KEY=SB_KEY;
+async function loadUnifiedFuelPrices(){try{let r=await fetch(`${FUEL_SUPABASE_URL}/rest/v1/fuel_prices?select=fuel_type,price_per_liter`,{headers:{apikey:FUEL_SUPABASE_KEY},cache:'no-store'});if(!r.ok)throw new Error(await r.text());let rows=await r.json();rows.forEach(x=>{if(Object.prototype.hasOwnProperty.call(unifiedFuelPrices,x.fuel_type))unifiedFuelPrices[x.fuel_type]=Number(x.price_per_liter)});uReg.textContent=Number.isFinite(unifiedFuelPrices.Regular)?unifiedFuelPrices.Regular.toFixed(2):'Unavailable';uPrem.textContent=Number.isFinite(unifiedFuelPrices.Premium)?unifiedFuelPrices.Premium.toFixed(2):'Unavailable';uDiesel.textContent=Number.isFinite(unifiedFuelPrices.Diesel)?unifiedFuelPrices.Diesel.toFixed(2):'Unavailable';aReg.value=Number.isFinite(unifiedFuelPrices.Regular)?unifiedFuelPrices.Regular.toFixed(2):'';aPrem.value=Number.isFinite(unifiedFuelPrices.Premium)?unifiedFuelPrices.Premium.toFixed(2):'';aDiesel.value=Number.isFinite(unifiedFuelPrices.Diesel)?unifiedFuelPrices.Diesel.toFixed(2):'';uFuelSubmit.disabled=false;uFuelSubmit.textContent='PLACE FUEL / DISPENSER ORDER';calcUnifiedFuel()}catch(e){uFuelSubmit.disabled=true;uFuelSubmit.textContent='LIVE FUEL SYSTEM UNAVAILABLE';uFuelTotal.textContent='Unable to load current fuel prices. Please check internet connection.'}}
+function switchUnifiedFuelType(){let f=fuelOrderType.value==='fuel';unifiedFuelSection.classList.toggle('hidden',!f);unifiedDispSection.classList.toggle('hidden',f);renderUnifiedHoses()}
+function toggleUnifiedFuelMode(){uLitersBox.classList.toggle('hidden',uFuelMode.value!=='liters');uAmountBox.classList.toggle('hidden',uFuelMode.value!=='amount');calcUnifiedFuel()}
+function calcUnifiedFuel(){let p=unifiedFuelPrices[uFuelType.value],lit=0,total=0;if(!Number.isFinite(p))return;if(uFuelMode.value==='liters'){lit=+uLiters.value||0;total=lit*p}else{total=+uAmount.value||0;lit=p?total/p:0}uFuelTotal.textContent='Total: '+money(total);uFuelInfo.textContent=lit>0?lit.toFixed(2)+' liter(s) at '+money(p)+' per liter.':''}
+function uHose(n,tank){return `<div class="fuelbox"><b>Hose ${n}</b><label>Fuel Type<select class="uHoseFuel"><option>Regular</option><option>Premium</option><option>Diesel</option></select></label>${tank?'<label>Tank Capacity (Liters)<input class="uTank" type="number" min="0"></label>':'<small>No built-in tank.</small>'}</div>`}
+function renderUnifiedHoses(){let m=uDispModel.value,h='';if(m==='single-no-tank')h=uHose(1,false);if(m==='single-tank')h=uHose(1,true);if(m==='two-hose')h=uHose(1,true)+uHose(2,true);if(m==='three-hose')h=uHose(1,true)+uHose(2,true)+uHose(3,true);uHoses.innerHTML=h}
+function unifiedModelName(v){return {'single-no-tank':'Single Hose – No Built-in Tank','single-tank':'Single Hose – With Built-in Tank','two-hose':'2 Hoses – Built-in Tank for Each Hose','three-hose':'3 Hoses – Built-in Tank for Each Hose'}[v]}
+let integratedFuelOrdersData=[];
+async function loadIntegratedFuelAdmin(){if(!await ensureAdminSession())return;await loadUnifiedFuelPrices();try{integratedFuelOrdersData=await tableGet('fuel_orders?select=*&order=created_at.desc&limit=200',true)||[];renderIntegratedFuelOrders()}catch(e){integratedFuelOrders.innerHTML=`<div class='notice'>Could not load fuel orders: ${escapeText(e.message)}</div>`}}
+function renderIntegratedFuelOrders(){let q=(fuelAdminSearch?.value||'').trim().toLowerCase(),rows=integratedFuelOrdersData.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));integratedFuelOrders.innerHTML=rows.length?rows.map(o=>`<div class='panel' style='margin:10px 0;padding:14px'><b>${escapeText(o.order_no)}</b> <span class='badge'>${escapeText(o.status)}</span><br><small>${new Date(o.created_at).toLocaleString()}</small><p><b>${escapeText(o.customer_name)}</b> • ${escapeText(o.mobile||'')}<br>${escapeText(o.address||'')}</p>${o.order_type==='fuel'?`<p><b>${escapeText(o.fuel_type)}</b> — ${Number(o.liters||0).toFixed(2)} L × ${money(o.price_per_liter)}/L<br><b>Total: ${money(o.total_amount)}</b></p>`:`<p><b>Fuel Dispenser</b> — ${escapeText(o.dispenser_model||'')} • Qty ${o.dispenser_qty||1}</p>`}<div class='row'><button class='btn secondary' onclick="setIntegratedFuelStatus(${o.id},'CONFIRMED')">CONFIRM</button><button class='btn secondary' onclick="setIntegratedFuelStatus(${o.id},'PREPARING')">PREPARING</button><button class='btn secondary' onclick="setIntegratedFuelStatus(${o.id},'READY / FOR DELIVERY')">READY</button><button class='btn' onclick="setIntegratedFuelStatus(${o.id},'COMPLETED')">COMPLETE</button><button class='btn danger' onclick="setIntegratedFuelStatus(${o.id},'CANCELLED')">CANCEL</button></div></div>`).join(''):'<p>No fuel/dispenser orders found.</p>'}
+async function setIntegratedFuelStatus(id,status){if(!await ensureAdminSession())return;if(!confirm(`Change this order to ${status}?`))return;try{let r=await fetch(`${SB_URL}/rest/v1/fuel_orders?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:authHeaders(true,{'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify({status})});await parseResponse(r);let x=integratedFuelOrdersData.find(a=>String(a.id)===String(id));if(x)x.status=status;renderIntegratedFuelOrders();alert('Fuel order status changed to '+status+'.')}catch(e){alert('Fuel order could not be updated: '+e.message)}}
+async function saveIntegratedFuelPrices(){if(!await ensureAdminSession())return;let vals={Regular:Number(aReg.value),Premium:Number(aPrem.value),Diesel:Number(aDiesel.value)};if(Object.values(vals).some(v=>!Number.isFinite(v)||v<=0)){alert('Enter valid fuel prices.');return}try{for(let [fuel_type,price_per_liter] of Object.entries(vals)){let r=await fetch(`${SB_URL}/rest/v1/fuel_prices?fuel_type=eq.${encodeURIComponent(fuel_type)}`,{method:'PATCH',headers:authHeaders(true,{'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify({price_per_liter})});await parseResponse(r)}await loadUnifiedFuelPrices();alert('Live fuel prices saved successfully.')}catch(e){alert('Fuel prices could not be saved: '+e.message)}}
+async function placeUnifiedFuelOrder(ev){if(!fuelCustName.value.trim()||!fuelMobile.value.trim()){alert('Customer name and mobile number are required.');return}let type=fuelOrderType.value,no='FUEL-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+Math.floor(100+Math.random()*900);let payload={order_no:no,customer_name:fuelCustName.value.trim(),mobile:fuelMobile.value.trim(),address:fuelAddress.value.trim()||null,order_type:type,fulfillment:uFuelFulfillment.value,payment_method:uFuelPayment.value,status:'FOR CONFIRMATION'};if(type==='fuel'){let p=unifiedFuelPrices[uFuelType.value],lit=0,total=0;if(!Number.isFinite(p)){alert('Live fuel price is unavailable.');return}if(uFuelMode.value==='liters'){lit=+uLiters.value||0;total=lit*p}else{total=+uAmount.value||0;lit=total/p}if(total<=0){alert('Enter liters or peso amount.');return}Object.assign(payload,{fuel_type:uFuelType.value,price_per_liter:p,liters:Number(lit.toFixed(2)),total_amount:Number(total.toFixed(2))})}else{let hoses=[...document.querySelectorAll('#uHoses .fuelbox')];payload.dispenser_model=unifiedModelName(uDispModel.value);payload.dispenser_qty=parseInt(uDispQty.value||'1');payload.hose_details=hoses.map((h,i)=>{let t=h.querySelector('.uTank');return {hose:i+1,fuel_type:h.querySelector('.uHoseFuel').value,tank_capacity_liters:t&&t.value?Number(t.value):null}});payload.dispenser_notes=uDispNotes.value.trim()||null}let b=ev?.currentTarget;if(b){b.disabled=true;b.textContent='SUBMITTING...'}try{let r=await fetch(`${FUEL_SUPABASE_URL}/rest/v1/fuel_orders`,{method:'POST',headers:{apikey:FUEL_SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(await r.text());localStorage.setItem('lastFuelOrderNo',no);alert('Order submitted online successfully. Order No.: '+no+'\nPlease keep this number for reference.')}catch(e){console.error(e);alert('The fuel/dispenser order could not be sent online. Please check the internet connection and try again.')}finally{if(b){b.disabled=false;b.textContent='PLACE FUEL / DISPENSER ORDER'}}}
+
+
+let financeTransactions=[];
+function financeTypeLabel(t){return {CASH_IN:'Other Cash In',EXPENSE:'Expense / Cash Out',WITHDRAWAL:'Owner Withdrawal',BORROWED_CASH:'Borrowed Cash / Payable',PAYABLE_PAYMENT:'Payable Payment',RECEIVABLE:'Customer Receivable / Credit',RECEIVABLE_PAYMENT:'Receivable Payment'}[t]||t}
+function updateFinanceHint(){let el=document.getElementById('finType'),t=el.value,msg={EXPENSE:'Reduces the current cash balance.',WITHDRAWAL:'Records cash withdrawn by the owner and reduces cash balance. This is NOT a business expense.',CASH_IN:'Adds other cash received that is not already recorded as a sale.',BORROWED_CASH:'Adds cash received and also increases outstanding payables.',PAYABLE_PAYMENT:'Reduces cash and reduces outstanding payables.',RECEIVABLE:'Records money owed by a selected customer. It does not add cash until payment is received.',RECEIVABLE_PAYMENT:'Adds cash received from a customer and reduces outstanding receivables.'}[t];document.getElementById('financeHint').textContent=msg||'';let c=document.getElementById('financeTypeConfirm');if(c)c.innerHTML='<b>Selected:</b> '+escapeText(financeTypeLabel(t))}
+function clearFinanceForm(){document.getElementById('finType').value='EXPENSE';document.getElementById('finParty').value='';document.getElementById('finAmount').value='';document.getElementById('finPayment').value='Cash';document.getElementById('finReference').value='';document.getElementById('finNotes').value='';updateFinanceHint()}
+async function saveFinanceTransaction(){
+if(!await ensureAdminSession())return;
+let btn=document.getElementById('finSaveBtn');
+if(btn?.disabled)return;
+let type=document.getElementById('finType').value,party=document.getElementById('finParty').value.trim(),amount=Number(document.getElementById('finAmount').value),payment=document.getElementById('finPayment').value,reference=document.getElementById('finReference').value.trim(),notes=document.getElementById('finNotes').value.trim();
+if(!(amount>0)){alert('Enter a valid amount.');return}
+if(['BORROWED_CASH','PAYABLE_PAYMENT','RECEIVABLE','RECEIVABLE_PAYMENT'].includes(type)&&!party){alert('Please enter the customer, lender, payee, or source name for this transaction.');return}
+let label=financeTypeLabel(type);
+if(!confirm('Save as '+label+' for '+money(amount)+'?\n\nPlease verify the transaction type before continuing.'))return;
+try{
+  if(btn){btn.disabled=true;btn.textContent='SAVING...'}
+  await tableWrite('mas_cash_transactions','POST',{transaction_type:type,party_name:party||null,amount,payment_method:payment,reference_no:reference||null,notes:notes||null},true);
+  clearFinanceForm();
+  await loadFinance();
+  alert(label+' saved online.');
+}catch(e){alert('Finance transaction could not be saved: '+e.message)}
+finally{if(btn){btn.disabled=false;btn.textContent='SAVE FINANCE TRANSACTION'}}
+}
+async function deleteFinanceTransaction(id){if(!await ensureAdminSession())return;if(!confirm('Delete this manually entered finance transaction?'))return;try{let r=await fetch(`${SB_URL}/rest/v1/mas_cash_transactions?id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:authHeaders(true,{'Prefer':'return=minimal'})});await parseResponse(r);await loadFinance()}catch(e){alert('Transaction could not be deleted: '+e.message)}}
+async function loadFinance(){
+if(!await ensureAdminSession())return;
+let k=document.getElementById('financeKpis'),h=document.getElementById('financeHistory');
+if(!k||!h)return;
+try{
+  let [ss,tt,ff,mm,oo,ee,nn]=await Promise.all([
+    tableGet('mas_sales?select=id,total,payment,source,order_id,created_at',true),
+    tableGet('mas_service_transactions?select=total,payment,created_at',true),
+    tableGet('fuel_orders?select=order_type,status,total_amount,payment_method,created_at&order=created_at.desc&limit=500',true),
+    tableGet('mas_cash_transactions?select=*&order=created_at.desc&limit=500',true),
+    tableGet('mas_orders?select=id,status,payment_method,payment_status,total,created_at',true),
+    tableGet('mas_eload_sales?select=customer_payment,load_cost,payment_method,created_at&order=created_at.desc&limit=500',true),
+    tableGet('mas_internet_service_sales?select=customer_payment,service_cost,payment_method,created_at&order=created_at.desc&limit=500',true)
+  ]);
+  const FUEL_REPORT_START=new Date('2026-10-04T16:26:00+08:00').getTime();
+  const norm=v=>String(v||'').trim().toLowerCase();
+  const isCash=v=>norm(v)==='cash';
+  const isGCash=v=>norm(v)==='gcash';
+  const isBank=v=>norm(v).includes('bank');
+  const isPaidStatus=v=>{let z=norm(v);return z==='paid'||z==='payment verified'||z==='verified'||z==='paid / verified'||z==='paid/verified'};
+  const orderMap=new Map((oo||[]).map(o=>[String(o.id),o]));
+  const saleCollected=x=>{
+    if(norm(x.source)!=='online')return true;
+    let o=orderMap.get(String(x.order_id||''));
+    if(!o)return false;
+    if(isCash(x.payment)||norm(x.payment)==='cash on pickup')return isPaidStatus(o.payment_status);
+    if(isGCash(x.payment)||isBank(x.payment))return isPaidStatus(o.payment_status);
+    return isPaidStatus(o.payment_status);
+  };
+  const collectedMethod=x=>{
+    let p=norm(x.payment);
+    if(p==='cash on pickup')return 'cash';
+    return p;
+  };
+
+  let fuelCompleted=(ff||[]).filter(x=>String(x.status).toUpperCase()==='COMPLETED'&&norm(x.order_type)==='fuel'&&new Date(x.created_at).getTime()>=FUEL_REPORT_START);
+  let productSales=(ss||[]).reduce((a,x)=>a+(Number(x.total)||0),0);
+  let serviceSales=(tt||[]).reduce((a,x)=>a+(Number(x.total)||0),0);
+  let fuelSales=fuelCompleted.reduce((a,x)=>a+(Number(x.total_amount)||0),0);
+  let eloadSales=(ee||[]).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);
+  let eloadCost=(ee||[]).reduce((a,x)=>a+(Number(x.load_cost)||0),0);
+  let eloadProfit=eloadSales-eloadCost;
+  let internetSales=(nn||[]).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);
+  let internetCost=(nn||[]).reduce((a,x)=>a+(Number(x.service_cost)||0),0);
+  let internetProfit=internetSales-internetCost;
+  let automaticSales=productSales+serviceSales+fuelSales+eloadSales+internetSales;
+
+  let pendingCollection=(ss||[]).filter(x=>norm(x.source)==='online'&&!saleCollected(x)).reduce((a,x)=>a+(Number(x.total)||0),0);
+
+  let autoCash=(ss||[]).filter(x=>saleCollected(x)&&collectedMethod(x)==='cash').reduce((a,x)=>a+(Number(x.total)||0),0)
+    +(tt||[]).filter(x=>isCash(x.payment)).reduce((a,x)=>a+(Number(x.total)||0),0)
+    +fuelCompleted.filter(x=>isCash(x.payment_method)).reduce((a,x)=>a+(Number(x.total_amount)||0),0)
+    +(ee||[]).filter(x=>isCash(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0)
+    +(nn||[]).filter(x=>isCash(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);
+  let autoGCash=(ss||[]).filter(x=>saleCollected(x)&&collectedMethod(x)==='gcash').reduce((a,x)=>a+(Number(x.total)||0),0)
+    +(tt||[]).filter(x=>isGCash(x.payment)).reduce((a,x)=>a+(Number(x.total)||0),0)
+    +fuelCompleted.filter(x=>isGCash(x.payment_method)).reduce((a,x)=>a+(Number(x.total_amount)||0),0)
+    +(ee||[]).filter(x=>isGCash(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0)
+    +(nn||[]).filter(x=>isGCash(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);
+  let autoBank=(ss||[]).filter(x=>saleCollected(x)&&collectedMethod(x).includes('bank')).reduce((a,x)=>a+(Number(x.total)||0),0)
+    +(tt||[]).filter(x=>isBank(x.payment)).reduce((a,x)=>a+(Number(x.total)||0),0)
+    +fuelCompleted.filter(x=>isBank(x.payment_method)).reduce((a,x)=>a+(Number(x.total_amount)||0),0)
+    +(ee||[]).filter(x=>isBank(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0)
+    +(nn||[]).filter(x=>isBank(x.payment_method)).reduce((a,x)=>a+(Number(x.customer_payment)||0),0);
+
+  financeTransactions=mm||[];
+  let sums={};
+  financeTransactions.forEach(x=>sums[x.transaction_type]=(sums[x.transaction_type]||0)+(Number(x.amount)||0));
+  const incomingTypes=['CASH_IN','BORROWED_CASH','RECEIVABLE_PAYMENT'];
+  const outgoingTypes=['EXPENSE','WITHDRAWAL','PAYABLE_PAYMENT'];
+  let manualCashIn=financeTransactions.filter(x=>incomingTypes.includes(x.transaction_type)&&isCash(x.payment_method)).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  let manualCashOut=financeTransactions.filter(x=>outgoingTypes.includes(x.transaction_type)&&isCash(x.payment_method)).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  let manualGCashNet=financeTransactions.filter(x=>isGCash(x.payment_method)).reduce((a,x)=>a+(incomingTypes.includes(x.transaction_type)?Number(x.amount)||0:outgoingTypes.includes(x.transaction_type)?-(Number(x.amount)||0):0),0);
+  let manualBankNet=financeTransactions.filter(x=>isBank(x.payment_method)).reduce((a,x)=>a+(incomingTypes.includes(x.transaction_type)?Number(x.amount)||0:outgoingTypes.includes(x.transaction_type)?-(Number(x.amount)||0):0),0);
+
+  let cashBalance=autoCash+manualCashIn-manualCashOut;
+  let gCashBalance=autoGCash+manualGCashNet;
+  let bankBalance=autoBank+manualBankNet;
+  let totalAvailableFunds=cashBalance+gCashBalance+bankBalance;
+  let manualReceivables=Math.max(0,(sums.RECEIVABLE||0)-(sums.RECEIVABLE_PAYMENT||0));
+  let receivables=manualReceivables+pendingCollection;
+  let payables=Math.max(0,(sums.BORROWED_CASH||0)-(sums.PAYABLE_PAYMENT||0));
+  let netPosition=totalAvailableFunds+receivables-payables;
+
+  k.innerHTML=`<div class='stat'>Automatic Sales<br><b>${money(automaticSales)}</b></div>
+  <div class='stat'>E-Loading Sales<br><b>${money(eloadSales)}</b><br><small>Cost ${money(eloadCost)} • Profit ${money(eloadProfit)}</small></div>
+  <div class='stat'>Internet Services<br><b>${money(internetSales)}</b><br><small>Cost ${money(internetCost)} • Profit ${money(internetProfit)}</small></div>
+  <div class='stat'>Cash on Hand<br><b>${money(cashBalance)}</b></div>
+  <div class='stat'>GCash Balance<br><b>${money(gCashBalance)}</b></div>
+  <div class='stat'>Bank Balance<br><b>${money(bankBalance)}</b></div>
+  <div class='stat'>Pending Collection<br><b>${money(pendingCollection)}</b></div>
+  <div class='stat'>Cash Out / Withdrawals<br><b>${money(manualCashOut)}</b></div>
+  <div class='stat'>Available Funds<br><b>${money(totalAvailableFunds)}</b></div>
+  <div class='stat'>Receivables<br><b>${money(receivables)}</b></div>
+  <div class='stat'>Payables<br><b>${money(payables)}</b></div>
+  <div class='stat'>Net Financial Position<br><b>${money(netPosition)}</b></div>`;
+
+  h.innerHTML=financeTransactions.length?`<div class='finance-cards'>${financeTransactions.map(x=>`
+    <div class='finance-card'>
+      <div class='finance-card-head'><div><b>${escapeText(financeTypeLabel(x.transaction_type))}</b><br><small>${new Date(x.created_at).toLocaleString()}</small></div><div class='finance-card-amount'>${money(x.amount)}</div></div>
+      <div class='finance-card-grid'>
+        <div><b>Party / Source</b>${escapeText(x.party_name||'—')}</div>
+        <div><b>Payment Method</b>${escapeText(x.payment_method||'—')}</div>
+        <div><b>Reference / Notes</b>${escapeText([x.reference_no,x.notes].filter(Boolean).join(' • ')||'—')}</div>
+      </div>
+      <button class='finance-delete' onclick='deleteFinanceTransaction(${x.id})'>DELETE TRANSACTION</button>
+    </div>`).join('')}</div>`:'<p>No manual finance transactions recorded yet. Completed sales are already included automatically in the finance summary above.</p>';
+  updateFinanceHint();
+}catch(e){
+  k.innerHTML=`<div class='notice'>Finance data could not be loaded: ${escapeText(e.message)}</div>`;
+  h.innerHTML='';
+}}
+
+
+function setupMasPromo(){
+  const el=id=>document.getElementById(id);
+  let config=null, displayed=null, signature='', paused=false, request=0, index=0, lastSwitch=Date.now(), mode='';
+  const eligible=()=>products.filter(p=>p.active&&p.stock>0).slice().sort((a,b)=>a.id-b.id);
+  function priority(list,now){return config?.enabled&&config.product_id&&Date.parse(config.expires_at)>now?list.find(p=>String(p.id)===String(config.product_id)):null}
+  function hide(){el('masPromoBanner').classList.add('hidden');displayed=null;signature='';}
+  function resume(){if(paused){paused=false;lastSwitch=Date.now();el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false')}}
+  function render(){
+    const list=eligible(), now=Date.now();
+    if(!config?.enabled||!list.length){hide();return}
+    const fixed=priority(list,now), nextMode=fixed?'priority':'rotation';
+    if(nextMode!==mode){mode=nextMode;index=0;lastSwitch=now}
+    const delay=Math.max(3,Math.min(30,Number(config.rotation_seconds)||3))*1000;
+    if(!fixed&&!paused&&now-lastSwitch>=delay){index=(index+Math.floor((now-lastSwitch)/delay))%list.length;lastSwitch=now}
+    if(index>=list.length)index=0;
+    const p=fixed||list[index], msg=fixed?(config.message||'Order yours today!'):'Shop now — available in store.';
+    displayed=p;
+    const key=JSON.stringify([p.id,p.name,p.price,p.image,msg,nextMode]);
+    if(key!==signature){
+      signature=key;
+      el('masPromoLabel').textContent=fixed?'⭐ PRIORITY PRODUCT ADVERTISEMENT':'⭐ FEATURED PRODUCT';
+      el('masPromoName').textContent=p.name;el('masPromoPrice').textContent=money(p.price);el('masPromoMessage').textContent=msg;
+      const img=el('masPromoPhoto');
+      if(p.image&&/^(https?:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(p.image)){
+        if(img.getAttribute('src')!==p.image)img.src=p.image;
+        img.classList.remove('hidden');
+      }else{img.removeAttribute('src');img.classList.add('hidden')}
+    }
+    el('masPromoPause').classList.toggle('hidden',!!fixed||list.length<2);
+    el('masPromoBanner').classList.remove('hidden');
+  }
+  async function read(){
+    const token=++request;
+    try{const rows=await tableGet('mas_banner_settings?id=eq.1&select=id,enabled,product_id,message,expires_at,rotation_seconds');
+      if(token!==request)return false;
+      if(!Array.isArray(rows)||!rows[0])throw Error('Advertisement settings missing');
+      const next=rows[0];if(JSON.stringify(config)!==JSON.stringify(next)){config=next;resume();index=0;lastSwitch=Date.now();signature=''}
+      render();return true;
+    }catch(e){console.warn('Banner settings unavailable',e);return false}
+  }
+  function status(){
+    if(!config)return 'Advertisement settings unavailable.';
+    if(!config.enabled)return 'Banner hidden.';
+    const p=priority(eligible(),Date.now());
+    if(p)return 'Priority: '+p.name+' • Ends '+new Date(config.expires_at).toLocaleString('en-PH',{timeZone:'Asia/Manila'});
+    return 'Automatic rotation • '+config.rotation_seconds+' seconds per available product.';
+  }
+  async function fill(){
+    const select=el('masPromoSelect');
+    select.replaceChildren(new Option('Select product',''));
+    for(const p of eligible())select.add(new Option(p.name+' — '+money(p.price),String(p.id)));
+    if(!await read()){el('masPromoStatus').textContent=status();return}
+    select.value=priority(eligible(),Date.now())?String(config.product_id):'';
+    el('masPromoText').value=select.value?config.message:'';
+    el('masPromoSeconds').value=config.rotation_seconds;
+    el('masPromoDays').value=select.value?Math.max(1,Math.ceil((Date.parse(config.expires_at)-Date.now())/86400000)):1;
+    el('masPromoStatus').textContent=status();
+  }
+  async function save(action){
+    const buttons=['masPromoSave','masPromoRotate','masPromoHide'].map(el);
+    if(buttons.some(b=>b.disabled))return;
+    buttons.forEach(b=>b.disabled=true);
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      let seconds=Number(el('masPromoSeconds').value);
+      if(!Number.isInteger(seconds)||seconds<3||seconds>30)throw Error('Enter 3 to 30 rotation seconds.');
+      let payload={enabled:action!=='hide',rotation_seconds:seconds,product_id:null,message:'',expires_at:null};
+      if(action==='priority'){
+        const p=eligible().find(x=>String(x.id)===el('masPromoSelect').value),days=Number(el('masPromoDays').value);
+        if(!p)throw Error('Select an available product.');
+        if(!Number.isSafeInteger(days)||days<1||days>3650)throw Error('Enter 1 to 3650 whole days.');
+        payload={...payload,product_id:p.id,message:el('masPromoText').value.trim().slice(0,180),expires_at:new Date(Date.now()+days*86400000).toISOString()};
+      }
+      if(action==='hide')payload={enabled:false};
+      ++request;
+      const rows=await tableWrite('mas_banner_settings?id=eq.1','PATCH',payload,true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check your admin access.');
+      ++request;config=rows[0];resume();index=0;lastSwitch=Date.now();signature='';el('masPromoPause').textContent='Pause';el('masPromoPause').setAttribute('aria-pressed','false');render();
+      el('masPromoStatus').textContent='Saved. '+status();
+    }catch(e){el('masPromoStatus').textContent='Unable to save: '+e.message}
+    finally{buttons.forEach(b=>b.disabled=false)}
+  }
+  el('masPromoView').addEventListener('click',()=>{if(!displayed)return;const id=displayed.id;search.value='';renderProducts();const target=document.querySelector('[data-mas-promo-product="'+id+'"]');(target||el('products')).scrollIntoView({block:'start'});});
+  el('masPromoPhoto').addEventListener('error',()=>el('masPromoPhoto').classList.add('hidden'));
+  el('masPromoPause').addEventListener('click',()=>{paused=!paused;lastSwitch=Date.now();el('masPromoPause').textContent=paused?'Resume':'Pause';el('masPromoPause').setAttribute('aria-pressed',String(paused))});
+  el('masPromoSave').addEventListener('click',()=>save('priority'));
+  el('masPromoRotate').addEventListener('click',()=>save('rotation'));
+  el('masPromoHide').addEventListener('click',()=>save('hide'));
+  setInterval(()=>{if(!document.hidden&&!el('store').classList.contains('hidden'))render()},250);
+  setInterval(()=>{if(!document.hidden)read()},30000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){resume()}else{render();read()}});
+  return {read,fill,render,resume};
+}
+function setupMasAnnouncement(){
+  const el=id=>document.getElementById(id);
+  const endpoint='mas_announcement_settings?id=eq.1';
+  let current=null, editImage='', busy=false, loaded=false, generation=0, imageGeneration=0;
+  const today=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+  const validImage=value=>typeof value==='string'&&value.length<=410000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
+  function active(row){const d=today();return !!(row?.enabled&&row.display_from<=d&&d<=row.display_through)}
+  function picture(img,value){
+    if(validImage(value)){if(img.getAttribute('src')!==value)img.src=value;img.classList.remove('hidden')}
+    else{img.removeAttribute('src');img.classList.add('hidden')}
+  }
+  function render(){
+    const banner=el('masAnnouncementBanner');
+    if(!active(current)){banner.classList.add('hidden');el('masAnnouncementTitle').textContent='';el('masAnnouncementMessage').textContent='';picture(el('masAnnouncementImage'),'');return}
+    el('masAnnouncementTitle').textContent=current.title;
+    el('masAnnouncementMessage').textContent=current.message;
+    picture(el('masAnnouncementImage'),current.image_data);
+    banner.classList.remove('hidden');
+  }
+  async function read(){
+    const token=++generation;
+    try{
+      const rows=await tableGet(endpoint+'&select=enabled,title,message,display_from,display_through,image_data');
+      if(token!==generation)return false;
+      if(!Array.isArray(rows))throw Error('Invalid announcement response');
+      current=rows[0]||null;render();return true;
+    }catch(e){if(token===generation){current=null;render()}return false}
+  }
+  function status(row){
+    if(!row.enabled)return 'Hidden / draft — customers cannot see this announcement.';
+    if(today()<row.display_from)return 'Scheduled to appear from '+row.display_from+' through '+row.display_through+'.';
+    if(today()>row.display_through)return 'Expired — no longer visible.';
+    return 'Published — visible through '+row.display_through+' (Philippine time).';
+  }
+  function controls(){
+    el('masAnnouncementFields').disabled=busy||!loaded;
+    el('masAnnouncementReload').disabled=busy;
+  }
+  function fillFields(row){
+    ++imageGeneration;
+    el('masAnnouncementEditTitle').value=row.title||'';
+    el('masAnnouncementEditMessage').value=row.message||'';
+    el('masAnnouncementFrom').value=row.display_from||today();
+    el('masAnnouncementThrough').value=row.display_through||today();
+    editImage=validImage(row.image_data)?row.image_data:'';
+    el('masAnnouncementFile').value='';
+    picture(el('masAnnouncementPreview'),editImage);
+    el('masAnnouncementStatus').textContent=status(row);
+  }
+  async function fill(){
+    if(busy)return;
+    busy=true;loaded=false;controls();
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      const rows=await tableGet(endpoint+'&select=*',true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Announcement settings are unavailable.');
+      fillFields(rows[0]);loaded=true;
+    }catch(e){el('masAnnouncementStatus').textContent='Unable to load: '+e.message}
+    finally{busy=false;controls()}
+  }
+  async function save(action){
+    if(busy||!loaded)return;
+    busy=true;controls();
+    try{
+      if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+      let payload={enabled:false};
+      if(action!=='hide'){
+        const title=el('masAnnouncementEditTitle').value.trim();
+        const message=el('masAnnouncementEditMessage').value.trim();
+        const display_from=el('masAnnouncementFrom').value,display_through=el('masAnnouncementThrough').value;
+        if(!title||title.length>100||!message||message.length>600)throw Error('Enter a title (max 100) and message (max 600 characters).');
+        if(!display_from||!display_through||display_from>display_through)throw Error('Choose a valid display date range.');
+        if(action==='publish'&&display_through<today())throw Error('The end date has already passed.');
+        payload={enabled:action==='publish',title,message,display_from,display_through,image_data:editImage};
+      }
+      const rows=await tableWrite(endpoint,'PATCH',payload,true);
+      if(!Array.isArray(rows)||!rows[0])throw Error('Settings were not saved. Check admin access.');
+      ++generation;current=null;render();fillFields(rows[0]);
+      const refreshed=await read();
+      el('masAnnouncementStatus').textContent='Saved. '+status(rows[0])+(refreshed?'':' Public refresh unavailable; check connection.');
+    }catch(e){el('masAnnouncementStatus').textContent='Unable to save: '+e.message}
+    finally{busy=false;controls()}
+  }
+  el('masAnnouncementReload').addEventListener('click',fill);
+  el('masAnnouncementPublish').addEventListener('click',()=>save('publish'));
+  el('masAnnouncementDraft').addEventListener('click',()=>save('draft'));
+  el('masAnnouncementHide').addEventListener('click',()=>save('hide'));
+  el('masAnnouncementClearPhoto').addEventListener('click',()=>{
+    ++imageGeneration;editImage='';el('masAnnouncementFile').value='';picture(el('masAnnouncementPreview'),'');
+  });
+  el('masAnnouncementFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f||busy)return;
+    if(f.size>300000||!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){
+      e.target.value='';el('masAnnouncementStatus').textContent='Choose a supported poster image under 300 KB.';return;
+    }
+    const token=++imageGeneration;busy=true;controls();
+    try{
+      const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(Error('Image could not be read.'));reader.readAsDataURL(f)});
+      if(token!==imageGeneration)return;
+      if(!validImage(data))throw Error('Invalid image file.');
+      editImage=data;picture(el('masAnnouncementPreview'),editImage);
+      el('masAnnouncementStatus').textContent='Poster selected. Publish or save to apply the change.';
+    }catch(e){el('masAnnouncementStatus').textContent=e.message}
+    finally{busy=false;controls()}
+  });
+  el('masAnnouncementImage').addEventListener('error',()=>el('masAnnouncementImage').classList.add('hidden'));
+  el('masAnnouncementPreview').addEventListener('error',()=>el('masAnnouncementPreview').classList.add('hidden'));
+  controls();
+  setInterval(()=>{if(!document.hidden){render();void read()}},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();void read()}});
+  void read();
+  return {fill,read,render};
+}
+const masAnnouncement=setupMasAnnouncement();
+const masPromo=setupMasPromo();
+init();setTimeout(updateFinanceHint,0);
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
+}
+</script>
+<script src='./private-messaging-customer.js'></script></body></html>
