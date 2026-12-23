@@ -1,0 +1,60 @@
+name: Isolated video promotion backend pilot
+on:
+  push:
+    branches:
+      - prepare/video-promotion-2026-12-23
+    paths:
+      - '.github/workflows/mas-video-pilot.yml'
+      - 'preparation/video-promotion/backend-pilot/**'
+      - 'preparation/video-promotion/proposed-storage.sql'
+permissions:
+  contents: read
+jobs:
+  test-local-storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.81.3
+      - name: Start disposable local Supabase stack (no remote link)
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase --version
+          supabase init --help >/dev/null
+          supabase start --help >/dev/null
+          mkdir -p "$RUNNER_TEMP/mas-video-pilot"
+          cd "$RUNNER_TEMP/mas-video-pilot"
+          supabase init
+          sed -i 's/^project_id = .*/project_id = "mas-video-pilot"/' supabase/config.toml
+          supabase start -x realtime,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit
+      - name: Install synthetic baseline and proposed storage migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec -i supabase_db_mas-video-pilot psql -U postgres -d postgres -v ON_ERROR_STOP=1 < preparation/video-promotion/backend-pilot/baseline.sql
+          docker exec -i supabase_db_mas-video-pilot psql -U postgres -d postgres -v ON_ERROR_STOP=1 < preparation/video-promotion/proposed-storage.sql
+      - name: Run real local Auth, REST and Storage integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mas-video-pilot"
+          supabase status -o env > "$RUNNER_TEMP/mas-video-pilot.env"
+          set -a
+          source "$RUNNER_TEMP/mas-video-pilot.env"
+          set +a
+          cd "$GITHUB_WORKSPACE"
+          node preparation/video-promotion/backend-pilot/test-storage.mjs
+      - name: Stop disposable stack
+        if: always()
+        shell: bash
+        run: |
+          if test -d "$RUNNER_TEMP/mas-video-pilot/supabase"; then
+            cd "$RUNNER_TEMP/mas-video-pilot"
+            supabase stop --help >/dev/null
+            supabase stop --no-backup
+          fi
