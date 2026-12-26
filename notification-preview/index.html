@@ -53,5 +53,5 @@ el('liveInbox').onclick=()=>{history.replaceState(null,'','#customer');void run(
 el('older').onclick=()=>{void run(()=>{if(mode==='customer')return loadCustomer(true)})};
 el('disable').onclick=()=>{void run(async()=>{const r=await worker();const s=await r.pushManager.getSubscription();if(s){await call('unsubscribe',{endpoint:s.endpoint});await s.unsubscribe()}status('Alerts disabled on this phone.')})};
 el('logout').onclick=()=>{showLogin('Signed out of inbox. Phone alerts remain enabled until disabled. Store session is unchanged.')};
-(async()=>{try{const stored=JSON.parse(localStorage.getItem('mas_online_admin_session_v1')||'null');if(stored?.access_token&&Number(stored.expires_at)>Date.now()/1000+30){session={access_token:stored.access_token};await openRequestedInbox();return}}catch{}showLogin('Sign in with your existing store admin credentials.')})();
+(async()=>{try{const stored=JSON.parse(sessionStorage.getItem('mas_online_admin_session_v1')||'null');if(stored?.access_token&&Number(stored.expires_at)>Date.now()/1000+30){session={access_token:stored.access_token};await openRequestedInbox();return}}catch{}showLogin('Sign in with your existing store admin credentials.')})();
 </script><script src='./private-messaging-admin.js'></script><script>window.masPrivateAdminLoad?.()</script></body></html>
