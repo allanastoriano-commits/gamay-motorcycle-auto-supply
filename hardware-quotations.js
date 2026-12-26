@@ -52,7 +52,7 @@ function collectLines(id,priced=false,strict=true){
  });
 }
 function resetRequest(kind,fromAdmin=false){
- requestKind=kind;manual=fromAdmin;requestId=null;photoData=null;
+ requestKind=kind;manual=fromAdmin;requestId=null;photoData=null;window.navClearDraft?.('hwQuoteCustomer');
  $('hwCustomerTitle').textContent=typeLabel(kind);
  $('hwCustomerBadge').textContent=kind==='contract'?'By Contract':'Available on Order';
  $('hwCustomerScope').required=kind==='contract';
@@ -228,6 +228,8 @@ function init(){
  $('hwPrevious').onclick=()=>{if(!dirty||confirm('Discard unsaved quotation changes?'))loadList(Math.max(0,listOffset-50))};
  $('hwNext').onclick=()=>{if(!dirty||confirm('Discard unsaved quotation changes?'))loadList(listOffset+50)};
 }
+function canLeaveAdmin(){if(adminBusy){alert('Please wait for the quotation to finish saving.');return false}return !dirty||confirm('Discard unsaved quotation changes?')}
 window.MAS_HW={openCustomer,openAdmin,clearAdmin};
 init();
+Object.assign(window.MAS_HW,{canLeaveAdmin,requestBusy:()=>sending||$('hwPhoto').disabled});
 })();
