@@ -42,10 +42,36 @@
   .finance-card-grid{grid-template-columns:1fr}
 }
 
+[data-owner-install][hidden],[data-owner-install] button[hidden]{display:none!important}
 </style>
 <!-- Finance clean/stability build v1.5.3: 2026-10-04 -->
 
-<link rel="manifest" href="./manifest.json">
+<script>
+/* Separate app identity; authorization stays with the existing owner sign-in. */
+(()=>{
+ const publicTitle=document.title,ownerTitle='Gamay Admin';
+ let owner=new URLSearchParams(location.search).get('admin')==='1',promptEvent=null,installed=false,prompting=false;
+ const manifest=document.createElement('link');manifest.id='gamayManifest';manifest.rel='manifest';
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const updateManifest=()=>{manifest.setAttribute('href',owner?'./admin-manifest.json':'./manifest.json');document.title=owner?ownerTitle:publicTitle;const title=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(title)title.content=owner?ownerTitle:'Gamay Auto Supply';};
+ updateManifest();document.head.appendChild(manifest);
+ const sections=()=>[...document.querySelectorAll('[data-owner-install]')];
+ const render=()=>{for(const section of sections()){
+  section.hidden=!owner||standalone()||installed;
+  const button=section.querySelector('button');button.hidden=!promptEvent||prompting;
+ }};
+ window.addEventListener('beforeinstallprompt',event=>{if(!owner)return;event.preventDefault();promptEvent=event;render()});
+ window.addEventListener('appinstalled',()=>{if(!owner)return;installed=true;promptEvent=null;render()});
+ window.addEventListener('pageshow',render);
+ document.addEventListener('DOMContentLoaded',()=>{updateManifest();render()});
+ window.GamayAdminInstall={
+  isOwnerStandalone:()=>owner&&standalone(),
+  leave:()=>{if(standalone())return;owner=false;promptEvent=null;updateManifest();render()},
+  install:async()=>{if(!owner||!promptEvent||prompting||standalone()||installed)return;const event=promptEvent;promptEvent=null;prompting=true;render();try{await event.prompt();const result=await event.userChoice;if(result?.outcome==='accepted'){installed=true}}catch(error){/* Browser menu remains available. */}finally{prompting=false;render()}}
+ };
+})();
+</script>
+<noscript><link rel="manifest" href="./manifest.json"></noscript>
 <meta name="theme-color" content="#b20d13">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -385,9 +411,9 @@
 <label>Findings / Work Performed<textarea id='txNotes'></textarea></label><button class='btn' onclick='recordServiceTransaction()'>RECORD COMPLETED SERVICE</button></div>
 <br><div class='panel'><h3>Service Transaction History</h3><div id='serviceHistory'></div></div>
 </main>
-<main id='adminLoginPage' class='section hidden'><div id='adminLoginPanel' class='panel' style='max-width:460px;margin:auto'><div class='page-heading'><h2>Owner Sign In</h2><button type='button' class='home-shortcut' onclick='goHome()'>← Home</button></div><p>Sign in with your authorized store account.</p><form id='ownerLoginForm' onsubmit='event.preventDefault();adminLogin()'><label>Email<input id='masAdminEmail' type='email' autocomplete='username' required></label><label>Password<input id='masAdminPassword' type='password' autocomplete='current-password' required></label><button type='submit' id='ownerLoginButton' class='btn'>SIGN IN</button></form><p id='ownerLoginStatus' role='status' aria-live='polite'></p></div></main>
+<main id='adminLoginPage' class='section hidden'><div id='adminLoginPanel' class='panel' style='max-width:460px;margin:auto'><div class='page-heading'><h2>Owner Sign In</h2><button type='button' class='home-shortcut' onclick='goHome()'>← Home</button></div><p>Sign in with your authorized store account.</p><form id='ownerLoginForm' onsubmit='event.preventDefault();adminLogin()'><label>Email<input id='masAdminEmail' type='email' autocomplete='username' required></label><label>Password<input id='masAdminPassword' type='password' autocomplete='current-password' required></label><button type='submit' id='ownerLoginButton' class='btn'>SIGN IN</button></form><p id='ownerLoginStatus' role='status' aria-live='polite'></p><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div></main>
 <main id='admin' class='section hidden'><div class='adminbar'><h2>Admin • Products & Inventory</h2><span class='badge'>Online Administration</span></div>
-<div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button></div>
+<div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div>
 <div id='adminProtected' class='hidden'><div class='panel' style='margin:10px 0'><div class='adminbar'><div><h3 style='margin:0 0 4px'>Hardware &amp; Construction</h3><small>Order-based requests, quotations and authorized orders</small></div><button class='btn' type='button' onclick='MAS_HW.openAdmin()'>QUOTATION MANAGER</button></div></div>
 <div class="panel cash-admin" style="margin:10px 0"><h3>Cash Withdrawal Service</h3><p class="cash-note">Update public information only. Never enter cash balances, account details, or client information.</p><button type="button" class="smallbtn" id="cashAdminReload">Refresh settings</button>
 <fieldset id="cashAdminFields" disabled><label>Service availability<select id="cashAdminState"><option value="confirm">Confirm before visiting</option><option value="available">Available (expires after 4 hours)</option><option value="paused">Temporarily unavailable</option></select></label>
@@ -588,7 +614,7 @@ function adminLogout(showMsg=true){
  // Remove any loaded private data from the running page, then start a fresh public session.
  if(token)void fetch(`${SB_URL}/auth/v1/logout?scope=local`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token},cache:'no-store',keepalive:true}).catch(()=>{});
  if(showMsg)alert('Owner signed out.');
- location.replace(publicShopUrl());
+ location.replace(window.GamayAdminInstall?.isOwnerStandalone()&&ownerEntryRequested()?new URL(location.href).href:publicShopUrl());
 }
 async function refreshAdminState(load=false){
  const ok=await ensureAdminSession();if(!ok)return false;
@@ -864,7 +890,7 @@ function goHome(){
  for(const id of ['search','marketKeyword','make','model','year','transportRouteFilter','transportTypeFilter']){const field=document.getElementById(id);if(field)field.value=''}
  const vehicle=document.getElementById('vehicle');if(vehicle)vehicle.selectedIndex=0;
  const transportFilter=document.getElementById('transportTypeFilter');if(transportFilter)transportFilter.selectedIndex=0;
- show('store');renderProducts('');if(ownerEntryRequested())history.replaceState(null,'',publicShopUrl());window.scrollTo({top:0,left:0,behavior:'instant'});return true;
+ show('store');renderProducts('');if(ownerEntryRequested()&&!window.GamayAdminInstall?.isOwnerStandalone()){history.replaceState(null,'',publicShopUrl());window.GamayAdminInstall?.leave()}window.scrollTo({top:0,left:0,behavior:'instant'});return true;
 }
 function backToCategories(){return goHome()}
 function openSellerTransport(){if(!navCanLeave('sellerListingPage'))return;openTransportForm('partner',null,'seller')}
