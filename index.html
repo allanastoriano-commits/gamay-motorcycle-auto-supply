@@ -191,10 +191,13 @@
 
 /* Cash withdrawal: informational service only */
 .cash-promo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#741d36,#a82a42);color:#fff;padding:14px 16px;border-radius:14px;margin:10px 14px;box-shadow:0 3px 10px #65152c24}.cash-promo strong{display:block;font-size:19px;line-height:1.2}.cash-promo p{margin:5px 0;font-size:14px}.cash-promo button{background:#fff;color:#741d36;border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:44px}.cash-tile{border-color:#e7bcc8!important}.cash-tile small{color:#8f2642;font-size:11px}.cash-card{max-width:680px;margin:auto}.cash-hero{background:#741d36;color:#fff;border-radius:14px;padding:22px 16px;margin:14px 0}.cash-hero h3{font-size:24px;margin:0 0 6px}.cash-hero p{line-height:1.45;margin:4px 0}.cash-status{display:block;border-radius:10px;background:#fff0cf;color:#684500;padding:12px;margin:12px 0;font-weight:700}.cash-status[data-state=available]{background:#e0f4e6;color:#145d30}.cash-status[data-state=paused]{background:#fbe3e6;color:#8e243a}.cash-info{margin:0}.cash-info div{padding:12px 0;border-bottom:1px solid #e5e8eb}.cash-info dt{font-weight:800;color:#242c34}.cash-info dd{margin:5px 0 0;white-space:pre-line;overflow-wrap:anywhere;color:#34404d}.cash-note{font-size:13px;line-height:1.5;color:#4c5662;margin:12px 0}.cash-inquire{width:100%;min-height:44px;background:#741d36}.cash-admin-status{font-size:13px;line-height:1.4}.cash-admin label{font-weight:700;font-size:14px}.cash-admin textarea{min-height:72px;resize:vertical}.cash-admin fieldset{border:0;margin:0;padding:0;min-width:0}
+
+/* GCash public information and protected editor */
+.gcash-hero{background:#074d9b;color:white;border-radius:14px;padding:20px 16px;margin:14px 0}.gcash-hero h3{font-size:23px;margin:0 0 6px}.gcash-hero p{margin:6px 0;line-height:1.4}.gcash-panel{max-width:680px;margin:auto}.gcash-settings fieldset{border:0;padding:0;min-width:0}.gcash-switch{display:flex;gap:8px;align-items:flex-start;line-height:1.4;margin:10px 0}.gcash-switch input{width:auto;margin:3px 0 0}.gcash-account{border:1px solid #d4e1ef;border-radius:12px;padding:12px;margin:12px 0;background:#f8fbff;overflow-wrap:anywhere}.gcash-account h4{margin:0 0 8px}.gcash-account img{display:block;max-width:100%;width:230px;height:auto;object-fit:contain;margin:10px auto;background:white}.gcash-account img.hidden{display:none}.gcash-number{font-size:19px;font-weight:800;letter-spacing:.4px;user-select:all}.gcash-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.gcash-actions button,.gcash-actions a{min-height:40px;padding:9px 12px;border-radius:8px;border:1px solid #c4d8ee;color:#084a92;background:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.gcash-setting-info{color:#516070;font-size:13px;line-height:1.5}.gcash-account label{display:block;font-size:14px;font-weight:700}.gcash-status{background:#eef5ff;border:1px solid #c5ddfa;border-radius:10px;padding:12px;margin:12px 0;line-height:1.45}.gcash-accept{border-top:1px solid #dce4ec;padding-top:12px}.gcash-primary{background:#0755a8!important}.gcash-error{color:#9e1830}.gcash-qr-preview{font-size:13px;color:#526071}.cash-promo-actions{display:flex;gap:7px;flex-wrap:wrap}.cash-promo-actions button{min-height:44px}.gcash-public-details:empty{display:none}
 </style><link rel='stylesheet' href='./hardware-quotations.css?v=1.2.1'></head><body>
 
 <div class='wrap'><header class='top'><div class='market-brand-row'><div class='brand'><img class='brand-logo' src='./gamay-sales-services-logo.webp' alt='Gamay Sales & Services — Gamay, Northern Samar'></div><a class='market-contact' href='https://m.me/astorianoallan' target='_blank' rel='noopener noreferrer' aria-label='Message Allan J. Astoriano on Messenger (opens a new tab)' title='Message Allan J. Astoriano personally on Messenger'><svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path fill='white' d='M12 2a10 10 0 0 0-10 10c0 3 1.3 5.7 3.6 7.5V23l3.6-2A11 11 0 0 0 12 21.5a10 10 0 0 0 10-10C22 6.2 17.5 2 12 2Z'/><path fill='#0866ff' d='m5.6 15.3 5.2-6.2 3.1 3.2 4.5-3-5.2 6.2-3.1-3.2-4.5 3Z'/></svg><span><strong>Allan J. Astoriano</strong><small>Message me directly</small></span></a></div><div class='home-search-row'><input id='search' class='search' placeholder='Search products, brands or services...' aria-label='Search products, brands or services' oninput='syncMarketplaceSearch(this)' onkeydown="if(event.key==='Enter'){event.preventDefault();submitMarketplaceSearch()}"><button type='button' class='catalog-search-submit' id='headerSearchButton' aria-label='Search products and services' title='Search' onclick='submitMarketplaceSearch()'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' aria-hidden='true' focusable='false'><circle cx='10.5' cy='10.5' r='6.5'/><path d='m15.5 15.5 5 5'/></svg></button><button type='button' id='headerHome' class='home-shortcut' onclick='goHome()' aria-label='Return to main dashboard'>← Home</button></div></header>
-<main id='store'><section class='market-dashboard' id='dashboardCategories' aria-label='Browse products and services'><div class='market-actions'><button type='button' class='btn' onclick="openDashboardCategory('')">SHOP NOW</button><button type='button' class='btn secondary' onclick="show('sellerListingPage')">SELL WITH US</button></div><div class="cash-promo"><div><strong>Need cash? Withdraw right here in Gamay!</strong><p>RCBC POS cash withdrawal · Ask about availability before visiting.</p></div><button type="button" onclick="MAS_CASH.open()">VIEW WITHDRAWAL SERVICE</button></div><div class='panel'><h2>Shop by Category</h2><div class='dashboard-grid'><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__school__')"><span class="tile-icon" aria-hidden="true">📚</span>Office &amp; School Supplies</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__computer__')"><span class="tile-icon" aria-hidden="true">🖨️</span>Computer &amp; Printer Supplies</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__vehicle__')"><span class="tile-icon" aria-hidden="true">🏍️</span>Motorcycle &amp; Auto Parts</button><button type="button" class="dashboard-tile" onclick="MAS_HW.openCustomer('materials')"><span class="tile-icon" aria-hidden="true">🛠️</span>Hardware &amp; Construction Supplies<small class="hw-tile-status">Available on Order · Request Quotation</small></button><button type="button" class="dashboard-tile" onclick="show('fuelPage')"><span class="tile-icon" aria-hidden="true">⛽</span>Fuel Supply</button><button type="button" class="dashboard-tile" onclick="show('fuelPage');setTimeout(()=>{fuelOrderType.value='dispenser';switchUnifiedFuelType()},20)"><span class="tile-icon" aria-hidden="true">⛽</span>Dispenser Supply</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Foods & Beverages')"><span class="tile-icon" aria-hidden="true">🥤</span>Foods &amp; Beverages</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Groceries')"><span class="tile-icon" aria-hidden="true">🛒</span>Groceries</button></div></div><div class='panel'><h2>Available Services</h2><div class='dashboard-grid'><button type="button" class="dashboard-tile cash-tile" onclick="MAS_CASH.open()"><span class="tile-icon" aria-hidden="true">💳</span>Financial Services<small>Cash Withdrawal · RCBC POS</small></button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__printing__')"><span class="tile-icon" aria-hidden="true">🖨️</span>Printing Services</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__repair__')"><span class="tile-icon" aria-hidden="true">🔧</span>Repair &amp; Maintenance</button><button type="button" class="dashboard-tile" onclick="openMarketInquiry('E-Loading')"><span class="tile-icon" aria-hidden="true">📱</span>E-Loading</button><button type="button" class="dashboard-tile" onclick="openMarketInquiry('Internet Services')"><span class="tile-icon" aria-hidden="true">🌐</span>Internet Services</button><a class='dashboard-tile' href='https://allanastoriano-commits.github.io/padara-ket/' target='_blank' rel='noopener noreferrer'><img src='https://allanastoriano-commits.github.io/padara-ket/icon-192.png' alt=''>PADARA KET Delivery</a><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Travel & Transport')"><span class="tile-icon" aria-hidden="true">🚐</span>Travel &amp; Transport</button><button type="button" class="dashboard-tile" onclick="MAS_HW.openCustomer('contract')"><span class="tile-icon" aria-hidden="true">🏗️</span>Construction &amp; Repair Services<small class="hw-tile-status">By Contract · Request Quotation</small></button></div></div></section>
+<main id='store'><section class='market-dashboard' id='dashboardCategories' aria-label='Browse products and services'><div class='market-actions'><button type='button' class='btn' onclick="openDashboardCategory('')">SHOP NOW</button><button type='button' class='btn secondary' onclick="show('sellerListingPage')">SELL WITH US</button></div><div class="cash-promo"><div><strong>Need cash? Withdraw right here in Gamay!</strong><p>RCBC POS cash withdrawal · Ask about availability before visiting.</p></div><div class="cash-promo-actions"><button type="button" onclick="MAS_CASH.open()">RCBC WITHDRAWAL</button><button type="button" onclick="MAS_GCASH.open()">GCASH SERVICES</button></div></div><div class='panel'><h2>Shop by Category</h2><div class='dashboard-grid'><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__school__')"><span class="tile-icon" aria-hidden="true">📚</span>Office &amp; School Supplies</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__computer__')"><span class="tile-icon" aria-hidden="true">🖨️</span>Computer &amp; Printer Supplies</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__vehicle__')"><span class="tile-icon" aria-hidden="true">🏍️</span>Motorcycle &amp; Auto Parts</button><button type="button" class="dashboard-tile" onclick="MAS_HW.openCustomer('materials')"><span class="tile-icon" aria-hidden="true">🛠️</span>Hardware &amp; Construction Supplies<small class="hw-tile-status">Available on Order · Request Quotation</small></button><button type="button" class="dashboard-tile" onclick="show('fuelPage')"><span class="tile-icon" aria-hidden="true">⛽</span>Fuel Supply</button><button type="button" class="dashboard-tile" onclick="show('fuelPage');setTimeout(()=>{fuelOrderType.value='dispenser';switchUnifiedFuelType()},20)"><span class="tile-icon" aria-hidden="true">⛽</span>Dispenser Supply</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Foods & Beverages')"><span class="tile-icon" aria-hidden="true">🥤</span>Foods &amp; Beverages</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Groceries')"><span class="tile-icon" aria-hidden="true">🛒</span>Groceries</button></div></div><div class='panel'><h2>Available Services</h2><div class='dashboard-grid'><button type="button" class="dashboard-tile cash-tile" onclick="openDashboardCategory('__financial__')"><span class="tile-icon" aria-hidden="true">💳</span>Financial Services<small>RCBC POS · GCash</small></button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__printing__')"><span class="tile-icon" aria-hidden="true">🖨️</span>Printing Services</button><button type="button" class="dashboard-tile" onclick="openDashboardCategory('__repair__')"><span class="tile-icon" aria-hidden="true">🔧</span>Repair &amp; Maintenance</button><button type="button" class="dashboard-tile" onclick="openMarketInquiry('E-Loading')"><span class="tile-icon" aria-hidden="true">📱</span>E-Loading</button><button type="button" class="dashboard-tile" onclick="openMarketInquiry('Internet Services')"><span class="tile-icon" aria-hidden="true">🌐</span>Internet Services</button><a class='dashboard-tile' href='https://allanastoriano-commits.github.io/padara-ket/' target='_blank' rel='noopener noreferrer'><img src='https://allanastoriano-commits.github.io/padara-ket/icon-192.png' alt=''>PADARA KET Delivery</a><button type="button" class="dashboard-tile" onclick="openDashboardCategory('Travel & Transport')"><span class="tile-icon" aria-hidden="true">🚐</span>Travel &amp; Transport</button><button type="button" class="dashboard-tile" onclick="MAS_HW.openCustomer('contract')"><span class="tile-icon" aria-hidden="true">🏗️</span>Construction &amp; Repair Services<small class="hw-tile-status">By Contract · Request Quotation</small></button></div></div></section>
 <section class="section hidden" id="masAnnouncementBanner" aria-label="Announcements and promotions">
 <style>
 #masAnnouncementBanner .announcementCard{border:2px solid #e8b44e;border-radius:14px;background:linear-gradient(145deg,#fff8e8,#fff);color:#252014;padding:16px;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
@@ -359,6 +362,15 @@
 <p class="cash-note">Withdrawals are done at the physical terminal, subject to cash availability, terminal connectivity, card eligibility and applicable limits. Never share your card number, PIN, OTP or account details through online chat.</p>
 <button type="button" class="btn cash-inquire" onclick="MAS_CASH.inquire()">💬 INQUIRE ABOUT WITHDRAWAL</button>
 </div></main>
+<main id="gcashPage" class="section hidden"><div class="panel gcash-panel">
+<div class="page-heading"><h2>GCash Services</h2><button type="button" class="home-shortcut" onclick="goHome()">← Home</button></div>
+<div class="gcash-hero"><h3>GCash Services in Gamay</h3><p>Ask about available wallet services and approved payment details.</p><p>Gamay, Northern Samar</p></div>
+<div class="gcash-status" id="gcashServiceStatus" role="status">Please inquire about available GCash services before visiting.</div>
+<dl class="cash-info" id="gcashPublicInfo"><div><dt>Service charges</dt><dd id="gcashPublicFees">Please inquire about applicable fees.</dd></div><div><dt>Operating hours</dt><dd id="gcashPublicHours">Please inquire about current hours.</dd></div><div><dt>Service location</dt><dd id="gcashPublicLocation">Gamay, Northern Samar — inquire for the exact service point.</dd></div></dl>
+<section id="gcashPaySection" class="hidden"><h3>Approved GCash receiving details</h3><p class="gcash-setting-info">For a payment confirmed with the store only. Check the recipient's name and amount in the official GCash app before sending. Do not send money in advance to request cash-out.</p><div id="gcashPublicAccounts"></div><p id="gcashCopyStatus" role="status" class="gcash-setting-info"></p></section>
+<p class="cash-note">No money is transferred here. Confirm the service and fee with the store first. Never share your MPIN, OTP, account credentials or transaction codes in online chat.</p>
+<button class="btn cash-inquire gcash-primary" type="button" onclick="MAS_GCASH.inquire()">💬 INQUIRE ABOUT GCASH</button>
+</div></main>
 <main id='serviceAdmin' class='section hidden'><div class='adminbar'><h2>Admin • Services</h2><span class='badge'>Sales & Service</span></div>
 <div class='panel'><h3>Add / Update Service</h3><input type='hidden' id='serviceEditId'>
 <div class='row'><div class='field'><label>Service Name<input id='sname'></label></div><div class='field'><label>Type<select id='stype'><option>Vulcanizing</option><option>Minor Motorcycle Repair</option><option>Printing & Document Service</option><option>Computer Repair</option><option>Printer Repair</option><option>Computer & Printer Maintenance</option><option>Other Service</option></select></label></div><div class='field'><label>Starting/Standard Charge<input id='sprice' type='number'></label></div></div>
@@ -389,6 +401,18 @@
 <label>Operating hours<input id="cashAdminHours" maxlength="160" placeholder="Confirmed service hours"></label>
 <label>Service location<input id="cashAdminLocation" maxlength="160" placeholder="Exact service point in Gamay"></label>
 <button type="button" class="btn" id="cashAdminSave">SAVE PUBLIC SETTINGS</button></fieldset><p id="cashAdminStatus" class="cash-admin-status" role="status">Refresh after authorized admin login.</p></div>
+<div class="panel gcash-settings" style="margin:10px 0"><h3>GCash Services</h3><p class="gcash-setting-info">Configure only authorized business services and approved public receiving details. Unpublished settings are admin-only.</p><button class="smallbtn" type="button" id="gcashReload">REFRESH SETTINGS</button>
+<fieldset disabled id="gcashFields">
+<label class="gcash-switch"><input type="checkbox" id="gcashEnabled"><span><b>Publish GCash details</b> (uncheck to hide all numbers and QR images)</span></label>
+<label class="gcash-switch"><input type="checkbox" id="gcashCashIn"><span>Offer cash-in (only if authorized)</span></label>
+<label class="gcash-switch"><input type="checkbox" id="gcashCashOut"><span>Offer cash-out (only if authorized)</span></label>
+<label>Service charges<textarea id="gcashFees" maxlength="240" rows="3" placeholder="Enter approved GCash fees or fee schedule"></textarea></label>
+<label>Operating hours<input id="gcashHours" maxlength="160" placeholder="Enter actual service hours"></label>
+<label>Service location<input id="gcashLocation" maxlength="160" placeholder="Enter physical service point"></label>
+<h4>Approved receiving accounts</h4><p class="gcash-setting-info">A mobile number, a QR image, or both can be saved for each account. Use an official reusable receiving/merchant QR, not a customer cash-in code, dynamic transaction code or screenshot containing private information.</p>
+<div class="gcash-account"><h4>Receiving account 1</h4><label for="gcashName1">Approved business account / recipient name</label><input id="gcashName1" maxlength="100" placeholder="Name shown by GCash"><label for="gcashNumber1">GCash mobile number (optional if QR provided)</label><input type="tel" id="gcashNumber1" maxlength="18" placeholder="09XX XXX XXXX or +63…"><label for="gcashFile1">Upload official static receiving QR (PNG, JPG, WebP; up to 250 KB)</label><input type="file" id="gcashFile1" accept="image/png,image/jpeg,image/webp"><img id="gcashPreview1" class="hidden" alt="Receiving QR preview"><p class="gcash-qr-preview" id="gcashQrNote1">No QR selected.</p><button class="smallbtn" type="button" id="gcashRemove1">REMOVE QR</button></div><div class="gcash-account"><h4>Receiving account 2 (optional)</h4><label for="gcashName2">Approved business account / recipient name</label><input id="gcashName2" maxlength="100" placeholder="Name shown by GCash"><label for="gcashNumber2">GCash mobile number (optional if QR provided)</label><input type="tel" id="gcashNumber2" maxlength="18" placeholder="09XX XXX XXXX or +63…"><label for="gcashFile2">Upload official static receiving QR (PNG, JPG, WebP; up to 250 KB)</label><input type="file" id="gcashFile2" accept="image/png,image/jpeg,image/webp"><img id="gcashPreview2" class="hidden" alt="Receiving QR preview"><p class="gcash-qr-preview" id="gcashQrNote2">No QR selected.</p><button class="smallbtn" type="button" id="gcashRemove2">REMOVE QR</button></div><div class="gcash-account"><h4>Receiving account 3 (optional)</h4><label for="gcashName3">Approved business account / recipient name</label><input id="gcashName3" maxlength="100" placeholder="Name shown by GCash"><label for="gcashNumber3">GCash mobile number (optional if QR provided)</label><input type="tel" id="gcashNumber3" maxlength="18" placeholder="09XX XXX XXXX or +63…"><label for="gcashFile3">Upload official static receiving QR (PNG, JPG, WebP; up to 250 KB)</label><input type="file" id="gcashFile3" accept="image/png,image/jpeg,image/webp"><img id="gcashPreview3" class="hidden" alt="Receiving QR preview"><p class="gcash-qr-preview" id="gcashQrNote3">No QR selected.</p><button class="smallbtn" type="button" id="gcashRemove3">REMOVE QR</button></div>
+<label class="gcash-switch gcash-accept"><input type="checkbox" id="gcashConfirm"><span>I confirm these services and public business receiving details are authorized; each QR belongs to the displayed recipient. No test transfer has been assumed.</span></label>
+<div class="row"><button class="btn gcash-primary" type="button" id="gcashSave">SAVE GCASH SETTINGS</button><button class="smallbtn danger" type="button" id="gcashHide">HIDE PUBLIC GCASH DETAILS</button></div></fieldset><p class="gcash-setting-info" id="gcashAdminStatus" role="status">Refresh after authorized admin login.</p></div>
 <div class='panel'><h3>🔔 Customer Inquiry Notifications</h3><a class='btn' href='./notification-preview/index.html'>OPEN NOTIFICATION INBOX</a></div>
 <div class="panel" style="margin:10px 0" id="masAnnouncementAdmin">
 <h3>📣 Announcements &amp; Promotions</h3>
@@ -500,8 +524,8 @@ async function tableWrite(path,method,body,useAdmin=true,prefer='return=represen
 async function refreshAdminSession(){if(!adminSession?.refresh_token)return false;try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:adminSession.refresh_token})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));return true}catch(e){adminSession=null;localStorage.removeItem(SESSION_KEY);return false}}
 async function ensureAdminSession(){if(!adminSession?.access_token)return false;let exp=Number(adminSession.expires_at||0);if(exp&&exp-Math.floor(Date.now()/1000)<60){if(!await refreshAdminSession())return false}try{let rows=await tableGet('mas_admins?select=user_id&limit=1',true);return Array.isArray(rows)&&rows.length>0}catch(e){return false}}
 async function adminLogin(){let email=masAdminEmail.value.trim(),password=masAdminPassword.value;if(!email||!password){alert('Enter the authorized admin email and password.');return}try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));if(!await ensureAdminSession()){adminLogout(false);alert('Login succeeded, but this account is not authorized for Motorcycle & Auto Supply administration.');return}masAdminPassword.value='';await refreshAdminState();alert('Admin login successful.')}catch(e){alert('Admin login failed: '+e.message)}}
-function adminLogout(showMsg=true){MAS_CASH.clearAdmin();window.MAS_HW?.clearAdmin();adminSession=null;localStorage.removeItem(SESSION_KEY);adminProtected.classList.add('hidden');adminSessionPanel.classList.add('hidden');adminLoginPanel.classList.remove('hidden');if(showMsg)alert('Admin logged out.')}
-async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';void masAnnouncement.fill();void MAS_CASH.fill();await loadAdminData()}
+function adminLogout(showMsg=true){MAS_CASH.clearAdmin();MAS_GCASH.clearAdmin();window.MAS_HW?.clearAdmin();adminSession=null;localStorage.removeItem(SESSION_KEY);adminProtected.classList.add('hidden');adminSessionPanel.classList.add('hidden');adminLoginPanel.classList.remove('hidden');if(showMsg)alert('Admin logged out.')}
+async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';void masAnnouncement.fill();void MAS_CASH.fill();void MAS_GCASH.fill();await loadAdminData()}
 
 function mapPublicProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,price:Number(p.price),stock:Number(p.available_stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:true,featured:!!p.featured,newarrival:!!p.new_arrival}}
 function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,cost:Number(p.cost),price:Number(p.price),stock:Number(p.stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:!!p.active,featured:!!p.featured,newarrival:!!p.new_arrival}}
@@ -546,6 +570,7 @@ const MARKET_GROUPS=[
 let marketCompatibility=false;
 const marketQuickLinks=[
  {label:'Cash Withdrawal via RCBC POS Terminal',group:'__financial__',words:'atm atm go rcbc cash out cashout withdrawal withdraw card pension salary beneficiary financial banking money',action:'MAS_CASH.open()',icon:'💳'},
+ {label:'GCash Services',group:'__financial__',words:'gcash g cash cash in cashin cash out cashout wallet payment receive qr mobile number financial services',action:'MAS_GCASH.open()',icon:'📱'},
  {label:'Hardware & Construction Supplies — Request Quotation',group:'__hardware__',words:'hardware construction supplies building materials cement hollow blocks steel roofing PVC plumbing electrical paints tools nails fasteners carpentry plywood safety equipment order quotation',action:"MAS_HW.openCustomer('materials')",icon:'🛠️'},
  {label:'Construction & Repair Services — Request Quotation',group:'__construction__',words:'construction school minor classroom repair renovation maintenance painting plumbing electrical masonry carpentry contractor labor contract quotation',action:"MAS_HW.openCustomer('contract')",icon:'🏗️'},
  {label:'Fuel Supply',group:'__fuel__',words:'fuel gas gasoline regular premium diesel petrol station liter',action:"show('fuelPage')",icon:'⛽'},
@@ -578,7 +603,7 @@ function marketPartnerVisible(p,filter,q){return marketStockCategoryMatches(filt
 function marketTransportVisible(p,q){return marketMatches(q,[p.service_type,p.origin,p.destination,p.operator_name,p.vehicle,p.notes,'travel transport',p.service_type==='Special Trip'?'trip charter':'cargo delivery'])}
 function openMarketInquiry(label){show('inquiryPage');document.getElementById('chatInput').value='I would like to inquire about '+label+'.';document.getElementById('chatInput').focus()}
 function renderMarketQuick(filter,q){const home=!filter&&!q&&!marketCompatibility;document.getElementById('dashboardCategories').classList.toggle('hidden',!home);const links=marketQuickLinks.filter(x=>!marketCompatibility&&(!filter||x.group===filter)&&marketMatches(q,[x.label,x.words]));document.getElementById('marketQuickSection').classList.toggle('hidden',home||!links.length);document.getElementById('marketQuickGrid').innerHTML=links.map(x=>x.url?`<a class='cat' href='${x.url}' target='_blank' rel='noopener noreferrer'><img src='https://allanastoriano-commits.github.io/padara-ket/icon-192.png' alt=''>${x.label}</a>`:`<button class='cat' type='button' onclick="${x.action}"><span aria-hidden='true'>${x.icon}</span>${x.label}</button>`).join('')}
-function openDashboardCategory(filter){marketCompatibility=false;document.getElementById('search').value='';show('store');renderProducts(filter);if(filter===TRANSPORT_CATEGORY)void loadTransportPublic();scrollToStoreSection(['__printing__','__repair__'].includes(filter)?'services':'products')}
+function openDashboardCategory(filter){marketCompatibility=false;document.getElementById('search').value='';show('store');renderProducts(filter);if(filter===TRANSPORT_CATEGORY)void loadTransportPublic();scrollToStoreSection(filter==='__financial__'?'marketQuickSection':['__printing__','__repair__'].includes(filter)?'services':'products')}
 function openAllServices(){marketCompatibility=false;document.getElementById('search').value='';show('store');renderProducts();scrollToStoreSection('services')}
 
 // Compact catalog cards and expanded product details use existing live product records.
@@ -867,7 +892,7 @@ async function completeSpecialOrder(id){if(!await ensureAdminSession()){alert('A
 
 function toggleProof(){proofWrap.classList.toggle('hidden',paymentMethod.value!=='GCash')}
 
-async function show(id){if(id!=='checkoutPage'&&activeNavigationPage()==='checkoutPage'){if(!navCanLeave('checkoutPage'))return false;directCheckout=null;navClearDraft('checkoutPage');}closeCatalogDetail();if(id!=='hwQuoteAdmin')window.MAS_HW?.clearAdmin();if(id!=='store')masPromo.resume();['store','sellerListingPage','transportSubmitPage','transportAdminPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin','hwQuoteCustomer','hwQuoteAdmin','cashWithdrawalPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage'||id==='transportSubmitPage'||id==='hwQuoteCustomer'||id==='hwQuoteAdmin'||id==='cashWithdrawalPage');scrollTo(0,0)}
+async function show(id){if(id!=='checkoutPage'&&activeNavigationPage()==='checkoutPage'){if(!navCanLeave('checkoutPage'))return false;directCheckout=null;navClearDraft('checkoutPage');}closeCatalogDetail();if(id!=='hwQuoteAdmin')window.MAS_HW?.clearAdmin();if(id!=='store')masPromo.resume();['store','sellerListingPage','transportSubmitPage','transportAdminPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin','hwQuoteCustomer','hwQuoteAdmin','cashWithdrawalPage','gcashPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage'||id==='transportSubmitPage'||id==='hwQuoteCustomer'||id==='hwQuoteAdmin'||id==='cashWithdrawalPage'||id==='gcashPage');scrollTo(0,0)}
 
 async function saveProduct(){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={name:pname.value.trim(),sku:sku.value.trim(),brand:brand.value.trim(),category:category.value,cost:+cost.value||0,price:+price.value||0,stock:+stock.value||0,reorder_level:+reorder.value||0,make:compatMake.value.trim(),model:compatModel.value.trim(),year:compatYear.value.trim(),description:desc.value.trim(),image_url:pendingProductImage||'',active:active.checked,featured:featured.checked,new_arrival:newarrival.checked};if(!payload.name||!payload.sku||!payload.price){alert('Product Name, SKU and Selling Price are required.');return}try{let id=editId.value;if(id){let current=adminProducts.find(p=>p.id==id);if(!pendingProductImage&&current)payload.image_url=current.image||'';await tableWrite(`mas_products?id=eq.${encodeURIComponent(id)}`,'PATCH',payload,true)}else await tableWrite('mas_products','POST',payload,true);clearForm();await loadAdminData();alert('Product saved online.')}catch(e){alert('Product could not be saved: '+e.message)}}
 function editProduct(id){let p=adminProducts.find(x=>x.id==id);if(!p)return;editId.value=p.id;pname.value=p.name;sku.value=p.sku;brand.value=p.brand;category.value=p.category;cost.value=p.cost;price.value=p.price;stock.value=p.stock;reorder.value=p.reorder;compatMake.value=p.make;compatModel.value=p.model;compatYear.value=p.year;desc.value=p.desc;active.checked=p.active;featured.checked=p.featured;newarrival.checked=p.newarrival;pendingProductImage=p.image||'';if(p.image){photoPreview.src=p.image;photoPreview.classList.remove('hidden')}else photoPreview.classList.add('hidden');document.getElementById('productFormPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pname.focus(),350)}
@@ -914,7 +939,7 @@ function quickAsk(q){chatInput.value=q;sendChat()}
 async function openProductInquiry(id){let p=products.find(x=>Number(x.id)===Number(id));if(!p)return;await show('inquiryPage');chatInput.value='Do you have '+p.name+' in stock?';sendChat()}
 function sendChat(){const q=chatInput.value.trim();if(!q)return;const user=document.createElement('div');user.className='msg user';user.textContent=q;chatBox.append(user);const bot=document.createElement('div');bot.className='msg bot';bot.textContent=answerInquiry(q);chatBox.append(bot);chatBox.scrollTop=chatBox.scrollHeight;const status=document.getElementById('masPrivateStatus');if(status)status.textContent='Automatic answer shown. Private messaging is unavailable until the app reconnects. Reload once online to send your inquiry.';}
 // Private customer forwarding is handled by private-messaging-customer.js.
-function answerInquiry(q){let z=q.toLowerCase();if(/\b(rcbc|atm|withdraw(?:al|als)?|cash\s*out|cashout)\b/i.test(z))return 'Cash withdrawals are available as a service via the RCBC POS terminal in Gamay. Please ask the store to confirm current availability, eligible cards, fees, hours and location before visiting. Never include your card number, PIN, OTP or account details in chat.';if(z.includes('what products are currently in stock')||z.includes('show me all stocks')||z.includes('all products and stock')){let live=products.filter(p=>p.active);let inStock=live.filter(p=>Number(p.stock)>0).length;let outStock=live.length-inStock;return 'There are '+inStock+' product(s) currently in stock and '+outStock+' out of stock. Tap “ASK ABOUT THIS PRODUCT” on any product card for its current price and availability, or type the exact product name here.'}if(z.includes('fuel')||z.includes('regular')||z.includes('premium')||z.includes('diesel')||z.includes('dispenser')){let ps=unifiedFuelPrices;if(z.includes('dispenser'))return 'Fuel dispenser supply is available in the Fuel & Dispenser Supply section. Models include single-hose, single-hose with tank, two-hose, and three-hose configurations.';if(ps.Regular&&ps.Premium&&ps.Diesel)return 'Current online fuel prices: Regular '+money(ps.Regular)+'/L, Premium '+money(ps.Premium)+'/L, Diesel '+money(ps.Diesel)+'/L.';return 'Fuel supply is available. Open Fuel to refresh the live prices.'}if(z.includes('vulcan')){let a=services.filter(x=>x.type==='Vulcanizing');return a.length?'Available vulcanizing services: '+a.map(x=>x.name).join(', ')+'. Final charge may depend on inspection.':'No vulcanizing service is currently marked available.'}if(z.includes('repair')||z.includes('mechanic')){let a=services.filter(x=>x.type==='Minor Motorcycle Repair');return a.length?'Current minor repair services include: '+a.map(x=>x.name).join(', ')+'.':'No minor repair service is currently marked available.'}let words=z.split(/\s+/).filter(w=>w.length>2);let a=products.filter(p=>words.some(w=>[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(w))).slice(0,5);if(a.length)return 'Possible matching store items: '+a.map(p=>p.name+' — '+money(p.price)+' — '+(p.stock>0?'Available '+p.stock:'Out of stock')).join('; ')+'.';return 'I could not confirm that from the current online store records. Please send the exact part name/number or vehicle make/model/year.'}
+function answerInquiry(q){let z=q.toLowerCase();if(/\b(gcash|g\s+cash)\b/.test(z))return 'Please inquire about available GCash services, applicable fees, hours and location. For confirmed payments only, check the approved receiving details with the store and verify the recipient in the official GCash app. Do not share MPIN, OTP or transaction codes in chat.';if(/\b(rcbc|atm|withdraw(?:al|als)?|cash\s*out|cashout)\b/i.test(z))return 'Cash withdrawals are available as a service via the RCBC POS terminal in Gamay. Please ask the store to confirm current availability, eligible cards, fees, hours and location before visiting. Never include your card number, PIN, OTP or account details in chat.';if(z.includes('what products are currently in stock')||z.includes('show me all stocks')||z.includes('all products and stock')){let live=products.filter(p=>p.active);let inStock=live.filter(p=>Number(p.stock)>0).length;let outStock=live.length-inStock;return 'There are '+inStock+' product(s) currently in stock and '+outStock+' out of stock. Tap “ASK ABOUT THIS PRODUCT” on any product card for its current price and availability, or type the exact product name here.'}if(z.includes('fuel')||z.includes('regular')||z.includes('premium')||z.includes('diesel')||z.includes('dispenser')){let ps=unifiedFuelPrices;if(z.includes('dispenser'))return 'Fuel dispenser supply is available in the Fuel & Dispenser Supply section. Models include single-hose, single-hose with tank, two-hose, and three-hose configurations.';if(ps.Regular&&ps.Premium&&ps.Diesel)return 'Current online fuel prices: Regular '+money(ps.Regular)+'/L, Premium '+money(ps.Premium)+'/L, Diesel '+money(ps.Diesel)+'/L.';return 'Fuel supply is available. Open Fuel to refresh the live prices.'}if(z.includes('vulcan')){let a=services.filter(x=>x.type==='Vulcanizing');return a.length?'Available vulcanizing services: '+a.map(x=>x.name).join(', ')+'. Final charge may depend on inspection.':'No vulcanizing service is currently marked available.'}if(z.includes('repair')||z.includes('mechanic')){let a=services.filter(x=>x.type==='Minor Motorcycle Repair');return a.length?'Current minor repair services include: '+a.map(x=>x.name).join(', ')+'.':'No minor repair service is currently marked available.'}let words=z.split(/\s+/).filter(w=>w.length>2);let a=products.filter(p=>words.some(w=>[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year].join(' ').toLowerCase().includes(w))).slice(0,5);if(a.length)return 'Possible matching store items: '+a.map(p=>p.name+' — '+money(p.price)+' — '+(p.stock>0?'Available '+p.stock:'Out of stock')).join('; ')+'.';return 'I could not confirm that from the current online store records. Please send the exact part name/number or vehicle make/model/year.'}
 
 const FUEL_SUPABASE_URL=SB_URL;
 const FUEL_SUPABASE_KEY=SB_KEY;
@@ -1464,6 +1489,173 @@ const MAS_CASH=(()=>{
  setInterval(()=>{if(!document.hidden&&activeNavigationPage()==='cashWithdrawalPage')void read()},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeNavigationPage()==='cashWithdrawalPage')void read()});
  render(null);return {open,inquire,fill,clearAdmin};
+})();
+const MAS_GCASH=(()=>{
+ const $=id=>document.getElementById(id);
+ const endpoint='mas_gcash_service_settings?id=eq.1';
+ const slots=[1,2,3];
+ const defaults={service_fees:'Please inquire about applicable fees.',service_hours:'Please inquire about current hours.',service_location:'Gamay, Northern Samar — inquire for the exact service point.'};
+ const fields={service_fees:'Fees',service_hours:'Hours',service_location:'Location'};
+ const maxBytes=250*1024, maxData=341400;
+ let readToken=0,editToken=0,loaded=false,busy=false;
+ let images={},identities={},uploadTokens={},uploading={};
+ function number(value){let t=String(value||'').replace(/[\s()-]/g,'');if(t.startsWith('+63'))t='0'+t.slice(3);else if(t.startsWith('63'))t='0'+t.slice(2);return /^09[0-9]{9}$/.test(t)?t:''}
+ function qrValid(src){return typeof src==='string'&&src.length<=maxData&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)}
+ function identity(n){return $('gcashName'+n).value.trim()+'|'+(number($('gcashNumber'+n).value)||$('gcashNumber'+n).value.trim())}
+ function publicAccount(row,n){
+   const name=String(row?.['account_name_'+n]||'').trim(),mobile=number(row?.['account_number_'+n]),qr=qrValid(row?.['account_qr_'+n])?row['account_qr_'+n]:'';
+   return name&&(mobile||qr)?{name,mobile,qr}:null;
+ }
+ function elem(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node}
+ async function copy(n){
+   try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(n);$('gcashCopyStatus').textContent='Number copied.'}
+   catch(e){$('gcashCopyStatus').textContent='Copy unavailable. Select the displayed number and copy it manually.'}
+ }
+ function render(row){
+   const live=row?.enabled===true;
+   $('gcashCopyStatus').textContent='';
+   $('gcashPublicAccounts').replaceChildren();
+   const available=live?[row.cash_in===true?'Cash-in':'',row.cash_out===true?'Cash-out':''].filter(Boolean):[];
+   $('gcashServiceStatus').textContent=available.length?'GCash '+available.join(' and ')+' — confirm availability and fees with the store before visiting.':'Please inquire about available GCash services before visiting.';
+   for(const [key,suffix] of Object.entries(fields))$('gcashPublic'+suffix).textContent=(live&&String(row[key]||'').trim())||defaults[key];
+   const accounts=live?slots.map(n=>publicAccount(row,n)).filter(Boolean):[];
+   $('gcashPaySection').classList.toggle('hidden',accounts.length===0);
+   for(const a of accounts){
+     const card=elem('article','gcash-account'),heading=elem('h4','',a.name);
+     card.append(heading);
+     const actions=elem('div','gcash-actions');
+     if(a.mobile){card.append(elem('div','gcash-number',a.mobile));const b=elem('button','','Copy number');b.type='button';b.addEventListener('click',()=>void copy(a.mobile));actions.append(b)}
+     if(a.qr){
+       const pic=elem('img');pic.src=a.qr;pic.alt='Approved receiving QR for '+a.name;
+       card.append(pic);const download=elem('a','','Save QR image');download.href=a.qr;download.download='gcash-receiving-qr.'+(a.qr.startsWith('data:image/png')?'png':a.qr.startsWith('data:image/webp')?'webp':'jpg');actions.append(download);
+     }
+     card.append(actions);$('gcashPublicAccounts').append(card);
+   }
+ }
+ async function read(){
+   const token=++readToken;render(null);
+   try{const rows=await tableGet(endpoint+'&select=*');if(token===readToken)render(Array.isArray(rows)?rows[0]:null)}
+   catch(e){if(token===readToken)render(null)}
+ }
+ function controls(){
+   $('gcashFields').disabled=busy||!loaded;
+   $('gcashReload').disabled=busy;
+   $('gcashSave').disabled=busy||!loaded||slots.some(n=>uploading[n]);$('gcashHide').disabled=busy||!loaded;
+ }
+ function preview(n){
+   const img=$('gcashPreview'+n),value=images[n]||'';
+   img.classList.toggle('hidden',!value);
+   if(value){img.src=value;$('gcashQrNote'+n).textContent='QR selected. Verify the displayed recipient before publishing.';}
+   else{img.removeAttribute('src');$('gcashQrNote'+n).textContent='No QR selected.'}
+ }
+ function remove(n,note){
+   uploadTokens[n]=(uploadTokens[n]||0)+1;uploading[n]=false;
+   images[n]='';identities[n]='';$('gcashFile'+n).value='';preview(n);
+   if(note)$('gcashQrNote'+n).textContent=note;
+   controls();
+ }
+ function clearAdmin(){
+   ++editToken;loaded=false;busy=false;
+   $('gcashEnabled').checked=false;$('gcashCashIn').checked=false;$('gcashCashOut').checked=false;$('gcashConfirm').checked=false;
+   for(const suffix of Object.values(fields))$('gcash'+suffix).value='';
+   for(const n of slots){$('gcashName'+n).value='';$('gcashNumber'+n).value='';remove(n)}
+   $('gcashAdminStatus').textContent='Refresh after authorized admin login.';controls();
+ }
+ async function fill(){
+   if(busy)return;clearAdmin();const token=++editToken;busy=true;controls();
+   try{
+     if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+     const rows=await tableGet(endpoint+'&select=*',true);if(token!==editToken)return;
+     if(!Array.isArray(rows)||!rows[0])throw Error('Settings not installed.');
+     const row=rows[0];$('gcashEnabled').checked=row.enabled===true;$('gcashCashIn').checked=row.cash_in===true;$('gcashCashOut').checked=row.cash_out===true;
+     for(const [key,suffix] of Object.entries(fields))$('gcash'+suffix).value=row[key]||'';
+     for(const n of slots){$('gcashName'+n).value=row['account_name_'+n]||'';$('gcashNumber'+n).value=row['account_number_'+n]||'';images[n]=qrValid(row['account_qr_'+n])?row['account_qr_'+n]:'';identities[n]=images[n]?identity(n):'';preview(n)}
+     loaded=true;$('gcashConfirm').checked=false;$('gcashAdminStatus').textContent='Settings loaded. Review the recipient details and confirm before publishing.';
+   }catch(e){if(token===editToken)$('gcashAdminStatus').textContent='Settings unavailable. Ask the system administrator to activate the GCash settings.'}
+   finally{if(token===editToken){busy=false;controls()}}
+ }
+ function decodeFile(file){
+   if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>maxBytes||file.size<=0)throw Error('Choose a PNG, JPG or WebP image no larger than 250 KB.');
+   return new Promise((resolve,reject)=>{
+     const reader=new FileReader();reader.onerror=()=>reject(Error('Could not read the QR image.'));reader.onload=()=>{
+       const data=reader.result;if(!qrValid(data))return reject(Error('Unsupported image format.'));
+       const image=new Image();image.onerror=()=>reject(Error('Unreadable image.'));
+       image.onload=()=>{if(image.naturalWidth<128||image.naturalHeight<128||image.naturalWidth>4096||image.naturalHeight>4096)return reject(Error('Use an original, readable QR image between 128 and 4096 pixels per side.'));resolve(data)};
+       image.src=data;
+     };reader.readAsDataURL(file);
+   })
+ }
+ async function upload(n,file){
+   if(!loaded||busy||!file)return;
+   const token=(uploadTokens[n]||0)+1;uploadTokens[n]=token;uploading[n]=true;
+   const before=identity(n);$('gcashConfirm').checked=false;controls();$('gcashQrNote'+n).textContent='Checking image…';
+   try{
+     const data=await decodeFile(file);
+     if(uploadTokens[n]!==token||!loaded)return;
+     if(identity(n)!==before)throw Error('Account details changed. Upload again after editing the recipient.');
+     images[n]=data;identities[n]=before;preview(n);
+   }catch(e){if(uploadTokens[n]===token){$('gcashQrNote'+n).textContent=e.message+' Existing saved QR is unchanged.';}}
+   finally{if(uploadTokens[n]===token){uploading[n]=false;$('gcashFile'+n).value='';controls()}}
+ }
+ function changed(n){$('gcashConfirm').checked=false;if(uploading[n]||(images[n]&&identities[n]!==identity(n)))remove(n,'Recipient changed. Upload the correct QR again if needed.')}
+ function payload(){
+   const body={enabled:$('gcashEnabled').checked,cash_in:$('gcashCashIn').checked,cash_out:$('gcashCashOut').checked};
+   for(const [key,suffix] of Object.entries(fields))body[key]=$('gcash'+suffix).value.trim();
+   let count=0;const numbers=new Set();
+   for(const n of slots){
+     const name=$('gcashName'+n).value.trim(),raw=$('gcashNumber'+n).value.trim(),mobile=number(raw),qr=images[n]||'';
+     if(raw&&!mobile)throw Error('Account '+n+': enter a valid Philippine mobile number (09XXXXXXXXX or +639XXXXXXXXX).');
+     if(qr&&(!qrValid(qr)||identities[n]!==identity(n)))throw Error('Account '+n+': upload the correct QR again.');
+     if((name||mobile||qr)&&(!name||(!mobile&&!qr)))throw Error('Account '+n+': include the recipient name and a number or QR.');
+     if(mobile&&numbers.has(mobile))throw Error('Account '+n+': duplicate mobile number.');
+     if(mobile)numbers.add(mobile);
+     if(name)count++;
+     body['account_name_'+n]=name;body['account_number_'+n]=mobile;body['account_qr_'+n]=qr;
+   }
+   if(body.enabled&&!body.cash_in&&!body.cash_out&&!count)throw Error('Select an authorized service or at least one receiving account before publishing.');
+   if(body.enabled&&!$('gcashConfirm').checked)throw Error('Review and confirm the authorized services and receiving details before publishing.');
+   return body;
+ }
+ async function save(){
+   if(!loaded||busy||slots.some(n=>uploading[n]))return;
+   let body;try{body=payload()}catch(e){$('gcashAdminStatus').textContent=e.message;return}
+   const token=++editToken;busy=true;controls();
+   try{
+     if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+     const rows=await tableWrite(endpoint,'PATCH',body,true);if(token!==editToken)return;
+     if(!Array.isArray(rows)||rows.length!==1)throw Error('Save not confirmed.');
+     $('gcashConfirm').checked=false;$('gcashAdminStatus').textContent=body.enabled?'Settings saved. GCash details are published.':'Settings saved as hidden. Receiving details are not public.';await read();
+   }catch(e){if(token===editToken)$('gcashAdminStatus').textContent='Save not confirmed. Refresh before retrying.'}
+   finally{if(token===editToken){busy=false;controls()}}
+ }
+ async function hide(){
+   if(!loaded||busy)return;const token=++editToken;busy=true;controls();
+   try{
+     if(!await ensureAdminSession())throw Error('Authorized admin login required.');
+     const rows=await tableWrite(endpoint,'PATCH',{enabled:false},true);if(token!==editToken)return;
+     if(!Array.isArray(rows)||rows.length!==1)throw Error('Hide not confirmed.');
+     $('gcashEnabled').checked=false;$('gcashConfirm').checked=false;render(null);
+     $('gcashAdminStatus').textContent='GCash details hidden. Other unsaved edits were not published.';await read();
+   }catch(e){if(token===editToken)$('gcashAdminStatus').textContent='Hide not confirmed. Refresh and retry.'}
+   finally{if(token===editToken){busy=false;controls()}}
+ }
+ async function open(){
+   const page=activeNavigationPage();
+   if(page!=='gcashPage'&&page!=='checkoutPage'&&!navCanLeave(page))return;
+   if(page!=='checkoutPage')navClearDraft(page);
+   if(await show('gcashPage')===false)return;
+   void read();
+ }
+ async function inquire(){
+   if(await show('inquiryPage')===false)return;
+   const chat=$('chatInput');if(!chat.value.trim())chat.value='I would like to inquire about GCash services, availability, fees and approved receiving details.';chat.focus();
+ }
+ $('gcashReload').addEventListener('click',fill);$('gcashSave').addEventListener('click',save);$('gcashHide').addEventListener('click',hide);
+ for(const n of slots){$('gcashFile'+n).addEventListener('change',e=>void upload(n,e.target.files[0]));$('gcashRemove'+n).addEventListener('click',()=>{$('gcashConfirm').checked=false;remove(n)});$('gcashName'+n).addEventListener('input',()=>changed(n));$('gcashNumber'+n).addEventListener('input',()=>changed(n))}
+ for(const id of ['gcashEnabled','gcashCashIn','gcashCashOut','gcashFees','gcashHours','gcashLocation'])$(id).addEventListener('input',()=>{$('gcashConfirm').checked=false});
+ setInterval(()=>{if(!document.hidden&&activeNavigationPage()==='gcashPage')void read()},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeNavigationPage()==='gcashPage')void read()});
+ clearAdmin();render(null);return {open,inquire,fill,clearAdmin};
 })();
 const masAnnouncement=setupMasAnnouncement();
 const masPromo=setupMasPromo();
