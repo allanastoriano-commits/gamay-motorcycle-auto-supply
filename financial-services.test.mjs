@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const source=fs.readFileSync('index.html','utf8');
-const module=source.slice(source.indexOf('const MAS_CASH=(()=>{'),source.indexOf('const masAnnouncement=setupMasAnnouncement();'))+'\n;globalThis.cash=MAS_CASH;';
+const module=source.slice(source.indexOf('const MAS_CASH=(()=>{'),source.indexOf('const MAS_GCASH=(()=>{'))+'\n;globalThis.cash=MAS_CASH;';
 const elements=new Map();
 function get(id){if(!elements.has(id))elements.set(id,{value:'',textContent:'',disabled:false,dataset:{},handlers:{},focus(){this.focused=true},addEventListener(evt,fn){this.handlers[evt]=fn}});return elements.get(id)}
 let current='store',allowed=true,auth=true,fail=false;
@@ -21,6 +21,6 @@ fail=false;auth=false;await context.cash.fill();assert.equal(get('cashAdminField
 auth=true;await context.cash.fill();assert.equal(get('cashAdminFields').disabled,false);get('cashAdminState').value='paused';get('cashAdminFees').value='TEST confirmed';
 await get('cashAdminSave').handlers.click();assert.equal(patches.length,1);assert.equal(patches[0].service_fees,'TEST confirmed');assert.match(get('cashPublicStatus').textContent,/Temporarily unavailable/);assert.equal(get('cashPublicFees').textContent,'TEST confirmed');
 context.cash.clearAdmin();assert.equal(get('cashAdminFields').disabled,true);assert.equal(get('cashAdminFees').value,'');
-assert.match(source,/id:'__financial__',label:'Financial Services',cats:\[\]/);assert.match(source,/label:'Cash Withdrawal via RCBC POS Terminal',group:'__financial__'/);assert.match(source,/'hwQuoteAdmin','cashWithdrawalPage'\].forEach/);assert.match(source,/id="cashWithdrawalPage"/);assert.match(source,/onclick="goHome\(\)">← Home/);assert.match(source,/onclick="MAS_CASH\.inquire\(\)"/);
+assert.match(source,/id:'__financial__',label:'Financial Services',cats:\[\]/);assert.match(source,/label:'Cash Withdrawal via RCBC POS Terminal',group:'__financial__'/);assert.match(source,/'hwQuoteAdmin','cashWithdrawalPage','gcashPage'\].forEach/);assert.match(source,/id="cashWithdrawalPage"/);assert.match(source,/onclick="goHome\(\)">← Home/);assert.match(source,/onclick="MAS_CASH\.inquire\(\)"/);
 assert.match(fs.readFileSync('service-worker.js','utf8'),/mas_cash_withdrawal_settings/);
 console.log('PASS 12 checks: status fresh/stale/offline; safe inquiry draft; draft preservation; navigation guard; admin authorization, save, cache bypass and logout; search/category integration and Home wiring. No real network requests.');
