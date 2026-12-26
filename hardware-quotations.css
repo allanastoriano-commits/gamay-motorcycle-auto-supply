@@ -32,3 +32,5 @@
 .hw-private-notice{font-size:13px;color:#6a4b16;background:#fff7dd;padding:10px;border-radius:8px;margin:10px 0}
 .dashboard-tile .hw-tile-status{font-size:10px;color:#186449;font-weight:600;margin-top:4px}
 @media(max-width:620px){.hw-row{grid-template-columns:1fr;gap:8px}.hw-line{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-line>label:first-of-type{grid-column:1/-1}.hw-line .hw-price-row{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-line .hw-price-row label:last-child{grid-column:1/-1}.hw-request-card{align-items:flex-start;flex-direction:column}.hw-request-card button{width:100%}.hw-panel .panel{padding:12px}}
+
+.hw-photo.hidden{display:none!important}
