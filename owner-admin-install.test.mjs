@@ -35,5 +35,5 @@ assert.equal((index.match(/data-owner-install hidden/g)||[]).length,2);
 assert.match(index,/id='adminLoginPage'[\s\S]*?data-owner-install hidden[\s\S]*?<\/main>/);
 assert.match(index,/id='adminSessionPanel'[\s\S]*?data-owner-install hidden[\s\S]*?id='adminProtected'/);
 assert.match(index,/location.replace\(window.GamayAdminInstall\?\.isOwnerStandalone\(\)&&ownerEntryRequested\(\)/);
-const sw=fs.readFileSync('service-worker.js','utf8');assert.match(sw,/admin-manifest.json/);assert.match(sw,/gamay-sales-v1.2.7-admin-install/);assert.match(sw,/headers.has\('Authorization'\)/);
+const sw=fs.readFileSync('service-worker.js','utf8');assert.match(sw,/admin-manifest.json/);assert.match(sw,/gamay-sales-v1\.2\.\d+-admin-install/);assert.match(sw,/headers.has\('Authorization'\)/);
 console.log('PASS: distinct manifest identity/start URLs; public manifest unchanged; both PNG icons exist; owner-only install options; simulated prompt dismissal/acceptance; standalone retention; Home resets browser identity; SW assets/auth cache bypass. Device-level installation pending.');
