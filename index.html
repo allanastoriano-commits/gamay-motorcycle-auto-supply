@@ -385,13 +385,8 @@
 <label>Findings / Work Performed<textarea id='txNotes'></textarea></label><button class='btn' onclick='recordServiceTransaction()'>RECORD COMPLETED SERVICE</button></div>
 <br><div class='panel'><h3>Service Transaction History</h3><div id='serviceHistory'></div></div>
 </main>
+<main id='adminLoginPage' class='section hidden'><div id='adminLoginPanel' class='panel' style='max-width:460px;margin:auto'><div class='page-heading'><h2>Owner Sign In</h2><button type='button' class='home-shortcut' onclick='goHome()'>← Home</button></div><p>Sign in with your authorized store account.</p><form id='ownerLoginForm' onsubmit='event.preventDefault();adminLogin()'><label>Email<input id='masAdminEmail' type='email' autocomplete='username' required></label><label>Password<input id='masAdminPassword' type='password' autocomplete='current-password' required></label><button type='submit' id='ownerLoginButton' class='btn'>SIGN IN</button></form><p id='ownerLoginStatus' role='status' aria-live='polite'></p></div></main>
 <main id='admin' class='section hidden'><div class='adminbar'><h2>Admin • Products & Inventory</h2><span class='badge'>Online Administration</span></div>
-<div id='adminLoginPanel' class='panel'>
-<h3>Admin Login</h3><p>Use your authorized Supabase admin email and password.</p>
-<label>Email<input id='masAdminEmail' type='email' autocomplete='username'></label>
-<label>Password<input id='masAdminPassword' type='password' autocomplete='current-password'></label>
-<button class='btn' onclick='adminLogin()'>LOGIN</button>
-</div>
 <div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button></div>
 <div id='adminProtected' class='hidden'><div class='panel' style='margin:10px 0'><div class='adminbar'><div><h3 style='margin:0 0 4px'>Hardware &amp; Construction</h3><small>Order-based requests, quotations and authorized orders</small></div><button class='btn' type='button' onclick='MAS_HW.openAdmin()'>QUOTATION MANAGER</button></div></div>
 <div class="panel cash-admin" style="margin:10px 0"><h3>Cash Withdrawal Service</h3><p class="cash-note">Update public information only. Never enter cash balances, account details, or client information.</p><button type="button" class="smallbtn" id="cashAdminReload">Refresh settings</button>
@@ -489,7 +484,7 @@
  <p id='hwAdminStatus' class='hw-status' role='status' aria-live='polite'></p><div id='hwAdminList' class='hw-list'></div>
  <div class='hw-actions'><button id='hwPrevious' class='hw-btn' disabled>Previous page</button><button id='hwNext' class='hw-btn' disabled>Next page</button></div>
  </div><div id='hwAdminEditor' class='hidden' style='margin-top:12px'></div></main>
- <nav class='nav'><button type='button' id='footerHome' onclick='goHome()'>🏠 Home</button><button onclick="openAllServices()">🔧 Services</button><button onclick="show('fuelPage')">⛽ Fuel</button><button onclick="show('cartPage')">🛒 Cart <span id='cartCount'>0</span></button><button onclick="show('wishlistPage')">♡ Wishlist <span id='wishlistCount'>0</span></button><button onclick="show('trackPage')">📦 Track</button><button onclick="show('specialOrderPage')">📦 Special</button><button class='inquiry-float' aria-label='Chat with us: ask about any product or service' onclick="show('inquiryPage')">💬 Chat with us</button><button onclick="show('admin')">⚙ Admin</button></nav></div>
+ <nav class='nav'><button type='button' id='footerHome' onclick='goHome()'>🏠 Home</button><button onclick="openAllServices()">🔧 Services</button><button onclick="show('fuelPage')">⛽ Fuel</button><button onclick="show('cartPage')">🛒 Cart <span id='cartCount'>0</span></button><button onclick="show('wishlistPage')">♡ Wishlist <span id='wishlistCount'>0</span></button><button onclick="show('trackPage')">📦 Track</button><button onclick="show('specialOrderPage')">📦 Special</button><button class='inquiry-float' aria-label='Chat with us: ask about any product or service' onclick="show('inquiryPage')">💬 Chat with us</button><button type='button' id='ownerAdminNav' class='hidden' hidden onclick="show('admin')">⚙ Admin</button></nav></div>
 <script>
 const categories=['Motorcycle Parts','Auto Parts','Oils & Lubricants','Tires & Tubes','Batteries','Engine Parts','Brake Parts','Electrical Parts','Suspension','Lights & Bulbs','Accessories','Tools & Supplies','Foods & Beverages','Groceries','School & Office Supplies','Paper & Notebooks','Pens, Pencils & Markers','Folders, Envelopes & Filing','Art & Classroom Materials','Adhesives & Fasteners','School Bags & Other Supplies','Computers & Laptops','Printers & Scanners','Ink, Toner & Cartridges','Computer Parts & Components','Printer Parts & Components','Computer & Printer Accessories','Storage, Cables & Peripherals','Travel & Transport'];
 const SB_URL='https://jzujywhmvwknzzjpcofo.supabase.co';
@@ -505,7 +500,8 @@ let transportPublicRecords=[],transportAdminRecords=[],transportLoadState='idle'
 let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
 let directCheckout=null,checkoutBusy=false,publicProductsLoaded=false;
 let wishlistIds=JSON.parse(localStorage.getItem(WISHLIST_KEY)||'[]').map(Number);
-let adminSession=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+let adminSession=null,adminVerified=false,adminAuthEpoch=0,adminRefreshPromise=null,ownerLoginBusy=false,navEpoch=0;
+try{localStorage.removeItem(SESSION_KEY);adminSession=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch(e){adminSession=null}
 let pendingProductImage='';
 let unifiedFuelPrices={Regular:null,Premium:null,Diesel:null};
 
@@ -515,17 +511,97 @@ function persistCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart))}
 function persistWishlist(){localStorage.setItem(WISHLIST_KEY,JSON.stringify(wishlistIds));let count=document.getElementById('wishlistCount');if(count)count.textContent=wishlistIds.length}
 function toggleWishlist(id){id=Number(id);wishlistIds=wishlistIds.includes(id)?wishlistIds.filter(x=>x!==id):[...wishlistIds,id];persistWishlist();let button=document.querySelector(`[data-wishlist-id="${id}"]`);if(button){let selected=wishlistIds.includes(id);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));button.innerHTML=`<span class="heart" aria-hidden="true">${selected?'♥':'♡'}</span><span>${selected?'Wishlisted':'Wishlist'}</span>`}renderWishlist()}
 function renderWishlist(){let count=document.getElementById('wishlistCount');if(count)count.textContent=wishlistIds.length;let grid=document.getElementById('wishlistGrid');if(!grid)return;let items=products.filter(p=>wishlistIds.includes(Number(p.id)));grid.innerHTML=items.length?items.map(p=>`<article class='product'>${p.image?`<img class="thumb" src="${p.image}" alt="${escapeText(p.name)}">`:`<div class="photo">⚙️</div>`}<h3>${escapeText(p.name)}</h3><small>${escapeText(p.brand)} • ${escapeText(p.sku)}</small><p class='price'>${money(p.price)}</p><div class='stock'>${p.stock>0?'Available: '+p.stock:'Out of Stock'}</div><button class='wishlist-btn selected' onclick='toggleWishlist(${p.id})' aria-pressed='true'><span class='heart' aria-hidden='true'>♥</span><span>Remove from Wishlist</span></button>${p.stock>0?`<button class='btn' onclick='addCart(${p.id})'>Add to Cart</button>`:''}</article>`).join(''):'<p>No products saved yet. Browse the store and tap ♡ Wishlist on an out-of-stock product.</p>'}
-function authHeaders(useAdmin=false, extra={}){let h={apikey:SB_KEY,...extra};if(useAdmin&&adminSession?.access_token)h.Authorization='Bearer '+adminSession.access_token;return h}
+function authHeaders(useAdmin=false, extra={}){let h={apikey:SB_KEY,...extra};if(useAdmin){if(!adminVerified||!adminSession?.access_token)throw Error('Owner sign-in required.');h.Authorization='Bearer '+adminSession.access_token}return h}
 async function parseResponse(r){let txt=await r.text();let data=txt?(()=>{try{return JSON.parse(txt)}catch{return txt}})():null;if(!r.ok){let msg=(data&&typeof data==='object'&&(data.message||data.error_description||data.hint))||String(data||r.statusText);throw new Error(msg)}return data}
 async function rpc(name,body={},useAdmin=false){let r=await fetch(`${SB_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:authHeaders(useAdmin,{'Content-Type':'application/json'}),body:JSON.stringify(body),cache:'no-store'});return parseResponse(r)}
 async function tableGet(path,useAdmin=false){let r=await fetch(`${SB_URL}/rest/v1/${path}`,{headers:authHeaders(useAdmin),cache:'no-store'});return parseResponse(r)}
 async function tableWrite(path,method,body,useAdmin=true,prefer='return=representation'){let r=await fetch(`${SB_URL}/rest/v1/${path}`,{method,headers:authHeaders(useAdmin,{'Content-Type':'application/json',Prefer:prefer}),body:JSON.stringify(body)});return parseResponse(r)}
 
-async function refreshAdminSession(){if(!adminSession?.refresh_token)return false;try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:adminSession.refresh_token})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));return true}catch(e){adminSession=null;localStorage.removeItem(SESSION_KEY);return false}}
-async function ensureAdminSession(){if(!adminSession?.access_token)return false;let exp=Number(adminSession.expires_at||0);if(exp&&exp-Math.floor(Date.now()/1000)<60){if(!await refreshAdminSession())return false}try{let rows=await tableGet('mas_admins?select=user_id&limit=1',true);return Array.isArray(rows)&&rows.length>0}catch(e){return false}}
-async function adminLogin(){let email=masAdminEmail.value.trim(),password=masAdminPassword.value;if(!email||!password){alert('Enter the authorized admin email and password.');return}try{let r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});let d=await parseResponse(r);adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};localStorage.setItem(SESSION_KEY,JSON.stringify(adminSession));if(!await ensureAdminSession()){adminLogout(false);alert('Login succeeded, but this account is not authorized for Motorcycle & Auto Supply administration.');return}masAdminPassword.value='';await refreshAdminState();alert('Admin login successful.')}catch(e){alert('Admin login failed: '+e.message)}}
-function adminLogout(showMsg=true){MAS_CASH.clearAdmin();MAS_GCASH.clearAdmin();window.MAS_HW?.clearAdmin();adminSession=null;localStorage.removeItem(SESSION_KEY);adminProtected.classList.add('hidden');adminSessionPanel.classList.add('hidden');adminLoginPanel.classList.remove('hidden');if(showMsg)alert('Admin logged out.')}
-async function refreshAdminState(){let ok=await ensureAdminSession();adminLoginPanel.classList.toggle('hidden',ok);adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);if(!ok)return;adminSessionText.textContent='Admin session active';void masAnnouncement.fill();void MAS_CASH.fill();void MAS_GCASH.fill();await loadAdminData()}
+const OWNER_PAGES=new Set(['admin','serviceAdmin','transportAdminPage','posPage','eloadPage','internetPage','reportsPage','fuelAdminPage','hwQuoteAdmin']);
+function isOwnerPage(id){return OWNER_PAGES.has(id)||(id==='transportSubmitPage'&&transportMode==='admin')}
+function ownerEntryRequested(){return new URL(location.href).searchParams.get('admin')==='1'}
+function publicShopUrl(){const url=new URL(location.href);url.searchParams.delete('admin');if(url.hash==='#admin'||url.hash==='#admin-login')url.hash='';return url.href}
+function ownerChrome(ok){
+ const nav=document.getElementById('ownerAdminNav');nav.hidden=!ok;nav.classList.toggle('hidden',!ok);
+ adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);
+}
+function persistOwnerSession(){try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(adminSession))}catch(e){/* authenticated in this tab only */}}
+function clearOwnerSession(){
+ ++adminAuthEpoch;adminSession=null;adminVerified=false;adminRefreshPromise=null;ownerChrome(false);
+ try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}catch(e){}
+}
+function denyOwner(){
+ adminVerified=false;ownerChrome(false);
+ if(isOwnerPage(activeNavigationPage())){adminLogout(false);return false}
+ return false
+}
+async function refreshAdminSession(){
+ if(!adminSession?.refresh_token)return false;
+ if(adminRefreshPromise)return await adminRefreshPromise;
+ const token=adminSession.refresh_token,epoch=adminAuthEpoch;
+ const pending=(async()=>{try{
+  const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:token}),cache:'no-store'});
+  const d=await parseResponse(r);if(epoch!==adminAuthEpoch||!d?.access_token||!d?.refresh_token)return false;
+  adminSession={...adminSession,...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};
+  if(adminVerified)persistOwnerSession();return true;
+ }catch(e){return false}})();
+ adminRefreshPromise=pending;
+ try{return await pending}finally{if(adminRefreshPromise===pending)adminRefreshPromise=null}
+}
+async function ensureAdminSession(){
+ if(!adminSession?.access_token||!adminSession?.user?.id)return denyOwner();
+ const epoch=adminAuthEpoch,exp=Number(adminSession.expires_at||0);
+ if(!Number.isFinite(exp)||exp-Math.floor(Date.now()/1000)<60){if(!await refreshAdminSession()){if(epoch===adminAuthEpoch)return denyOwner();return false}}
+ if(epoch!==adminAuthEpoch||!adminSession?.access_token)return false;
+ const token=adminSession.access_token,user=adminSession.user?.id;
+ try{
+  const r=await fetch(`${SB_URL}/rest/v1/mas_admins?select=user_id,role&limit=1`,{headers:{apikey:SB_KEY,Authorization:'Bearer '+token},cache:'no-store'});
+  const rows=await parseResponse(r);
+  if(epoch!==adminAuthEpoch||adminSession?.access_token!==token)return false;
+  const ok=Array.isArray(rows)&&rows.length===1&&rows[0].user_id===user&&rows[0].role==='admin';
+  if(!ok)return denyOwner();adminVerified=true;ownerChrome(true);return true
+ }catch(e){if(epoch===adminAuthEpoch)return denyOwner();return false}
+}
+async function adminLogin(){
+ if(ownerLoginBusy||activeNavigationPage()!=='adminLoginPage')return;
+ const email=masAdminEmail.value.trim(),password=masAdminPassword.value,status=document.getElementById('ownerLoginStatus'),button=document.getElementById('ownerLoginButton');
+ if(!email||!password){status.textContent='Enter your authorized email and password.';return}
+ clearOwnerSession();const attempt=adminAuthEpoch;ownerLoginBusy=true;button.disabled=true;masAdminPassword.value='';status.textContent='Verifying owner account…';
+ try{
+   const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store'});
+   const d=await parseResponse(r);
+   if(attempt!==adminAuthEpoch||activeNavigationPage()!=='adminLoginPage')return;
+   adminSession={...d,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600)};
+   if(!await ensureAdminSession()){
+     if(attempt===adminAuthEpoch){clearOwnerSession();status.textContent='Sign-in denied. Only the registered store owner can enter administration.'}return
+   }
+   if(attempt!==adminAuthEpoch||activeNavigationPage()!=='adminLoginPage'){if(attempt===adminAuthEpoch)clearOwnerSession();return}
+   persistOwnerSession();navClearDraft('adminLoginPage');status.textContent='';
+   await show('admin');
+ }catch(e){if(attempt===adminAuthEpoch){clearOwnerSession();status.textContent='Sign-in failed. Check your credentials and connection, then try again.'}}
+ finally{ownerLoginBusy=false;button.disabled=false}
+}
+function adminLogout(showMsg=true){
+ const token=adminSession?.access_token;clearOwnerSession();MAS_CASH.clearAdmin();MAS_GCASH.clearAdmin();window.MAS_HW?.clearAdmin();
+ masAdminPassword.value='';
+ for(const page of document.querySelectorAll('main'))page.classList.toggle('hidden',page.id!=='store');
+ // Remove any loaded private data from the running page, then start a fresh public session.
+ if(token)void fetch(`${SB_URL}/auth/v1/logout?scope=local`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token},cache:'no-store',keepalive:true}).catch(()=>{});
+ if(showMsg)alert('Owner signed out.');
+ location.replace(publicShopUrl());
+}
+async function refreshAdminState(load=false){
+ const ok=await ensureAdminSession();if(!ok)return false;
+ if(load&&activeNavigationPage()==='admin'){adminSessionText.textContent='Owner session active';void masAnnouncement.fill();void MAS_CASH.fill();void MAS_GCASH.fill();await loadAdminData()}
+ return true
+}
+async function initOwnerEntry(){
+ if(ownerEntryRequested()){
+   await show('adminLoginPage');
+   if(await refreshAdminState(false)&&activeNavigationPage()==='adminLoginPage')await show('admin');
+ }else if(adminSession?.access_token)void refreshAdminState(false);
+}
+function checkOwnerAccess(){if(adminSession?.access_token&&isOwnerPage(activeNavigationPage()))void ensureAdminSession()}
 
 function mapPublicProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,price:Number(p.price),stock:Number(p.available_stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:true,featured:!!p.featured,newarrival:!!p.new_arrival}}
 function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,cost:Number(p.cost),price:Number(p.price),stock:Number(p.stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:!!p.active,featured:!!p.featured,newarrival:!!p.new_arrival}}
@@ -551,7 +627,7 @@ async function setPartnerListingStatus(id,status){if(!['approved','rejected','ar
 function previewSellerPhoto(e){let f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>300000){alert('Please choose an image under 300 KB.');e.target.value='';return}if(!f.type.startsWith('image/')){alert('Please choose an image file.');e.target.value='';return}let r=new FileReader();r.onload=()=>{pendingSellerImage=String(r.result||'');sellerPhotoPreview.src=pendingSellerImage;sellerPhotoPreview.classList.remove('hidden')};r.readAsDataURL(f)}
 async function submitPartnerListing(){if(sellerWebsite.value.trim())return;let payload={seller_name:sellerName.value.trim(),seller_phone:sellerPhone.value.trim(),item_name:sellerItemName.value.trim(),category:sellerCategory.value,brand:sellerBrand.value.trim(),price:Number(sellerPrice.value),available_qty:Number(sellerQty.value),description:sellerDescription.value.trim(),compatibility:sellerCompatibility.value.trim(),image_data:pendingSellerImage};if(payload.seller_name.length<2||payload.seller_phone.replace(/\\D/g,'').length<7||payload.item_name.length<2||!payload.category||!Number.isFinite(payload.price)||payload.price<=0||!Number.isInteger(payload.available_qty)||payload.available_qty<0||!sellerConsent.checked){alert('Please complete the required fields and confirm the seller listing consent.');return}if(payload.image_data.length>420000){alert('The photo is too large. Please select an image under 300 KB.');return}let b=document.getElementById('sellerSubmitButton');b.disabled=true;b.textContent='SENDING…';sellerSubmitMessage.textContent='';try{await tableWrite('mas_partner_listings','POST',payload,false,'return=minimal');document.getElementById('sellerSubmitForm')?.reset();pendingSellerImage='';sellerPhotoPreview.src='';sellerPhotoPreview.classList.add('hidden');sellerSubmitMessage.textContent='Your listing was sent for review. It will appear in Partner Seller Items only after approval.';navClearDraft('sellerListingPage');b.disabled=false;b.textContent='SUBMIT FOR REVIEW';alert('Thank you. Your item was submitted for review and will not appear until approved.');goHome()}catch(e){alert('Your listing could not be sent. Please check your internet connection and try again.');b.disabled=false;b.textContent='SUBMIT FOR REVIEW';console.error(e)}}
 
-function init(){sellerCategory.innerHTML='<option value="" disabled selected>Choose a product category</option>'+categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${escapeText(x)}</option>`).join('');initMarketplaceCategories();category.innerHTML=categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${x}</option>`).join('');loadPublicData();updateCart();renderUnifiedHoses();refreshAdminState()}
+function init(){sellerCategory.innerHTML='<option value="" disabled selected>Choose a product category</option>'+categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${escapeText(x)}</option>`).join('');initMarketplaceCategories();category.innerHTML=categories.filter(x=>x!==TRANSPORT_CATEGORY).map(x=>`<option>${x}</option>`).join('');loadPublicData();updateCart();renderUnifiedHoses();void initOwnerEntry();setInterval(checkOwnerAccess,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOwnerAccess()});window.addEventListener('pageshow',checkOwnerAccess)}
 const MARKET_GROUPS=[
  {id:'__vehicle__',label:'Motorcycle & Auto Parts',cats:categories.slice(0,12)},
  {id:'__school__',label:'Office & School Supplies',cats:categories.slice(14,21)},
@@ -788,7 +864,7 @@ function goHome(){
  for(const id of ['search','marketKeyword','make','model','year','transportRouteFilter','transportTypeFilter']){const field=document.getElementById(id);if(field)field.value=''}
  const vehicle=document.getElementById('vehicle');if(vehicle)vehicle.selectedIndex=0;
  const transportFilter=document.getElementById('transportTypeFilter');if(transportFilter)transportFilter.selectedIndex=0;
- show('store');renderProducts('');window.scrollTo({top:0,left:0,behavior:'instant'});return true;
+ show('store');renderProducts('');if(ownerEntryRequested())history.replaceState(null,'',publicShopUrl());window.scrollTo({top:0,left:0,behavior:'instant'});return true;
 }
 function backToCategories(){return goHome()}
 function openSellerTransport(){if(!navCanLeave('sellerListingPage'))return;openTransportForm('partner',null,'seller')}
@@ -892,7 +968,7 @@ async function completeSpecialOrder(id){if(!await ensureAdminSession()){alert('A
 
 function toggleProof(){proofWrap.classList.toggle('hidden',paymentMethod.value!=='GCash')}
 
-async function show(id){if(id!=='checkoutPage'&&activeNavigationPage()==='checkoutPage'){if(!navCanLeave('checkoutPage'))return false;directCheckout=null;navClearDraft('checkoutPage');}closeCatalogDetail();if(id!=='hwQuoteAdmin')window.MAS_HW?.clearAdmin();if(id!=='store')masPromo.resume();['store','sellerListingPage','transportSubmitPage','transportAdminPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','servicePage','inquiryPage','serviceAdmin','hwQuoteCustomer','hwQuoteAdmin','cashWithdrawalPage','gcashPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){await refreshAdminState();if(await ensureAdminSession())await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage'||id==='transportSubmitPage'||id==='hwQuoteCustomer'||id==='hwQuoteAdmin'||id==='cashWithdrawalPage'||id==='gcashPage');scrollTo(0,0)}
+async function show(id){const ticket=++navEpoch;if(isOwnerPage(id)){if(!await ensureAdminSession()||ticket!==navEpoch)return false;}if(id!=='checkoutPage'&&activeNavigationPage()==='checkoutPage'){if(!navCanLeave('checkoutPage'))return false;directCheckout=null;navClearDraft('checkoutPage');}closeCatalogDetail();if(id!=='hwQuoteAdmin')window.MAS_HW?.clearAdmin();if(id!=='store')masPromo.resume();['store','sellerListingPage','transportSubmitPage','transportAdminPage','cartPage','wishlistPage','checkoutPage','specialOrderPage','trackPage','posPage','eloadPage','internetPage','reportsPage','fuelPage','fuelAdminPage','admin','adminLoginPage','servicePage','inquiryPage','serviceAdmin','hwQuoteCustomer','hwQuoteAdmin','cashWithdrawalPage','gcashPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='specialOrderPage'&&!soProductId.value){soProductName.readOnly=false;soSku.readOnly=false;soProductName.removeAttribute('readonly');soSku.removeAttribute('readonly');soProductName.placeholder='Type the product or part needed';soSku.placeholder='Optional — enter if known';}if(id==='cartPage'||id==='checkoutPage')updateCart();if(id==='wishlistPage')renderWishlist();if(id==='admin'){if(await refreshAdminState(true)&&ticket===navEpoch&&activeNavigationPage()==='admin')await loadFinance();}if(id==='serviceAdmin'&&await ensureAdminSession()){await loadAdminData()}if(id==='posPage'&&await ensureAdminSession()){await loadPublicData();refreshPOS()}if(id==='eloadPage'){if(await ensureAdminSession())await loadEloadSales();else alert('Admin login is required for Mobile E-Loading.');}if(id==='internetPage'){if(await ensureAdminSession())await loadInternetSales();else alert('Admin login is required for Internet Services.');}if(id==='reportsPage'){if(await ensureAdminSession())await renderReports();else alert('Admin login is required to view reports.')}if(id==='fuelPage')loadUnifiedFuelPrices();if(id==='fuelAdminPage'){if(await ensureAdminSession())await loadIntegratedFuelAdmin();else alert('Admin login is required for Fuel Operations.');}document.querySelector('.inquiry-float')?.classList.toggle('hidden',id==='inquiryPage'||id==='sellerListingPage'||id==='transportSubmitPage'||id==='hwQuoteCustomer'||id==='hwQuoteAdmin'||id==='cashWithdrawalPage'||id==='gcashPage'||id==='adminLoginPage'||isOwnerPage(id));scrollTo(0,0)}
 
 async function saveProduct(){if(!await ensureAdminSession()){alert('Admin login required.');return}let payload={name:pname.value.trim(),sku:sku.value.trim(),brand:brand.value.trim(),category:category.value,cost:+cost.value||0,price:+price.value||0,stock:+stock.value||0,reorder_level:+reorder.value||0,make:compatMake.value.trim(),model:compatModel.value.trim(),year:compatYear.value.trim(),description:desc.value.trim(),image_url:pendingProductImage||'',active:active.checked,featured:featured.checked,new_arrival:newarrival.checked};if(!payload.name||!payload.sku||!payload.price){alert('Product Name, SKU and Selling Price are required.');return}try{let id=editId.value;if(id){let current=adminProducts.find(p=>p.id==id);if(!pendingProductImage&&current)payload.image_url=current.image||'';await tableWrite(`mas_products?id=eq.${encodeURIComponent(id)}`,'PATCH',payload,true)}else await tableWrite('mas_products','POST',payload,true);clearForm();await loadAdminData();alert('Product saved online.')}catch(e){alert('Product could not be saved: '+e.message)}}
 function editProduct(id){let p=adminProducts.find(x=>x.id==id);if(!p)return;editId.value=p.id;pname.value=p.name;sku.value=p.sku;brand.value=p.brand;category.value=p.category;cost.value=p.cost;price.value=p.price;stock.value=p.stock;reorder.value=p.reorder;compatMake.value=p.make;compatModel.value=p.model;compatYear.value=p.year;desc.value=p.desc;active.checked=p.active;featured.checked=p.featured;newarrival.checked=p.newarrival;pendingProductImage=p.image||'';if(p.image){photoPreview.src=p.image;photoPreview.classList.remove('hidden')}else photoPreview.classList.add('hidden');document.getElementById('productFormPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pname.focus(),350)}
