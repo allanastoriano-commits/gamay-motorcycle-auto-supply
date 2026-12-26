@@ -10,11 +10,11 @@ assert(html.includes("openTransportForm('partner',null,'seller')"));assert(html.
 assert(html.includes("navClearDraft('sellerListingPage');b.disabled=false"));assert(html.includes("tableWrite('mas_partner_listings','POST',payload,false,'return=minimal')"));
 assert(html.includes("tableWrite('mas_transport_listings','POST',payload,false,'return=minimal')"));
 assert(hw.includes("window.navClearDraft?.('hwQuoteCustomer')"));assert(hw.includes('canLeaveAdmin,requestBusy:'));
-assert(sw.includes('v1.2.1-universal-home'));assert(sw.includes('hardware-quotations.css?v=1.2.1'));
+assert(sw.includes('v1.2.3-buy-now'));assert(sw.includes('hardware-quotations.css?v=1.2.1'));
 const block=html.slice(html.indexOf('const navDraftPages=new Set();'),html.indexOf('function findCompatible()'));
 let page='store',confirmResponse=true,confirmCount=0,rendered=null,scrollCount=0,alertCount=0,openTransportArgs=null,adminAllow=true,requestBusy=false;
 const inputs=Object.fromEntries(['search','marketKeyword','make','model','year','transportRouteFilter','transportTypeFilter','vehicle','sellerSubmitButton'].map(k=>[k,{value:'old filter',selectedIndex:2,disabled:false}]));
-const ctx={document:{querySelectorAll:()=>[{id:page,classList:{contains:()=>false}}],getElementById:id=>inputs[id],addEventListener(){}},window:{ MAS_HW:{canLeaveAdmin:()=>adminAllow,requestBusy:()=>requestBusy},scrollTo:()=>scrollCount++},confirm:()=>{confirmCount++;return confirmResponse},alert:()=>alertCount++,show:id=>{page=id},renderProducts:f=>{rendered=f},marketCompatibility:true,transportBusy:false,openTransportForm:(...args)=>{openTransportArgs=args}};
+const ctx={document:{querySelectorAll:()=>[{id:page,classList:{contains:()=>false}}],getElementById:id=>inputs[id],addEventListener(){}},window:{ MAS_HW:{canLeaveAdmin:()=>adminAllow,requestBusy:()=>requestBusy},scrollTo:()=>scrollCount++},confirm:()=>{confirmCount++;return confirmResponse},alert:()=>alertCount++,show:id=>{page=id},renderProducts:f=>{rendered=f},marketCompatibility:true,transportBusy:false,checkoutBusy:false,openTransportForm:(...args)=>{openTransportArgs=args}};
 vm.createContext(ctx);vm.runInContext(block,ctx);
 const run=(v)=>vm.runInContext(v,ctx);
 function inputIn(id){ctx.event={target:{matches:()=>true,closest:()=>({id})}};run('recordNavDraft(event)')}
