@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('index.html','utf8');
+const module=source.slice(source.indexOf('const MAS_CASH=(()=>{'),source.indexOf('const masAnnouncement=setupMasAnnouncement();'))+'\n;globalThis.cash=MAS_CASH;';
+const elements=new Map();
+function get(id){if(!elements.has(id))elements.set(id,{value:'',textContent:'',disabled:false,dataset:{},handlers:{},focus(){this.focused=true},addEventListener(evt,fn){this.handlers[evt]=fn}});return elements.get(id)}
+let current='store',allowed=true,auth=true,fail=false;
+let row={availability:'available',accepted_cards:'TEST eligible cards',service_fees:'TEST ₱20',service_hours:'TEST 8 AM–5 PM',service_location:'TEST desk',updated_at:new Date().toISOString()},patches=[],calls=[];
+const context=vm.createContext({document:{getElementById:get,addEventListener(){},hidden:false},Date,setInterval(){},tableGet:async(path,admin)=>{calls.push([path,admin]);if(fail)throw Error('offline');return [row]},tableWrite:async(path,method,payload,admin)=>{assert.equal(method,'PATCH');assert.equal(admin,true);patches.push(payload);row={...row,...payload,updated_at:new Date().toISOString()};return [row]},ensureAdminSession:async()=>auth,show:async id=>{current=id},activeNavigationPage:()=>current,navCanLeave:()=>allowed,navClearDraft(){}});
+vm.runInContext(module,context);
+assert.equal(get('cashAdminFields').disabled,true);
+await context.cash.open();await new Promise(r=>setImmediate(r));
+assert.equal(current,'cashWithdrawalPage');assert.match(get('cashPublicStatus').textContent,/Recently marked available/);assert.equal(get('cashPublicFees').textContent,'TEST ₱20');
+await context.cash.inquire();assert.equal(current,'inquiryPage');assert.match(get('chatInput').value,/RCBC POS cash withdrawal/);assert.equal(get('chatInput').focused,true);
+get('chatInput').value='Existing customer draft';await context.cash.inquire();assert.equal(get('chatInput').value,'Existing customer draft');
+allowed=false;await context.cash.open();assert.equal(current,'inquiryPage');allowed=true;
+row.updated_at='2020-01-01';await context.cash.open();await new Promise(r=>setImmediate(r));assert.match(get('cashPublicStatus').textContent,/Confirm cash availability/);
+fail=true;await context.cash.open();await new Promise(r=>setImmediate(r));assert.match(get('cashPublicFees').textContent,/confirm the applicable fee/);
+fail=false;auth=false;await context.cash.fill();assert.equal(get('cashAdminFields').disabled,true);await get('cashAdminSave').handlers.click();assert.equal(patches.length,0);
+auth=true;await context.cash.fill();assert.equal(get('cashAdminFields').disabled,false);get('cashAdminState').value='paused';get('cashAdminFees').value='TEST confirmed';
+await get('cashAdminSave').handlers.click();assert.equal(patches.length,1);assert.equal(patches[0].service_fees,'TEST confirmed');assert.match(get('cashPublicStatus').textContent,/Temporarily unavailable/);assert.equal(get('cashPublicFees').textContent,'TEST confirmed');
+context.cash.clearAdmin();assert.equal(get('cashAdminFields').disabled,true);assert.equal(get('cashAdminFees').value,'');
+assert.match(source,/id:'__financial__',label:'Financial Services',cats:\[\]/);assert.match(source,/label:'Cash Withdrawal via RCBC POS Terminal',group:'__financial__'/);assert.match(source,/'hwQuoteAdmin','cashWithdrawalPage'\].forEach/);assert.match(source,/id="cashWithdrawalPage"/);assert.match(source,/onclick="goHome\(\)">← Home/);assert.match(source,/onclick="MAS_CASH\.inquire\(\)"/);
+assert.match(fs.readFileSync('service-worker.js','utf8'),/mas_cash_withdrawal_settings/);
+console.log('PASS 12 checks: status fresh/stale/offline; safe inquiry draft; draft preservation; navigation guard; admin authorization, save, cache bypass and logout; search/category integration and Home wiring. No real network requests.');
