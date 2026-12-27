@@ -214,8 +214,11 @@
 .catalog-checkout-warning{color:#a24a1d;font-size:13px;font-weight:700;margin:7px 0 0}
 #checkoutPlaceOrder:disabled{opacity:.5;cursor:not-allowed}
 
-#catalogDetailStatus{color:#11663e;line-height:1.45;font-size:14px}
+#catalogDetailStatus{color:#11663e;line-height:1.35;font-size:14px;font-weight:700;padding:9px 10px;background:#e8f7ed;border-radius:8px;overflow-wrap:anywhere}
 #catalogDetailStatus:empty{display:none}
+#catalogDetailStatus.cart-error{color:#9b351d;background:#fff0e9}
+.catalog-cart-feedback{display:grid;gap:6px}
+.catalog-detail-actions .catalog-view-cart{background:#167345;color:#fff}
 @media(max-width:360px){#products.section{padding:8px 9px}.catalog-copy{padding:8px}.catalog-name{font-size:13px}.catalog-summary{font-size:11px}.catalog-price{font-size:17px}.top .home-search-row .search{font-size:14px}.home-shortcut{padding:8px}}
 
 
@@ -757,9 +760,9 @@ function catalogPartnerCard(p){
 function catalogProductDetail(p){
  const selected=wishlistIds.includes(Number(p.id));
  const inquiry='<button class="product-inquiry-btn" type="button" data-product-id="'+escapeText(p.id)+'" onclick="openProductInquiry(Number(this.dataset.productId))">💬 Ask about this product</button>';
- const actions=p.stock>0?'<div class="catalog-purchase-row"><button class="btn cart-action" type="button" data-product-id="'+escapeText(p.id)+'" onclick="catalogAddToCart(Number(this.dataset.productId))">Add to Cart</button><button class="btn buy-now-action" type="button" data-product-id="'+escapeText(p.id)+'" onclick="catalogBuyNow(Number(this.dataset.productId))">Buy Now</button></div>'+inquiry:inquiry+'<button class="wishlist-btn '+(selected?'selected':'')+'" type="button" data-wishlist-id="'+escapeText(p.id)+'" aria-pressed="'+selected+'" onclick="toggleWishlist(Number(this.dataset.wishlistId))"><span class="heart" aria-hidden="true">'+(selected?'♥':'♡')+'</span><span>'+(selected?'Wishlisted':'Wishlist')+'</span></button><button type="button" class="btn" data-product-id="'+escapeText(p.id)+'" onclick="openSpecialOrder(Number(this.dataset.productId))">Special Order</button>';
+ const actions=p.stock>0?'<div class="catalog-purchase-row"><button class="btn cart-action" type="button" data-product-id="'+escapeText(p.id)+'" onclick="catalogAddToCart(Number(this.dataset.productId))">Add to Cart</button><button class="btn buy-now-action" type="button" data-product-id="'+escapeText(p.id)+'" onclick="catalogBuyNow(Number(this.dataset.productId))">Buy Now</button></div><div class="catalog-cart-feedback" id="catalogCartFeedback"><div id="catalogDetailStatus" role="status" aria-live="polite"></div><button type="button" class="btn catalog-view-cart hidden" id="catalogViewCart" onclick="show(\'cartPage\')">View Cart</button></div>'+inquiry:inquiry+'<button class="wishlist-btn '+(selected?'selected':'')+'" type="button" data-wishlist-id="'+escapeText(p.id)+'" aria-pressed="'+selected+'" onclick="toggleWishlist(Number(this.dataset.wishlistId))"><span class="heart" aria-hidden="true">'+(selected?'♥':'♡')+'</span><span>'+(selected?'Wishlisted':'Wishlist')+'</span></button><button type="button" class="btn" data-product-id="'+escapeText(p.id)+'" onclick="openSpecialOrder(Number(this.dataset.productId))">Special Order</button>';
  const meta=[p.brand,p.sku,p.category].filter(Boolean).join(' • '),fit=[p.make,p.model,p.year].filter(Boolean).join(' ');
- return catalogPhoto(p.image,p.name,true)+'<div class="catalog-detail-copy"><h2 id="catalogDetailName">'+escapeText(p.name)+'</h2><div class="catalog-price">'+escapeText(money(p.price))+'</div><div class="catalog-stock'+(p.stock>0?'':' unavailable')+'">'+(p.stock>0?'Available: '+Number(p.stock):'Out of Stock')+'</div>'+(meta?'<div class="catalog-detail-meta">'+escapeText(meta)+'</div>':'')+(fit?'<div class="catalog-detail-meta">Fits: '+escapeText(fit)+'</div>':'')+(p.desc?'<p class="catalog-detail-description">'+escapeText(p.desc)+'</p>':'')+'<div class="catalog-detail-actions">'+actions+'</div><div id="catalogDetailStatus" role="status" aria-live="polite"></div></div>';
+ return catalogPhoto(p.image,p.name,true)+'<div class="catalog-detail-copy"><h2 id="catalogDetailName">'+escapeText(p.name)+'</h2><div class="catalog-price">'+escapeText(money(p.price))+'</div><div class="catalog-stock'+(p.stock>0?'':' unavailable')+'">'+(p.stock>0?'Available: '+Number(p.stock):'Out of Stock')+'</div>'+(meta?'<div class="catalog-detail-meta">'+escapeText(meta)+'</div>':'')+(fit?'<div class="catalog-detail-meta">Fits: '+escapeText(fit)+'</div>':'')+(p.desc?'<p class="catalog-detail-description">'+escapeText(p.desc)+'</p>':'')+'<div class="catalog-detail-actions">'+actions+'</div></div>';
 }
 function catalogPartnerDetail(p){
  let phone=String(p.seller_phone||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='63'+phone.slice(1);else if(phone.startsWith('9'))phone='63'+phone;
@@ -781,11 +784,17 @@ function closeCatalogDetail(){
  if(dialog?.open)dialog.close();
 }
 function catalogAddToCart(id){
- const before=cart.find(p=>p.id==id)?.qty||0;
- addCart(id);
- const after=cart.find(p=>p.id==id)?.qty||0;
+ const result=addCart(id,true);
  const status=document.getElementById('catalogDetailStatus');
- if(status)status.textContent=after>before?'Added to cart ('+after+' in cart).':'';
+ const view=document.getElementById('catalogViewCart');
+ const count=cart.reduce((sum,item)=>sum+Number(item.qty||0),0);
+ if(status){
+  status.textContent=result.ok?'✓ Added to cart — '+result.qty+' of this product.':result.message;
+  status.classList.toggle('cart-error',!result.ok);
+ }
+ if(view){view.textContent='View Cart ('+count+')';view.classList.toggle('hidden',count===0);}
+ if(result.ok){const btn=document.querySelector('#catalogDetail .cart-action');if(btn)btn.textContent='Add Another';}
+ document.getElementById('catalogCartFeedback')?.scrollIntoView({block:'nearest',behavior:'auto'});
 }
 
 function catalogBuyNow(id){
@@ -928,12 +937,25 @@ function backToCategories(){return goHome()}
 function openSellerTransport(){if(!navCanLeave('sellerListingPage'))return;openTransportForm('partner',null,'seller')}
 
 function findCompatible(){if(!make.value.trim()&&!model.value.trim()&&!year.value.trim()){alert('Enter at least one vehicle detail to find compatible parts.');return}marketCompatibility=true;search.value='';renderProducts('__vehicle__');scrollToStoreSection('products')}
-function addCart(id){let av=availableStock(id),x=cart.find(i=>i.id==id),next=x?x.qty+1:1;if(av<1){alert('This product is currently out of stock.');return}if(next>av){alert('Only '+av+' piece(s) are currently available.');return}if(x)x.qty=next;else cart.push({id,qty:1});persistCart();updateCart()}
+function addCart(id,quiet=false){
+ const fail=message=>{if(!quiet)alert(message);return {ok:false,message}};
+ const product=products.find(p=>p.id==id&&p.active);
+ const av=product?availableStock(id):0;
+ const existing=cart.find(i=>i.id==id);
+ const qty=(existing?Number(existing.qty)||0:0)+1;
+ if(av<1)return fail('This product is currently out of stock.');
+ if(qty>av)return fail('Only '+av+' piece(s) are currently available.');
+ const previous=cart;
+ cart=existing?cart.map(item=>item.id==id?{...item,qty}:item):[...cart,{id:Number(id),qty}];
+ try{persistCart()}catch(error){cart=previous;console.error('Cart storage failed',error);return fail('Unable to save your cart on this device. Please retry or use Buy Now.')}
+ try{updateCart()}catch(error){console.error('Cart display update failed',error)}
+ return {ok:true,qty};
+}
 function updateCart(){
  if(publicProductsLoaded){const oldLength=cart.length;cart=cart.filter(i=>products.some(p=>p.id==i.id));if(cart.length!==oldLength)persistCart();}
- cartCount.textContent=cart.reduce((a,b)=>a+Number(b.qty||0),0);
+ document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+Number(b.qty||0),0);
  let total=0;
- cartLines.innerHTML=!publicProductsLoaded?'<p>Loading your cart…</p>':cart.map(i=>{let p=products.find(x=>x.id==i.id);if(!p)return'';total+=p.price*i.qty;return `<div class='cartline'><span>${escapeText(p.name)}<br><small>${money(p.price)} each</small></span><span><button onclick='changeQty(${p.id},-1)'>−</button> <b>${i.qty}</b> <button onclick='changeQty(${p.id},1)'>+</button> <button onclick='removeCart(${p.id})'>Remove</button><br><b>${money(p.price*i.qty)}</b></span></div>`}).join('')||'<p>Your cart is empty.</p>';
+ document.getElementById('cartLines').innerHTML=!publicProductsLoaded?'<p>Loading your cart…</p>':cart.map(i=>{let p=products.find(x=>x.id==i.id);if(!p)return'';total+=p.price*i.qty;return `<div class='cartline'><span>${escapeText(p.name)}<br><small>${money(p.price)} each</small></span><span><button onclick='changeQty(${p.id},-1)'>−</button> <b>${i.qty}</b> <button onclick='changeQty(${p.id},1)'>+</button> <button onclick='removeCart(${p.id})'>Remove</button><br><b>${money(p.price*i.qty)}</b></span></div>`}).join('')||'<p>Your cart is empty.</p>';
  document.getElementById('total').textContent='Total: '+money(total);
  renderCheckoutReview();
 }
