@@ -1,4 +1,4 @@
-const CACHE='gamay-sales-catalog-priority-20261227';
+const CACHE='gamay-sales-catalog-other-20261227';
 const SHELL=['./','./index.html','./manifest.json','./admin-manifest.json','./gamay-sales-services-logo.webp','./icon-192.png','./icon-512.png','./hardware-quotations.js','./hardware-quotations.css?v=1.2.1'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
