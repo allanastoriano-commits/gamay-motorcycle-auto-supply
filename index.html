@@ -668,6 +668,7 @@ const MARKET_GROUPS=[
  {id:'__financial__',label:'Financial Services',cats:[]},
  {id:'Foods & Beverages',label:'Foods & Beverages',cats:['Foods & Beverages']},
  {id:'Groceries',label:'Groceries',cats:['Groceries']},
+ {id:'Other Products',label:'Other Products',cats:['Other Products']},
  {id:'__hardware__',label:'Hardware & Construction Supplies (Available on Order)',cats:[]},
  {id:'__construction__',label:'Construction & Repair Services (By Contract)',cats:[]},
  {id:'__fuel__',label:'Fuel',cats:[]},
@@ -702,10 +703,10 @@ function syncMarketControls(filter){const sel=document.getElementById('marketCat
 function syncMarketplaceSearch(input){marketCompatibility=false;const q=input.value;const header=document.getElementById('search'),keyword=document.getElementById('marketKeyword');if(header.value!==q)header.value=q;if(keyword.value!==q)keyword.value=q;renderProducts(activeStoreCategory);if(q.trim()&&!activeStoreCategory&&transportLoadState==='idle')void loadTransportPublic()}
 function marketCategoryChanged(){marketCompatibility=false;const c=document.getElementById('marketCategory').value;renderProducts(c);if(c===TRANSPORT_CATEGORY||(!c&&marketQuery()))void loadTransportPublic()}
 function submitMarketplaceSearch(){const page=activeNavigationPage();if(page!=='store'&&!navCanLeave(page))return;if(page!=='store')navClearDraft(page);const filter=document.getElementById('marketCategory').value;show('store');marketCompatibility=false;renderProducts(filter);if(filter===TRANSPORT_CATEGORY||(!filter&&marketQuery()&&transportLoadState!=='ready'))void loadTransportPublic();const target=document.getElementById('productGrid').classList.contains('hidden')&&!document.getElementById('marketQuickSection').classList.contains('hidden')?'marketQuickSection':'products';scrollToStoreSection(target)}
-function marketStockCategoryMatches(filter,p){if(marketCategoryMatches(filter,p.category))return true;const name=String(p.name||p.item_name||'');const isInk=/\b(?:ink|toner|cartridge)s?\b/i.test(name);return p.category==='School & Office Supplies'&&isInk&&(filter==='__computer__'||filter==='Ink, Toner & Cartridges')}
-function marketProductVisible(p,filter,q){if(!p.active||!marketStockCategoryMatches(filter,p)||!marketMatches(q,[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year,p.desc]))return false;if(!marketCompatibility)return true;const m=document.getElementById('make').value.trim(),model=document.getElementById('model').value.trim(),year=document.getElementById('year').value.trim(),v=document.getElementById('vehicle').value;return (!m||marketMatches(m,[p.make]))&&(!model||marketMatches(model,[p.model]))&&(!year||marketMatches(year,[p.year]))&&!(v==='Motorcycle'&&p.category==='Auto Parts')&&!(v==='Car/Truck'&&p.category==='Motorcycle Parts')}
+function marketStockCategoryMatches(filter,p){if(!filter)return true;const display=catalogDisplayCategory(p);if(filter==='Other Products')return display==='Other Products';if(display==='Other Products')return false;if(marketCategoryMatches(filter,p.category))return true;const name=String(p.name||p.item_name||'');const isInk=/\b(?:ink|toner|cartridge)s?\b/i.test(name);return p.category==='School & Office Supplies'&&isInk&&(filter==='__computer__'||filter==='Ink, Toner & Cartridges')}
+function marketProductVisible(p,filter,q){if(!p.active||!marketStockCategoryMatches(filter,p)||!marketMatches(q,[p.name,p.sku,p.brand,p.category,p.make,p.model,p.year,p.desc,catalogDisplayCategory(p)]))return false;if(!marketCompatibility)return true;const m=document.getElementById('make').value.trim(),model=document.getElementById('model').value.trim(),year=document.getElementById('year').value.trim(),v=document.getElementById('vehicle').value;return (!m||marketMatches(m,[p.make]))&&(!model||marketMatches(model,[p.model]))&&(!year||marketMatches(year,[p.year]))&&!(v==='Motorcycle'&&p.category==='Auto Parts')&&!(v==='Car/Truck'&&p.category==='Motorcycle Parts')}
 function marketServiceVisible(s,filter,q){const type=String(s.type||'');const relevant=!filter||(filter==='__printing__'&&type==='Printing & Document Service')||(filter==='__computer__'&&/Computer|Printer/.test(type))||(filter==='__repair__'&&/Repair|Maintenance|Vulcanizing/.test(type))||(filter==='__vehicle__'&&/Motorcycle|Vulcanizing/.test(type))||(filter==='__connect__'&&/Internet|E-?Load/i.test(type));return !marketCompatibility&&relevant&&marketMatches(q,[s.name,s.type,s.desc,s.time])}
-function marketPartnerVisible(p,filter,q){return marketStockCategoryMatches(filter,p)&&marketMatches(q,[p.item_name,p.brand,p.category,p.description,p.compatibility,p.seller_name])&&(!marketCompatibility||(marketMatches([document.getElementById('make').value,document.getElementById('model').value,document.getElementById('year').value].join(' '),[p.compatibility])&&!(document.getElementById('vehicle').value==='Motorcycle'&&p.category==='Auto Parts')&&!(document.getElementById('vehicle').value==='Car/Truck'&&p.category==='Motorcycle Parts')))}
+function marketPartnerVisible(p,filter,q){return marketStockCategoryMatches(filter,p)&&marketMatches(q,[p.item_name,p.brand,p.category,p.description,p.compatibility,p.seller_name,catalogDisplayCategory(p)])&&(!marketCompatibility||(marketMatches([document.getElementById('make').value,document.getElementById('model').value,document.getElementById('year').value].join(' '),[p.compatibility])&&!(document.getElementById('vehicle').value==='Motorcycle'&&p.category==='Auto Parts')&&!(document.getElementById('vehicle').value==='Car/Truck'&&p.category==='Motorcycle Parts')))}
 function marketTransportVisible(p,q){return marketMatches(q,[p.service_type,p.origin,p.destination,p.operator_name,p.vehicle,p.notes,'travel transport',p.service_type==='Special Trip'?'trip charter':'cargo delivery'])}
 function openMarketInquiry(label){show('inquiryPage');document.getElementById('chatInput').value='I would like to inquire about '+label+'.';document.getElementById('chatInput').focus()}
 function renderMarketQuick(filter,q){const home=!filter&&!q&&!marketCompatibility;document.getElementById('dashboardCategories').classList.toggle('hidden',!home);const links=marketQuickLinks.filter(x=>!marketCompatibility&&(!filter||x.group===filter)&&marketMatches(q,[x.label,x.words]));document.getElementById('marketQuickSection').classList.toggle('hidden',home||!links.length);document.getElementById('marketQuickGrid').innerHTML=links.map(x=>x.url?`<a class='cat' href='${x.url}' target='_blank' rel='noopener noreferrer'><img src='https://allanastoriano-commits.github.io/padara-ket/icon-192.png' alt=''>${x.label}</a>`:`<button class='cat' type='button' onclick="${x.action}"><span aria-hidden='true'>${x.icon}</span>${x.label}</button>`).join('')}
@@ -713,25 +714,30 @@ function openDashboardCategory(filter){marketCompatibility=false;document.getEle
 function openAllServices(){marketCompatibility=false;document.getElementById('search').value='';show('store');renderProducts();scrollToStoreSection('services')}
 
 // Group displayed cards using the existing inventory categories; no data changes.
+// Product-display grouping only; preserve saved inventory classifications.
+const CATALOG_DISPLAY_ORDER=['School & Office Supplies','Computer & Printer Supplies','Motorcycle & Auto Parts','Foods & Beverages','Groceries','Other Products'];
+function catalogDisplayCategory(p){
+ const raw=String(p.category??'').trim();
+ const category=raw.toLowerCase()==='beverages'?'Foods & Beverages':(categories.find(c=>c.toLowerCase()===raw.toLowerCase())||raw);
+ const name=String(p.name||p.item_name||'');
+ const description=String(p.desc||p.description||'');
+ // Legacy gasoline container was recorded in Storage, Cables & Peripherals.
+ // Treat clearly identified fuel containers as miscellaneous without editing their data.
+ if(/\bplastic\s+container\b/i.test(name)&&/\b(?:gasoline|fuel|petrol)\b/i.test(name+' '+description))return 'Other Products';
+ if(marketCategoryMatches('__computer__',category)||(category==='School & Office Supplies'&&/\b(?:ink|toner|cartridge)s?\b/i.test(name)))return 'Computer & Printer Supplies';
+ if(marketCategoryMatches('__school__',category))return 'School & Office Supplies';
+ if(marketCategoryMatches('__vehicle__',category))return 'Motorcycle & Auto Parts';
+ if(category==='Foods & Beverages'||category==='Groceries')return category;
+ return 'Other Products';
+}
 function groupedCatalogCards(rows,card){
  const groups=new Map();
- // Use the same broad product categories as the existing marketplace.
- const preferred=[
-  ['__school__','School & Office Supplies'],
-  ['__computer__','Computer & Printer Supplies'],
-  ['__vehicle__','Motorcycle & Auto Parts']
- ];
- const order=new Map([...preferred.map(([,label])=>label),...categories.filter(c=>!preferred.some(([id])=>marketCategoryMatches(id,c)))].map((label,i)=>[label,i]));
  for(const p of rows){
-  const raw=String(p.category??'').trim();
-  const category=raw==='Beverages'?'Foods & Beverages':(categories.find(c=>c.toLowerCase()===raw.toLowerCase())||raw||'Other Products');
-  // Existing cross-category ink matching is display-only; keep each product once.
-  const isComputer=marketStockCategoryMatches('__computer__',{...p,category});
-  const group=isComputer?preferred[1][1]:(preferred.find(([id])=>marketCategoryMatches(id,category))?.[1]||category);
+  const group=catalogDisplayCategory(p);
   if(!groups.has(group))groups.set(group,[]);
   groups.get(group).push(p);
  }
- return [...groups].sort(([a],[b])=>(order.get(a)??order.size)-(order.get(b)??order.size)||a.localeCompare(b)).map(([name,items])=>'<h3 class="catalog-category-title">'+escapeText(name)+'</h3>'+items.map(card).join('')).join('');
+ return CATALOG_DISPLAY_ORDER.filter(name=>groups.has(name)).map(name=>'<h3 class="catalog-category-title">'+escapeText(name)+'</h3>'+groups.get(name).map(card).join('')).join('');
 }
 
 // Compact catalog cards and expanded product details use existing live product records.
