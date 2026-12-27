@@ -42,7 +42,11 @@
   .finance-card-grid{grid-template-columns:1fr}
 }
 
-[data-owner-install][hidden],[data-owner-install] button[hidden]{display:none!important}
+[data-owner-install][hidden],[data-owner-install] button[hidden],#ownerPasskeySignIn[hidden],#ownerPasskeySettings[hidden]{display:none!important}
+#ownerPasskeySignIn{width:100%;margin:10px 0 0;background:#153653;min-height:44px}
+#ownerPasskeySettings{border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px}
+#ownerPasskeySettings .smallbtn{min-height:44px}
+#ownerPasskeySetupStatus{font-size:13px;line-height:1.45;color:#475569}
 </style>
 <!-- Finance clean/stability build v1.5.3: 2026-10-04 -->
 
@@ -411,9 +415,9 @@
 <label>Findings / Work Performed<textarea id='txNotes'></textarea></label><button class='btn' onclick='recordServiceTransaction()'>RECORD COMPLETED SERVICE</button></div>
 <br><div class='panel'><h3>Service Transaction History</h3><div id='serviceHistory'></div></div>
 </main>
-<main id='adminLoginPage' class='section hidden'><div id='adminLoginPanel' class='panel' style='max-width:460px;margin:auto'><div class='page-heading'><h2>Owner Sign In</h2><button type='button' class='home-shortcut' onclick='goHome()'>← Home</button></div><p>Sign in with your authorized store account.</p><form id='ownerLoginForm' onsubmit='event.preventDefault();adminLogin()'><label>Email<input id='masAdminEmail' type='email' autocomplete='username' required></label><label>Password<input id='masAdminPassword' type='password' autocomplete='current-password' required></label><button type='submit' id='ownerLoginButton' class='btn'>SIGN IN</button></form><p id='ownerLoginStatus' role='status' aria-live='polite'></p><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div></main>
+<main id='adminLoginPage' class='section hidden'><div id='adminLoginPanel' class='panel' style='max-width:460px;margin:auto'><div class='page-heading'><h2>Owner Sign In</h2><button type='button' class='home-shortcut' onclick='goHome()'>← Home</button></div><p>Sign in with your authorized store account.</p><form id='ownerLoginForm' onsubmit='event.preventDefault();adminLogin()'><label>Email<input id='masAdminEmail' type='email' autocomplete='username' required></label><label>Password<input id='masAdminPassword' type='password' autocomplete='current-password' required></label><button type='submit' id='ownerLoginButton' class='btn'>SIGN IN</button></form><button id='ownerPasskeySignIn' type='button' class='btn' hidden onclick='ownerPasskeyLogin()'>SIGN IN WITH FINGERPRINT / PASSKEY</button><p id='ownerLoginStatus' role='status' aria-live='polite'></p><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div></main>
 <main id='admin' class='section hidden'><div class='adminbar'><h2>Admin • Products & Inventory</h2><span class='badge'>Online Administration</span></div>
-<div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div>
+<div id='adminSessionPanel' class='panel hidden' style='margin-top:10px'><b id='adminSessionText'>Admin session active</b> <button class='smallbtn danger' onclick='adminLogout()'>LOGOUT</button><div id='ownerPasskeySettings' hidden><b>Owner quick login (pilot)</b><p style='font-size:13px;line-height:1.4;margin:6px 0'>Set up a passkey using your phone's fingerprint or screen lock. Your existing email and password will still work. Set up after signing in with your password.</p><button type='button' id='ownerPasskeySetup' class='smallbtn' onclick='ownerPasskeyEnroll()'>SET UP FINGERPRINT / PASSKEY</button><p id='ownerPasskeySetupStatus' role='status' aria-live='polite'></p></div><div data-owner-install hidden style="border-top:1px solid #dce2e7;margin-top:14px;padding-top:12px"><b>Gamay Admin app</b><p style="font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0">Add a separate icon for your owner dashboard. In Chrome or Edge, use the browser menu to install the app or create a home-screen shortcut to this page if the customer app is already installed.</p><button type="button" class="smallbtn" hidden onclick="GamayAdminInstall.install()">INSTALL GAMAY ADMIN</button></div></div>
 <div id='adminProtected' class='hidden'><div class='panel' style='margin:10px 0'><div class='adminbar'><div><h3 style='margin:0 0 4px'>Hardware &amp; Construction</h3><small>Order-based requests, quotations and authorized orders</small></div><button class='btn' type='button' onclick='MAS_HW.openAdmin()'>QUOTATION MANAGER</button></div></div>
 <div class="panel cash-admin" style="margin:10px 0"><h3>Cash Withdrawal Service</h3><p class="cash-note">Update public information only. Never enter cash balances, account details, or client information.</p><button type="button" class="smallbtn" id="cashAdminReload">Refresh settings</button>
 <fieldset id="cashAdminFields" disabled><label>Service availability<select id="cashAdminState"><option value="confirm">Confirm before visiting</option><option value="available">Available (expires after 4 hours)</option><option value="paused">Temporarily unavailable</option></select></label>
@@ -527,6 +531,10 @@ let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
 let directCheckout=null,checkoutBusy=false,publicProductsLoaded=false;
 let wishlistIds=JSON.parse(localStorage.getItem(WISHLIST_KEY)||'[]').map(Number);
 let adminSession=null,adminVerified=false,adminAuthEpoch=0,adminRefreshPromise=null,ownerLoginBusy=false,navEpoch=0;
+// Passkey pilot: no password retention or persistent SDK session. Existing owner checks remain authoritative.
+let ownerPasskeySDKPromise=null,ownerPasskeyAbort=null,ownerPasskeyBusy=false,ownerPasswordLoginAt=0;
+// Pilot is opt-in and locked to a separately configured test project. Never activate it on the shared live project.
+const OWNER_PASSKEY_PILOT_PROJECT_URL='';
 try{localStorage.removeItem(SESSION_KEY);adminSession=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch(e){adminSession=null}
 let pendingProductImage='';
 let unifiedFuelPrices={Regular:null,Premium:null,Diesel:null};
@@ -550,10 +558,11 @@ function publicShopUrl(){const url=new URL(location.href);url.searchParams.delet
 function ownerChrome(ok){
  const nav=document.getElementById('ownerAdminNav');nav.hidden=!ok;nav.classList.toggle('hidden',!ok);
  adminSessionPanel.classList.toggle('hidden',!ok);adminProtected.classList.toggle('hidden',!ok);
+ renderOwnerPasskeyControls(ok);
 }
 function persistOwnerSession(){try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(adminSession))}catch(e){/* authenticated in this tab only */}}
 function clearOwnerSession(){
- ++adminAuthEpoch;adminSession=null;adminVerified=false;adminRefreshPromise=null;ownerChrome(false);
+ ++adminAuthEpoch;ownerPasswordLoginAt=0;ownerPasskeyAbort?.abort();ownerPasskeyAbort=null;adminSession=null;adminVerified=false;adminRefreshPromise=null;ownerChrome(false);
  try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}catch(e){}
 }
 function denyOwner(){
@@ -592,7 +601,7 @@ async function adminLogin(){
  if(ownerLoginBusy||activeNavigationPage()!=='adminLoginPage')return;
  const email=masAdminEmail.value.trim(),password=masAdminPassword.value,status=document.getElementById('ownerLoginStatus'),button=document.getElementById('ownerLoginButton');
  if(!email||!password){status.textContent='Enter your authorized email and password.';return}
- clearOwnerSession();const attempt=adminAuthEpoch;ownerLoginBusy=true;button.disabled=true;masAdminPassword.value='';status.textContent='Verifying owner account…';
+ clearOwnerSession();const attempt=adminAuthEpoch;ownerLoginBusy=true;button.disabled=true;renderOwnerPasskeyControls(false);masAdminPassword.value='';status.textContent='Verifying owner account…';
  try{
    const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store'});
    const d=await parseResponse(r);
@@ -602,10 +611,10 @@ async function adminLogin(){
      if(attempt===adminAuthEpoch){clearOwnerSession();status.textContent='Sign-in denied. Only the registered store owner can enter administration.'}return
    }
    if(attempt!==adminAuthEpoch||activeNavigationPage()!=='adminLoginPage'){if(attempt===adminAuthEpoch)clearOwnerSession();return}
-   persistOwnerSession();navClearDraft('adminLoginPage');status.textContent='';
+   ownerPasswordLoginAt=Date.now();persistOwnerSession();navClearDraft('adminLoginPage');status.textContent='';
    await show('admin');
  }catch(e){if(attempt===adminAuthEpoch){clearOwnerSession();status.textContent='Sign-in failed. Check your credentials and connection, then try again.'}}
- finally{ownerLoginBusy=false;button.disabled=false}
+ finally{ownerLoginBusy=false;button.disabled=false;renderOwnerPasskeyControls()}
 }
 function adminLogout(showMsg=true){
  const token=adminSession?.access_token;clearOwnerSession();MAS_CASH.clearAdmin();MAS_GCASH.clearAdmin();window.MAS_HW?.clearAdmin();
@@ -623,11 +632,104 @@ async function refreshAdminState(load=false){
 }
 async function initOwnerEntry(){
  if(ownerEntryRequested()){
+   renderOwnerPasskeyControls(false);
    await show('adminLoginPage');
    if(await refreshAdminState(false)&&activeNavigationPage()==='adminLoginPage')await show('admin');
  }else if(adminSession?.access_token)void refreshAdminState(false);
 }
 function checkOwnerAccess(){if(adminSession?.access_token&&isOwnerPage(activeNavigationPage()))void ensureAdminSession()}
+
+// Official Supabase Auth passkeys, experimental in SDK 2.105.0. Only the owner entry can show these controls.
+function ownerPasskeyAvailable(){
+ return !!OWNER_PASSKEY_PILOT_PROJECT_URL&&SB_URL===OWNER_PASSKEY_PILOT_PROJECT_URL&&ownerEntryRequested()&&window.isSecureContext===true&&typeof window.PublicKeyCredential==='function'&&typeof navigator.credentials?.get==='function'&&typeof navigator.credentials?.create==='function';
+}
+function renderOwnerPasskeyControls(ok=adminVerified){
+ const supported=ownerPasskeyAvailable(),login=document.getElementById('ownerPasskeySignIn'),settings=document.getElementById('ownerPasskeySettings'),setup=document.getElementById('ownerPasskeySetup');
+ if(login){login.hidden=!supported;login.disabled=ownerLoginBusy}
+ if(settings)settings.hidden=!supported||!ok;
+ if(setup)setup.disabled=ownerPasskeyBusy;
+}
+function loadOwnerPasskeySDK(){
+ if(!ownerPasskeySDKPromise){
+  ownerPasskeySDKPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='./vendor/supabase-2.105.0.js';
+   script.integrity='sha384-OMZvx3Vy2g+m2/bV7wq4vKCSjS3P2+OVcOXSaqWaoK3ZoSAHaje1LSM9FK4MNk2J';script.crossOrigin='anonymous';
+   script.onload=()=>typeof window.supabase?.createClient==='function'?resolve(window.supabase.createClient):reject(new Error('Passkey SDK unavailable.'));
+   script.onerror=()=>{script.remove();reject(new Error('Passkey SDK unavailable.'));};document.head.appendChild(script);
+  }).catch(error=>{ownerPasskeySDKPromise=null;throw error});
+ }
+ return ownerPasskeySDKPromise;
+}
+async function ownerPasskeyClient(){
+ const createClient=await loadOwnerPasskeySDK();
+ return createClient(SB_URL,SB_KEY,{auth:{experimental:{passkey:true},persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'gamay-owner-passkey-pilot-memory'},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}});
+}
+function ownerPasskeyMessage(error){
+ if(error?.code==='passkey_disabled')return 'Passkey sign-in is not enabled on this server yet. Use your email and password.';
+ if(error?.name==='AbortError'||error?.name==='NotAllowedError'||error?.code==='ERROR_CEREMONY_ABORTED')return 'Passkey sign-in was cancelled. You can also use your email and password.';
+ return 'Passkey could not be verified. Try again or use your existing email and password.';
+}
+function revokeUnusedPasskeySession(session){
+ if(session?.access_token)void fetch(SB_URL+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token},cache:'no-store',keepalive:true}).catch(()=>{});
+}
+async function ownerPasskeyLogin(){
+ if(!ownerPasskeyAvailable()||ownerLoginBusy||activeNavigationPage()!=='adminLoginPage')return;
+ const status=document.getElementById('ownerLoginStatus'),passwordButton=document.getElementById('ownerLoginButton');
+ clearOwnerSession();const attempt=adminAuthEpoch,controller=new AbortController();ownerPasskeyAbort=controller;
+ ownerLoginBusy=true;passwordButton.disabled=true;renderOwnerPasskeyControls(false);status.textContent='Waiting for secure passkey verification…';masAdminPassword.value='';
+ let resultSession=null,accepted=false;
+ const current=()=>attempt===adminAuthEpoch&&activeNavigationPage()==='adminLoginPage'&&ownerEntryRequested()&&!controller.signal.aborted;
+ try{
+  const client=await ownerPasskeyClient();
+  if(!current())return;
+  const {data,error}=await client.auth.signInWithPasskey({options:{signal:controller.signal}});
+  resultSession=data?.session;
+  if(!current())return;
+  if(error)throw error;
+  if(!resultSession?.access_token||!resultSession?.refresh_token||!resultSession?.user?.id)throw new Error('No authenticated session.');
+  adminSession=resultSession;
+  if(!await ensureAdminSession()){
+   if(current()){clearOwnerSession();status.textContent='Sign-in denied. Only the authorized store owner can enter administration.'}
+   return;
+  }
+  if(!current()){if(attempt===adminAuthEpoch)clearOwnerSession();return}
+  persistOwnerSession();accepted=true;navClearDraft('adminLoginPage');status.textContent='';await show('admin');
+ }catch(error){
+  if(current()){clearOwnerSession();status.textContent=ownerPasskeyMessage(error)}
+ }finally{
+  if(resultSession&&!accepted)revokeUnusedPasskeySession(resultSession);
+  if(ownerPasskeyAbort===controller)ownerPasskeyAbort=null;
+  ownerLoginBusy=false;passwordButton.disabled=false;renderOwnerPasskeyControls();
+ }
+}
+async function ownerPasskeyEnroll(){
+ if(!ownerPasskeyAvailable()||ownerPasskeyBusy||activeNavigationPage()!=='admin')return;
+ const status=document.getElementById('ownerPasskeySetupStatus');
+ // Require a recent password sign-in in this running app; a reopened/passkey session cannot enroll another passkey here.
+ if(!ownerPasswordLoginAt||Date.now()-ownerPasswordLoginAt>5*60*1000){status.textContent='For security, sign out and sign in with your existing password before setting up a passkey.';return}
+ const epoch=adminAuthEpoch,controller=new AbortController();ownerPasskeyAbort=controller;ownerPasskeyBusy=true;renderOwnerPasskeyControls();
+ const pageCurrent=()=>epoch===adminAuthEpoch&&activeNavigationPage()==='admin'&&ownerEntryRequested()&&!controller.signal.aborted;
+ let original=null;
+ const current=()=>pageCurrent()&&adminVerified&&!!original&&adminSession?.access_token===original.access_token;
+ try{
+  if(!await ensureAdminSession()||!pageCurrent())return;
+  if(!ownerPasswordLoginAt||Date.now()-ownerPasswordLoginAt>5*60*1000)return;
+  original=adminSession;
+  // Avoid rotating the app session in a second client. An enrollment ceremony can last up to five minutes.
+  if(Number(original.expires_at||0)-Date.now()/1000<6*60){status.textContent='Your session is too close to expiration. Sign out and sign in with your password, then try again.';return}
+  status.textContent='Follow your phone’s secure passkey prompt…';
+  const client=await ownerPasskeyClient();if(!current())return;
+  const restored=await client.auth.setSession({access_token:original.access_token,refresh_token:original.refresh_token});
+  if(!current())return;
+  if(restored.error)throw restored.error;
+  if(restored.data?.session?.access_token!==original.access_token||restored.data?.session?.refresh_token!==original.refresh_token||restored.data?.user?.id!==original.user.id)throw new Error('Session changed.');
+  const result=await client.auth.registerPasskey({options:{signal:controller.signal}});
+  if(!current())return;
+  if(result.error||!result.data?.id)throw result.error||new Error('No registration confirmation.');
+  status.textContent='Passkey registered. Your existing email and password remain available. Sign out and test the passkey sign-in.';
+ }catch(error){if(pageCurrent())status.textContent=ownerPasskeyMessage(error)}
+ finally{if(ownerPasskeyAbort===controller)ownerPasskeyAbort=null;ownerPasskeyBusy=false;renderOwnerPasskeyControls()}
+}
 
 function mapPublicProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,price:Number(p.price),stock:Number(p.available_stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:true,featured:!!p.featured,newarrival:!!p.new_arrival}}
 function mapAdminProduct(p){return {id:Number(p.id),name:p.name,sku:p.sku,brand:p.brand,category:p.category==='Beverages'?'Foods & Beverages':p.category,cost:Number(p.cost),price:Number(p.price),stock:Number(p.stock),reorder:Number(p.reorder_level),make:p.make||'',model:p.model||'',year:p.year||'',desc:p.description||'',image:p.image_url||'',active:!!p.active,featured:!!p.featured,newarrival:!!p.new_arrival}}
