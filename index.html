@@ -715,14 +715,23 @@ function openAllServices(){marketCompatibility=false;document.getElementById('se
 // Group displayed cards using the existing inventory categories; no data changes.
 function groupedCatalogCards(rows,card){
  const groups=new Map();
+ // Use the same broad product categories as the existing marketplace.
+ const preferred=[
+  ['__school__','School & Office Supplies'],
+  ['__computer__','Computer & Printer Supplies'],
+  ['__vehicle__','Motorcycle & Auto Parts']
+ ];
+ const order=new Map([...preferred.map(([,label])=>label),...categories.filter(c=>!preferred.some(([id])=>marketCategoryMatches(id,c)))].map((label,i)=>[label,i]));
  for(const p of rows){
   const raw=String(p.category??'').trim();
   const category=raw==='Beverages'?'Foods & Beverages':(categories.find(c=>c.toLowerCase()===raw.toLowerCase())||raw||'Other Products');
-  if(!groups.has(category))groups.set(category,[]);
-  groups.get(category).push(p);
+  // Existing cross-category ink matching is display-only; keep each product once.
+  const isComputer=marketStockCategoryMatches('__computer__',{...p,category});
+  const group=isComputer?preferred[1][1]:(preferred.find(([id])=>marketCategoryMatches(id,category))?.[1]||category);
+  if(!groups.has(group))groups.set(group,[]);
+  groups.get(group).push(p);
  }
- const order=new Map(categories.map((c,i)=>[c,i]));
- return [...groups].sort(([a],[b])=>(order.get(a)??categories.length)-(order.get(b)??categories.length)||a.localeCompare(b)).map(([name,items])=>'<h3 class="catalog-category-title">'+escapeText(name)+'</h3>'+items.map(card).join('')).join('');
+ return [...groups].sort(([a],[b])=>(order.get(a)??order.size)-(order.get(b)??order.size)||a.localeCompare(b)).map(([name,items])=>'<h3 class="catalog-category-title">'+escapeText(name)+'</h3>'+items.map(card).join('')).join('');
 }
 
 // Compact catalog cards and expanded product details use existing live product records.
