@@ -1,0 +1,11 @@
+{
+  "name": "gamay-owner-passkey-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@supabase/supabase-js": "2.105.0"
+  },
+  "scripts": {
+    "test:owner": "node owner-admin-access.test.mjs && node owner-admin-install.test.mjs && node owner-passkey-pilot.test.mjs"
+  }
+}
