@@ -5,10 +5,10 @@ const primary=fs.readFileSync(path.join(root,'school-procurement.html'),'utf8');
 const pilot=fs.readFileSync(path.join(root,'school-procurement-billing-pilot.html'),'utf8');
 test('regular and original billing-pilot URLs use identical synchronized source',()=>{
  assert.equal(primary,pilot);
- assert.match(primary,/v1\.3\.3/);
+ assert.match(primary,/v1\.3\.5/);
  assert.match(primary,/id="monitorNav"/);
  assert.match(primary,/id="billingNav"/);
- assert.match(primary,/Internet services &amp; mobile load · Billing Statement/);
+ assert.match(primary,/Separate Internet Services and Mobile Load billing statements/);
  assert.doesNotThrow(()=>new vm.Script(primary.match(/<script>([\s\S]*?)<\/script>/)[1]));
 });
 const body=primary.slice(primary.indexOf('const BILL_PREFIX='),primary.indexOf('function billingNew()'));
@@ -18,7 +18,7 @@ const plain=v=>JSON.parse(JSON.stringify(v));
 const row=(qty,rate,unit='month',ref='')=>({qty,rate,unit,ref});
 const empty=()=>row('','','month');
 const school={id:'999991'};
-const draft=rows=>billingDraft({year:2026,quarter:'1',number:'TEST-BILL-001',date:'2026-03-31',fund:'MOOE',rows},school,[]);
+const draft=(rows,kind='internet')=>billingDraft({kind,year:2026,quarter:'1',number:'TEST-BILL-001',date:'2026-03-31',fund:'MOOE',rows},school,[]);
 test('blank and explicit zero values represent no billing regardless of the other valid field',()=>{
  for(const [qty,rate] of [['',''],['0','0'],['1','0'],['1','0.00'],['0','1500'],['','1500'],['1',''],[0,1500],[1,0],[0,0]])assert.deepEqual(plain(billingCharge(row(qty,rate))),{quantity:0,cents:0,amount:0},'quantity='+qty+', rate='+rate);
  assert.equal(billingCharge(row('1','1500.00')).amount,150000);
@@ -54,5 +54,98 @@ test('dedicated billing form has optional quantity and rate fields accepting num
  assert.ok(qty&&rate);
  for(const tag of [qty,rate]){assert.match(tag,/min="0"/);assert.doesNotMatch(tag,/\brequired\b/)}
  assert.match(primary,/₱0\.00 · No billing/);
- assert.match(primary,/rows:normalizeBillingRows|rows:normalizeBillingRows\(/);
+ assert.match(primary,/rows:billingRowsForKind\(/);
+});
+
+const edit=primary.slice(primary.indexOf('function billingEditData('),primary.indexOf('function billingEdit(){'));
+vm.runInContext(edit,c);
+const editBill=vm.runInContext('billingEditData',c);
+test('focused edit saves blank months and calculates credits/adjustments without changing the purchase',()=>{
+ const original={id:'TEST-1',school,year:2026,totalCents:300000};
+ const input={quarter:'1',number:'TEST-BILL-001',date:'2026-03-31',due:'2026-04-10',credits:'100',adjustments:'-50',rows:[row('1','1500'),empty(),row('0','1500'),empty(),row('1','1500'),empty()]};
+ const b=editBill(input,original,[original]);
+ assert.deepEqual(plain(billingAmounts(b)),{total:300000,due:285000,count:2});
+ assert.equal(b.rows[2].qty,'');
+ assert.equal(original.totalCents,300000);
+ assert.throws(()=>editBill(input,original,[{id:'TEST-2',school,docs:{billing:{number:'test-bill-001'}}}]),/already saved/);
+});
+test('print only enables for a successfully loaded matching BILL preview',()=>{
+ const code=primary.slice(primary.indexOf('function printBillingPreview(){'),primary.indexOf('async function showDoc(type){'));
+ let printed=0;
+ const btn={hidden:false,disabled:false},marker={content:'3'};
+ const frame={dataset:{printLoad:'3'},contentDocument:{querySelector:()=>marker},contentWindow:{focus(){},print(){printed++}}};
+ const v=vm.createContext({selectedDoc:'BILL',previewLoad:3,$:id=>id==='frame'?frame:btn,notice:()=>{}});
+ vm.runInContext(code,v);
+ const print=()=>vm.runInContext('printBillingPreview()',v);
+ print();assert.equal(printed,1);
+ btn.disabled=true;print();assert.equal(printed,1);
+ btn.disabled=false;v.selectedDoc='DV';print();assert.equal(printed,1);
+ v.selectedDoc='BILL';v.previewLoad=4;print();assert.equal(printed,1);
+ v.previewLoad=3;marker.content='2';print();assert.equal(printed,1);
+ assert.match(primary,/allow-same-origin allow-modals/);
+ assert.match(primary,/default-src \\'none\\'/);
+ assert.match(primary,/Print A4 \/ Save PDF/);
+ assert.match(primary,/data-bill-preview/);
+});
+const {billingKind,billingStatementMarkup,billingRowsForKind,billingSavedNumber,billingRowAllowed}=vm.runInContext('({billingKind,billingStatementMarkup,billingRowsForKind,billingSavedNumber,billingRowAllowed})',c);
+test('new Internet and Mobile Load records have mutually exclusive invoice items and statement purposes',()=>{
+ const internet=draft([row('1','1500'),empty(),empty(),empty(),row('1','1500'),empty()]);
+ const mobile=draft([empty(),row('3','100','load'),empty(),row('2','200','load'),empty(),empty()],'mobile');
+ assert.match(internet.request.purpose,/^Internet services billing/);
+ assert.match(mobile.request.purpose,/^Mobile load billing/);
+ assert.equal(billingKind({...internet.request,docs:{billing:internet.billing}}),'internet');
+ assert.equal(billingKind({...mobile.request,docs:{billing:mobile.billing}}),'mobile');
+ assert.ok(internet.request.items.every(i=>i.description.startsWith('Internet Services')));
+ assert.ok(mobile.request.items.every(i=>i.description.startsWith('Mobile Load')));
+ assert.equal(billingAmounts(mobile.billing).due,70000);
+ assert.equal(billingAmounts(internet.billing).due,300000);
+ assert.throws(()=>draft([row('1','1500'),row('1','200','load'),empty(),empty(),empty(),empty()]),/separate billing statements/);
+ assert.throws(()=>draft([row('1','1500'),row('1','200','load'),empty(),empty(),empty(),empty()],'mobile'),/separate billing statements/);
+});
+test('old mixed statements are retained separately and incomplete typed transactions are recognized',()=>{
+ const mixed={purpose:'Internet / mobile load billing – Q1 2026 · TEST-MIX',docs:{billing:{rows:[row('1','1500'),row('1','250','load'),empty(),empty(),empty(),empty()]}}};
+ const snapshot=JSON.stringify(mixed);
+ assert.equal(billingKind(mixed),'legacy');
+ assert.equal(billingKind({purpose:'Internet services billing – Q1 2026 · TEST-INT-001'}),'internet');
+ assert.equal(billingKind({purpose:'Mobile load billing – Q1 2026 · TEST-LOAD-001'}),'mobile');
+ assert.equal(billingSavedNumber({purpose:'Mobile load billing – Q1 2026 · TEST-LOAD-001'}),'TEST-LOAD-001');
+ assert.equal(JSON.stringify(mixed),snapshot);
+ assert.ok(billingRowAllowed('legacy',0)&&billingRowAllowed('legacy',1));
+});
+test('service-specific edit prevents adding a charge for the other service',()=>{
+ const r={id:'TEST-1',school,year:2026,totalCents:150000,purpose:'Internet services billing – Q1 2026 · TEST-INT-001'};
+ const input={quarter:'1',number:'TEST-INT-001',date:'2026-03-31',rows:[row('1','1500'),row('1','100','load'),empty(),empty(),empty(),empty()]};
+ assert.throws(()=>editBill(input,r,[r]),/separate billing statements/);
+ input.rows[1]=empty();
+ assert.equal(billingAmounts(editBill(input,r,[r])).due,150000);
+ assert.throws(()=>editBill(input,r,[{id:'TEST-2',school,purpose:'Mobile load billing – Q1 2026 · TEST-INT-001'}]),/already saved/);
+});
+test('A4 statement reuses the same template, style, and watermark and changes the subtitle only',()=>{
+ const markup='<html><head><style>@page{size:A4;margin:16mm}</style></head><body><div class="center">Internet Services and/or Mobile Load</div><p>FOR XJC COMPUTER SERVICES USE ONLY</p></body></html>';
+ for(const [kind,title] of [['internet','Internet Services'],['mobile','Mobile Load']]){
+  const r={purpose:(kind==='internet'?'Internet services':'Mobile load')+' billing – Q1 2026 · TEST'};
+  assert.equal(billingStatementMarkup(markup,r),markup.replace('Internet Services and/or Mobile Load',title));
+ }
+ assert.equal(billingStatementMarkup(markup,{purpose:'Internet / mobile load billing – Q1 2026 · TEST'}),markup);
+});
+test('new and edit forms render only three service-specific quantity and rate fields',()=>{
+ const start=primary.indexOf('function billingNew(){'),end=primary.indexOf('function dashboard(){',start);
+ vm.runInContext(primary.slice(start,end),c);
+ const els=new Map();
+ const el=id=>{if(!els.has(id))els.set(id,{textContent:'',value:'',elements:{namedItem:()=>({value:''})}});return els.get(id)};
+ const f={name:'TEST SCHOOL',id:'999991'};
+ Object.assign(c,{session:{school:f},app:{innerHTML:''},$:el,nav:()=>'',bindNav:()=>{},E:x=>String(x??''),pesos:x=>String(x),safe:fn=>fn});
+ for(const kind of ['internet','mobile']){
+  c.billingService=kind;
+  vm.runInContext('billingNew()',c);
+  const main=c.app.innerHTML;
+  const wanted=kind==='internet'?[0,2,4]:[1,3,5];
+  assert.deepEqual([...main.matchAll(/name="qty(\d+)"/g)].map(m=>Number(m[1])),wanted);
+  assert.deepEqual([...main.matchAll(/name="rate(\d+)"/g)].map(m=>Number(m[1])),wanted);
+  c.current={id:'TEST',school:f,year:2026,totalCents:150000,purpose:(kind==='internet'?'Internet services':'Mobile load')+' billing – Q1 2026 · TEST'};
+  vm.runInContext('billingEdit()',c);
+  const edited=c.app.innerHTML;
+  assert.deepEqual([...edited.matchAll(/name="qty(\d+)"/g)].map(m=>Number(m[1])),wanted);
+  assert.deepEqual([...edited.matchAll(/name="rate(\d+)"/g)].map(m=>Number(m[1])),wanted);
+ }
 });
