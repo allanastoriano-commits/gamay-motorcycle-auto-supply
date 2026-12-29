@@ -5,7 +5,7 @@ const primary=fs.readFileSync(path.join(root,'school-procurement.html'),'utf8');
 const pilot=fs.readFileSync(path.join(root,'school-procurement-billing-pilot.html'),'utf8');
 test('regular and original billing-pilot URLs use identical synchronized source',()=>{
  assert.equal(primary,pilot);
- assert.match(primary,/v1\.3\.5/);
+ assert.match(primary,/v1\.3\.6/);
  assert.match(primary,/id="monitorNav"/);
  assert.match(primary,/id="billingNav"/);
  assert.match(primary,/Separate Internet Services and Mobile Load billing statements/);
@@ -134,7 +134,7 @@ test('new and edit forms render only three service-specific quantity and rate fi
  const els=new Map();
  const el=id=>{if(!els.has(id))els.set(id,{textContent:'',value:'',elements:{namedItem:()=>({value:''})}});return els.get(id)};
  const f={name:'TEST SCHOOL',id:'999991'};
- Object.assign(c,{session:{school:f},app:{innerHTML:''},$:el,nav:()=>'',bindNav:()=>{},E:x=>String(x??''),pesos:x=>String(x),safe:fn=>fn});
+ Object.assign(c,{session:{role:'school',school:f},ownerMonitoringAllowed:()=>false,app:{innerHTML:''},$:el,nav:()=>'',bindNav:()=>{},E:x=>String(x??''),pesos:x=>String(x),safe:fn=>fn});
  for(const kind of ['internet','mobile']){
   c.billingService=kind;
   vm.runInContext('billingNew()',c);
@@ -148,4 +148,34 @@ test('new and edit forms render only three service-specific quantity and rate fi
   assert.deepEqual([...edited.matchAll(/name="qty(\d+)"/g)].map(m=>Number(m[1])),wanted);
   assert.deepEqual([...edited.matchAll(/name="rate(\d+)"/g)].map(m=>Number(m[1])),wanted);
  }
+});
+test('admin billing form selects registered school and submits exactly one atomic supplier billing call',async()=>{
+ const start=primary.indexOf('function billingNew(){'),end=primary.indexOf('function dashboard(){',start);
+ vm.runInContext(primary.slice(start,end),c);
+ const schools=[{id:'999991',name:'TEST ALPHA',district:'A'},{id:'999992',name:'TEST BETA',district:'B'}];
+ const values={schoolId:'999992',year:'2026',quarter:'1',fund:'MOOE',number:'TEST-OWNER-INT-001',date:'2026-03-31',due:'',account:'',remarks:'',qty0:'1',rate0:'1500',qty2:'0',rate2:'0',qty4:'1',rate4:'1500'};
+ const fields=new Map(),els=new Map(),calls=[];
+ const named=n=>{if(!fields.has(n))fields.set(n,{value:values[n]||'',checked:n==='testConfirm'});return fields.get(n)};
+ const el=id=>{if(!els.has(id))els.set(id,{textContent:'',elements:{namedItem:named}});return els.get(id)};
+ Object.assign(c,{session:{role:'admin'},data:{requests:[]},billingService:'internet',ownerMonitoringAllowed:()=>true,app:{innerHTML:'',querySelectorAll:()=>[]},$:el,nav:()=>'',bindNav:()=>{},E:x=>String(x??''),pesos:x=>String(x),safe:fn=>fn,confirm:()=>true,api:async(url,body)=>{calls.push({url,body:JSON.parse(JSON.stringify(body))});return {id:'TEST-ISSUED'}},refresh:async()=>{},notice:()=>{}});
+ vm.runInContext('billingNewForm('+JSON.stringify(schools)+')',c);
+ assert.match(c.app.innerHTML,/name="schoolId" required/);
+ assert.match(c.app.innerHTML,/TEST ALPHA/);assert.match(c.app.innerHTML,/TEST BETA/);
+ assert.deepEqual([...c.app.innerHTML.matchAll(/name="qty(\d+)"/g)].map(m=>Number(m[1])),[0,2,4]);
+ await el('billForm').onsubmit();
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].url,'/api/billing');
+ assert.equal(calls[0].body.schoolId,'999992');
+ assert.equal(calls[0].body.kind,'internet');
+ assert.equal(calls[0].body.confirm,true);
+ assert.equal(calls[0].body.billing.rows[2].qty,'');
+ assert.equal(c.screen,'detail');
+ assert.equal(c.selectedDoc,'BILL');
+});
+test('supplier billing creation/edit controls are role-gated and separate from purchase editing',()=>{
+ assert.match(primary,/screen==='billingNew'&&\(session.role==='school'\|\|ownerMonitoringAllowed\(\)\)/);
+ assert.match(primary,/api\('\/api\/accounts'\)\.then\(a=>/);
+ assert.match(primary,/function canEditBill\(r\)\{return canEditDocuments\(r\)&&\(!r.billingPreparedBy\|\|ownerMonitoringAllowed\(\)\)/);
+ assert.match(primary,/function canEditPurchase\(r\)\{return !!r&&r.billingPreparedBy!=='owner'/);
+ assert.match(primary,/r.billingPreparedBy==='owner'&&!ownerMonitoringAllowed\(\)\?r.docs\?\.billing\|\|null/);
 });
